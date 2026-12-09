@@ -31,6 +31,10 @@ const Contact = (() => {
 
   /* ★ 수정하기 쉬운 설정값 */
   const SETTINGS = {
+    // ★ 끝 장면(어두운 막 → THE END? → THANK YOU → 이름·연도) 보이기
+    //   false = 태그가 다 쌓인 화면에서 페이지가 끝나요 (2026-12-09 요청으로 숨김)
+    //   true  = 다시 보이게 (코드·HTML은 그대로 남아 있어서 이 값만 바꾸면 돼요)
+    showEnding: false,
     unitVh: 0.4,          // 타임라인 1칸 = 화면 높이의 40% 스크롤. 키우면 전체가 더 길고 천천히 진행돼요
     startAt: 'top 70%',   // 섹션 윗부분이 화면 70% 높이에 오면 시작 (메인 문구는 들어오면서 나타나요)
     scrub: 0.8,           // 스크롤을 따라가는 부드러움 (초). 클수록 살짝 늦게, 더 미끄럽게 따라와요
@@ -347,6 +351,14 @@ const Contact = (() => {
     scene1End = lastLand;
     const s2 = scene1End + S.hold1;
 
+    // 끝 장면을 끈 경우: 태그가 다 쌓인 뒤 잠깐 머무는 구간만 두고 여기서 타임라인을 끝내요
+    // (아래로 더 내려갈 내용이 없으니 스크롤 마우스 아이콘도 숨겨요)
+    if (!S.showEnding) {
+      tl.to({}, { duration: S.hold1 }, scene1End);
+      hideEnding();
+      return;
+    }
+
     /* ----- 스크롤 마우스 아이콘: 태그가 다 쌓이면 나타나고, 어두운 막이 덮기 시작하면 사라져요 ----- */
     if (scrollIcon) {
       tl.fromTo(scrollIcon, { autoAlpha: 0 }, { autoAlpha: 1, duration: S.scrollFade }, scene1End - S.scrollFade);
@@ -460,6 +472,11 @@ const Contact = (() => {
     drawTyped();
   }
 
+  // 끝 장면 요소 + 스크롤 마우스 아이콘을 숨겨요 (showEnding: false 일 때)
+  function hideEnding() {
+    gsap.set(section.querySelectorAll('.contact__overlay, .contact__board--top, .contact__back, .contact__sign, .contact__scroll'), { autoAlpha: 0 });
+  }
+
   const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 10;   // Figma 1px → 화면 px
 
   /* =========================================================
@@ -526,6 +543,7 @@ const Contact = (() => {
 
   // 태그가 다 쌓인 화면에서 멈추고, 마지막 장면을 재생할 휠을 기다려요
   function holdEnd() {
+    if (!SETTINGS.showEnding) return;   // 끝 장면이 없으면 멈추지 않아요 (스크롤 그대로)
     if (!SmoothScroll.enabled()) return;
     endGated = true;
     SmoothScroll.stop();
@@ -673,7 +691,7 @@ const Contact = (() => {
 
     // 움직임 줄이기 설정이면: 애니메이션 없이 첫 CONTACT 화면(연락처가 보이는 화면)만 보여줘요
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(section.querySelectorAll('.contact__overlay, .contact__board--top, .contact__back, .contact__sign'), { autoAlpha: 0 });
+      hideEnding();
       fit();
       window.addEventListener('resize', fit);
       return;

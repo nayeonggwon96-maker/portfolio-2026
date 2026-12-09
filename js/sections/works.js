@@ -267,12 +267,12 @@ const Works = (() => {
 
     // 네모: CSS scale 속성으로 (등장할 때 쓰는 transform과 따로 곱해져서 서로 부딪히지 않아요)
     box.style.scale = eaten || gulp ? String(1 - S.boxShrink * eaten + S.gulp * gulp) : '';
-    box.style.borderColor = gulp ? `rgba(255, 255, 255, ${(0.5 + 0.4 * gulp).toFixed(3)})` : '';
+    box.style.borderColor = gulp ? `rgba(255, 255, 255, ${(0.8 + 0.2 * gulp).toFixed(3)})` : '';
     // 십자선: 양 끝을 잘라내서 가운데로 짧아지게 (그려지는 방향의 transform은 그대로)
     const cut = (S.lineShrink * eaten * 50).toFixed(2);
     lineV.style.clipPath = eaten ? `inset(${cut}% 0 ${cut}% 0)` : '';
     lineH.style.clipPath = eaten ? `inset(0 ${cut}% 0 ${cut}%)` : '';
-    const lineA = gulp ? `rgba(255, 255, 255, ${(0.5 + 0.35 * gulp).toFixed(3)})` : '';
+    const lineA = gulp ? `rgba(255, 255, 255, ${(0.8 + 0.2 * gulp).toFixed(3)})` : '';
     lineV.style.background = lineA;
     lineH.style.background = lineA;
     if (t < S.cardAt) return;

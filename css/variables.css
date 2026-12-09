@@ -39,7 +39,7 @@ html {
   --color-sub-70: rgba(0, 0, 0, 0.7);       /* 연한 글자: 프로필 소개 */
   --color-sub-60: rgba(0, 0, 0, 0.6);       /* 연한 글자: CONTACT 전화·메일 */
   --color-sub-50: rgba(0, 0, 0, 0.5);       /* 연한 글자: 자격증 설명·발급기관 */
-  --color-line: rgba(255, 255, 255, 0.5);   /* WORKS 십자선·네모 */
+  --color-line: rgba(255, 255, 255, 0.8);   /* WORKS 십자선·네모 (Figma 50% → 80%: 일반 모니터·프로젝터에서도 보이게, 2026-12-09) */
   --color-num-off: #7d7d7d;                 /* WORKS 꺼진 번호 */
   --poster-plane: rgba(150, 150, 150, 0.28); /* INTRO 뒤쪽 포스터 반투명 판 */
   --color-glass: rgba(255, 255, 255, 0.5);  /* 자격증 폴더 앞주머니 */
