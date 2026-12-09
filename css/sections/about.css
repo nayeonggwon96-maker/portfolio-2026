@@ -169,13 +169,15 @@
 }
 
 /* ---------- 스크롤 마우스 아이콘 / TOP (화면 아래쪽 기준) ---------- */
-/* 아이콘 모양은 common.css의 .scroll-mouse, 여기서는 위치만 정해요 */
+/* 막대 모양은 common.css의 .scroll-line, 여기서는 위치만 정해요
+   TOP 버튼 바로 위, 버튼 동그라미의 가운데 줄에 맞춰요
+   (TOP 오른쪽 3.1 + 동그라미 반지름 2.7 = 5.8rem / TOP 전체 높이 10.5rem + 간격 2rem = 12.5rem) */
 .about__scroll {
   position: absolute;
-  left: 50%;
-  bottom: 1.8rem;   /* 화살표까지 포함한 전체 아이콘의 아래 여백 */
+  right: 5.8rem;
+  bottom: 12.5rem;
   z-index: 6;
-  transform: translateX(-50%);
+  transform: translateX(50%);
   color: var(--color-text);   /* 테두리·휠 색 (ABOUT ME 화면에서는 아래 .is-on-dark로 흰색) */
 }
 

@@ -120,11 +120,12 @@
   display: inline-block;
 }
 
-/* 스크롤 마우스 아이콘: 화면 가운데 아래 (모양은 common.css의 .scroll-mouse) */
+/* 스크롤 막대: ABOUT 화면의 TOP 버튼 위와 같은 자리 (모양은 common.css의 .scroll-line)
+   상세 페이지엔 TOP 버튼이 없어서, 같은 위치에 막대만 있어요 */
 .detail-page__scroll {
-  left: 50%;
-  bottom: 1.8rem;   /* 화살표까지 포함한 전체 아이콘의 아래 여백 */
-  transform: translateX(-50%);
+  right: 5.8rem;
+  bottom: 12.5rem;
+  transform: translateX(50%);
 }
 
 /* Noto Sans를 쓰는 글자들 (한글은 Noto Sans KR로) */

@@ -338,6 +338,57 @@ body {
   }
 }
 
+/* ---------- 스크롤 안내 막대 (마우스 아이콘 대신, 2026-12-09 A안 + B 굵기) ----------
+   가는 세로 막대(흐린 길) 위로 짧은 빛 조각이 위→아래로 계속 흘러요.
+   색은 부모의 color를 따라가요 (currentColor) → 흰 배경엔 검정, 검정 배경엔 흰색.
+   위치는 각 섹션 CSS에서 정해요 (TOP 버튼 바로 위: .about__scroll, .detail-page__scroll)
+   ※ CONTACT의 마우스 아이콘(.scroll-mouse)은 지금 숨겨진 끝 장면용이라 그대로 남겨 뒀어요 */
+.scroll-line {
+  --scroll-line-w: max(2px, 0.2rem);             /* ★ 막대 굵기 (B안 정도, 최소 2px) */
+  --scroll-line-h: 8rem;                         /* ★ 막대 길이 (80px) */
+  --scroll-line-flow: 2.6rem;                    /* 흐르는 빛 조각 길이 */
+  --scroll-line-dur: 1.8s;                       /* ★ 한 번 흐르는 시간. 작을수록 빨라요 */
+  position: absolute;
+  display: block;
+  width: var(--scroll-line-w);
+  height: var(--scroll-line-h);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 흐린 길 (막대 전체) */
+.scroll-line::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+/* 흐르는 빛 조각 */
+.scroll-line__flow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--scroll-line-flow);
+  background: currentColor;
+  animation: scroll-line-flow var(--scroll-line-dur) ease-in-out infinite;
+}
+
+/* 위에서 나타나 → 아래로 흘러가며 → 끝에서 사라져요 */
+@keyframes scroll-line-flow {
+  0%   { transform: translateY(calc(var(--scroll-line-flow) * -1)); }
+  100% { transform: translateY(var(--scroll-line-h)); }
+}
+
+/* 움직임 줄이기 설정이면 빛 조각이 막대 위쪽에 멈춰 있어요 */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line__flow {
+    animation: none;
+  }
+}
+
 /* ---------- 아직 구현 전인 섹션 자리 ---------- */
 .section-placeholder {
   height: 110.3rem;
