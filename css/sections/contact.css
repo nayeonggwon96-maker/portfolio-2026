@@ -1,0 +1,638 @@
+/* =========================================================
+   contact.css — 4. CONTACT 섹션
+   Figma: Frame 10 (첫 화면) → Frame 49 (THE END? / THANK YOU)
+   위치는 Figma 좌표 ÷ 10 (rem). 1920 × 1103 Figma 화면(판)을 화면 정가운데에 놓고 그 안에 배치해요.
+   태그·글자·점의 위치는 index.html의 style="--x: … ; --y: …" 값(Figma px 그대로)으로 정해요.
+   움직임은 js/sections/contact.js
+   ※ 이 파일의 클래스는 모두 contact__ 로 시작해서 다른 섹션에 영향을 주지 않아요
+   ========================================================= */
+
+/* ---------- 섹션 + 고정되는 무대 ---------- */
+.contact {
+  position: relative;
+  background: var(--color-bg);
+}
+
+.contact__stage {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* 1920 × 1103 판: 화면 정가운데 기준.
+   --contact-fit: 창이 Figma보다 납작하면(예: 1920 × 900) contact.js가 판을 살짝 줄여서 아래 태그가 잘리지 않게 해요 */
+.contact__board {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 192rem;
+  height: 110.3rem;
+  transform: translate(-50%, -50%) scale(var(--contact-fit, 1));
+  pointer-events: none;   /* 판 자체는 클릭을 막지 않아요 (링크만 따로 켜요) */
+}
+
+/* 판 안의 층: 모두 판 전체 크기로 겹쳐 있어요 */
+.contact__intro,
+.contact__pile,
+.contact__end,
+.contact__thanks,
+.contact__thanks-inner {
+  position: absolute;
+  inset: 0;
+}
+
+/* =========================================================
+   [장면 1] Hope to work together. + 연락처
+   ========================================================= */
+.contact__headline {
+  position: absolute;
+  left: 17.9rem;               /* Figma x=179 */
+  top: 22.2rem;                /* Figma y=222 */
+  font-size: 11rem;            /* 110px */
+  font-weight: 600;            /* SemiBold */
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* contact.js가 만드는 글자 조각: 단어(줄바꿈 단위) > 글자 */
+.contact__headline {
+  isolation: isolate;          /* 형광펜(z-index -1)이 흰 배경 뒤로 숨지 않고 글자 뒤에만 깔리게 */
+}
+
+.contact__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 글자는 자리를 차지한 채 숨어 있다가 타이핑되면 보여요 */
+.js .contact__char {
+  visibility: hidden;
+}
+
+.js .contact__char.is-typed {
+  visibility: visible;
+}
+
+.contact__space {
+  white-space: pre-wrap;       /* 띄어쓰기 폭은 지키고, 모바일에서는 여기서 줄이 바뀔 수 있게 */
+}
+
+/* 형광펜: together 글자 뒤에 깔리는 형광 초록 띠 (★ 색은 아래 색 점과 같은 #6BFD5B) */
+.contact__hl {
+  position: relative;
+  display: inline-block;
+}
+
+.contact__marker {
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.18em;              /* ★ 띠 높이 위치: 숫자를 키우면 위로 올라가요 */
+  height: 0.32em;              /* ★ 띠 두께 */
+  z-index: -1;
+  background: #6BFD5B;
+  transform: scaleX(0);
+  transform-origin: 0 50%;     /* 왼쪽부터 그어져요 */
+}
+
+/* 깜빡이는 커서 (글자 크기에 맞춰 커져요) */
+.contact__cursor {
+  display: inline-block;
+  width: 0.05em;
+  height: 0.85em;
+  margin-left: 0.04em;
+  background: currentColor;
+  vertical-align: -0.06em;
+  visibility: hidden;
+  animation: contact-blink 1s steps(1) infinite;
+}
+
+@keyframes contact-blink {
+  50% { opacity: 0; }
+}
+
+/* 연락처 3개 (Figma y=417): 항목: 검정 / 세로선 / 값: 60% 검정 */
+.contact__item {
+  position: absolute;
+  top: 41.7rem;
+  display: flex;
+  align-items: center;
+  font-size: 2rem;             /* 20px */
+  font-weight: 500;            /* Medium */
+  line-height: normal;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.contact__item--name  { left: 18.2rem; }   /* Figma x=182 */
+.contact__item--phone { left: 49.7rem; }   /* Figma x=497 */
+.contact__item--mail  { left: 80.2rem; }   /* Figma x=802 */
+
+.contact__bar {
+  width: 0.1rem;
+  height: 1.7rem;              /* 17px 세로선 */
+  margin: 0 1.3rem 0 0.9rem;   /* Figma: 글자 ↔ 선 ↔ 값 간격 */
+  background: var(--color-text);
+}
+
+.contact__value {
+  color: var(--color-sub-60);
+  transition: color 0.3s ease;
+}
+
+/* 전화번호·이메일: 마우스를 올리면 (A) 형광펜이 왼쪽부터 그어지고 (C) 옆에 복사 버튼이 나타나요
+   형광펜 색·두께: ::before의 background / height,  속도: transition의 0.45s */
+a.contact__value {
+  position: relative;
+  isolation: isolate;          /* 형광펜(z-index -1)이 글자 뒤, 배경 앞에 깔리게 */
+}
+
+a.contact__value::before {
+  content: "";
+  position: absolute;
+  left: -0.3rem;
+  right: -0.3rem;
+  bottom: 0.2rem;
+  height: 0.55em;              /* 글자 아래쪽 절반 정도 */
+  background: #6BFD5B;         /* 헤드라인 together와 같은 형광 초록 */
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: 0% 50%;    /* 왼쪽부터 그어져요 */
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* 값 또는 옆의 복사 버튼 위에 있는 동안 계속 칠해져 있어요 (버튼으로 옮겨가도 안 꺼지게) */
+.contact__copy-wrap:hover a.contact__value,
+a.contact__value:focus-visible {
+  color: var(--color-text);
+}
+
+.contact__copy-wrap:hover a.contact__value::before,
+a.contact__value:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* 복사 버튼 + "복사됨!" 말풍선 */
+.contact__copy-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.contact__copy {
+  display: grid;
+  place-items: center;
+  width: 4.4rem;               /* 누르기 쉬운 크기 (아이콘은 1.6rem) */
+  height: 4.4rem;
+  margin: -1.2rem -1.4rem -1.2rem -0.2rem;   /* 버튼이 커도 줄 높이·간격은 그대로 */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-0.6rem);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.contact__copy svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* 항목 위에 마우스를 올렸을 때 / 키보드로 버튼에 왔을 때 나타나요 */
+.contact__copy-wrap:hover .contact__copy,
+.contact__copy:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.contact__tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1rem);
+  padding: 0.7rem 1rem;
+  border-radius: 5rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 0.4rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.contact__tip.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   [장면 1] 키워드 태그 더미 + 색 점
+   ========================================================= */
+/* 태그를 감싸는 상자 (기울어진 태그가 쏙 들어가는 크기). 떨어지는 움직임은 이 상자에 줘요 */
+.contact__tag {
+  position: absolute;
+  left: calc(var(--x) * 0.1rem);
+  top: calc(var(--y) * 0.1rem);
+  width: calc(var(--w) * 0.1rem);
+  height: calc(var(--h) * 0.1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 태그 알약 (Figma: 높이 75px, 테두리 1px 검정, 둥근 모서리, Raleway 30px 자간 2.4px) */
+.contact__pill {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--pw) * 0.1rem);
+  height: 7.5rem;
+  border: 0.1rem solid var(--color-text);
+  border-radius: 5rem;
+  background: var(--color-bg);   /* 겹친 태그 뒤가 비쳐 보이지 않게 (Figma처럼) */
+  font-size: 3rem;
+  letter-spacing: 0.24rem;
+  line-height: normal;
+  white-space: nowrap;
+  transform: rotate(var(--r));
+}
+
+/* 색 점 (33px / THANK YOU 위는 34px) */
+.contact__dot {
+  position: absolute;
+  left: calc(var(--x) * 0.1rem);
+  top: calc(var(--y) * 0.1rem);
+  width: 3.3rem;
+  height: 3.3rem;
+}
+
+.contact__thanks .contact__dot {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+/* ---------- TOP 버튼 (Figma: 54px 원 + TOP, 오른쪽 아래) ---------- */
+.contact__top {
+  position: absolute;
+  right: 3.1rem;
+  bottom: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.contact__top-icon {
+  width: 5.4rem;
+  height: 5.4rem;
+  transition: transform 0.3s ease;
+}
+
+.contact__top:hover .contact__top-icon {
+  transform: translateY(-0.4rem);
+}
+
+.contact__top-label {
+  font-size: 1.7rem;
+  font-weight: 300;
+  line-height: 1.6rem;
+}
+
+/* =========================================================
+   [장면 2] 어두운 막 + THE END?
+   ========================================================= */
+/* ★ 막 색: Figma 검정 80% (흰 화면 위에서 짙은 차콜 그레이로 보여요) */
+/* ---------- 스크롤 마우스 아이콘 (연락처와 태그 사이 빈 곳, 가로 가운데) ----------
+   모양은 common.css의 .scroll-mouse, 여기서는 위치만 정해요.
+   판(.contact__board) 안에 있어서 Figma 좌표 그대로 써요:
+   연락처 아래 끝 y≈441 ~ 가장 높은 태그 y=615 사이 → 아이콘(높이 약 52px) 위쪽을 y=500에
+   ★ 위아래로 옮기려면 top 값을 바꾸세요
+   나타나고 사라지는 건 contact.js 타임라인이 맡아요 (태그가 다 쌓인 뒤 → 어두운 막 전) */
+.contact__scroll {
+  position: absolute;
+  left: 50%;
+  top: 50rem;       /* Figma y=500 */
+  transform: translateX(-50%);
+  color: var(--color-text);
+}
+
+.js .contact__scroll {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.contact__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--end-veil);   /* LIGHT 검정 80% / DARK 흰색 80% (variables.css) */
+  -webkit-backdrop-filter: var(--end-backdrop);
+  backdrop-filter: var(--end-backdrop);   /* DARK: 뒤의 태그·글자를 유리처럼 흐리게 */
+  box-shadow: var(--end-edge);
+}
+
+.contact__board--top {
+  color: var(--end-ink);
+}
+
+/* THE END ? (Figma: x=631, y=270, Bold 120px / ? 는 x=1176) */
+.contact__end-title {
+  position: absolute;
+  left: 63.1rem;
+  top: 27rem;
+  width: 60.4rem;
+  height: 14.1rem;
+  font-size: 12rem;
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.contact__end-mark {
+  position: absolute;
+  left: 54.5rem;               /* 1176 - 631 */
+  top: 0;
+}
+
+.contact__end-q {
+  display: inline-block;       /* 크기·회전이 먹도록 */
+}
+
+/* 처음 보이는 마침표: 물음표 자리 한가운데 아래 (물음표의 점과 같은 곳) */
+.contact__end-dot {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+
+/* NO, JUST THE BEGINNING. 타이핑 커서 */
+.contact__end-cursor {
+  display: inline-block;
+  width: 0.3rem;
+  height: 0.9em;
+  margin-left: 0.4rem;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: contact-end-blink 0.9s steps(1) infinite;
+}
+
+@keyframes contact-end-blink {
+  50% { opacity: 0; }
+}
+
+/* NO, JUST THE BEGINNING. (Figma: x=682, y=473, Medium 40px) */
+.contact__end-sub {
+  position: absolute;
+  left: 68.2rem;
+  top: 47.3rem;
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* 끝이 아닌, 새로운 시작 (Figma: x=780, y=582, 30px) */
+.contact__end-ko {
+  position: absolute;
+  left: 78rem;
+  top: 58.2rem;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   [장면 3] THANK YOU (Rammetto One 250px, 글자마다 기울기)
+   ========================================================= */
+.contact__letter {
+  position: absolute;
+  left: calc(var(--x) * 0.1rem);
+  top: calc(var(--y) * 0.1rem);
+  width: calc(var(--w) * 0.1rem);
+  height: calc(var(--h) * 0.1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact__letter > span {
+  flex: none;
+  width: 20.6rem;              /* Figma 글자 상자 206 × 304 */
+  height: 30.4rem;
+  font-family: var(--font-display);
+  font-size: 25rem;
+  line-height: normal;
+  color: var(--thanks-fill);                  /* DARK: 흰 글자 + 검정 테두리 (variables.css) */
+  -webkit-text-stroke: var(--thanks-stroke);
+  paint-order: stroke fill;                   /* 테두리를 글자 바깥쪽에 그려서 글자가 가늘어지지 않게 */
+  transform: rotate(var(--r));
+}
+
+/* ---------- BACK (Figma Frame 52: 107 × 41, 흰 테두리 알약, x=45 y=45) ---------- */
+.contact__back {
+  position: absolute;
+  left: 4.5rem;
+  top: 4.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  border: 0.1rem solid var(--end-ink);
+  border-radius: 5rem;
+  color: var(--end-ink);
+  font-size: 1.8rem;
+  letter-spacing: 0.144rem;
+  line-height: normal;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.contact__back img {
+  width: 2.1rem;
+  height: 2.1rem;
+  transition: filter 0.3s ease;
+}
+
+.contact__back:hover {
+  background: var(--end-ink);
+  color: var(--end-ink-inverse);
+}
+
+.contact__back:hover img {
+  filter: invert(1);           /* 흰 화살표 → 검정 */
+}
+
+.contact__back:focus-visible {
+  outline: 0.2rem solid var(--end-ink);
+  outline-offset: 0.3rem;
+}
+
+/* ---------- 화면 아래 양쪽 글자 (Figma y=1060, 20px, 흰색) ---------- */
+.contact__sign {
+  position: absolute;
+  bottom: 2rem;
+  font-size: 2rem;
+  line-height: normal;
+  color: var(--end-ink);
+  white-space: nowrap;
+}
+
+.contact__sign--name { left: 2.8rem; }
+.contact__sign--year { right: 2.8rem; }
+
+/* =========================================================
+   모바일 (화면 너비 767px 이하)
+   Figma는 PC 화면이라 그대로 줄이면 글자가 너무 작아져요.
+   → 글자는 화면 너비(vw) 기준으로 키우고, 태그 더미·THANK YOU는 판째로 확대해서 화면 아래에 붙여요
+   ========================================================= */
+@media (max-width: 767px) {
+  .contact__stage {
+    height: 100vh;
+    height: 100svh;            /* 주소창 높이를 뺀 실제 화면 높이 (지원하는 브라우저만) */
+  }
+
+  /* 판을 화면 전체로 */
+  .contact__board {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  /* 메인 문구 + 연락처: 위에서부터 세로로 */
+  .contact__intro {
+    inset: auto 6vw auto 6vw;
+    top: 15%;
+    display: flex;
+    flex-direction: column;
+    gap: 7vw;
+  }
+
+  .contact__headline {
+    position: static;
+    font-size: 13vw;
+    line-height: 1.1;
+    white-space: normal;       /* 단어 단위로 줄바꿈 */
+  }
+
+  .contact__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4vw;
+  }
+
+  .contact__item {
+    position: static;
+    font-size: 4vw;
+  }
+
+  /* 모바일(터치)은 마우스를 올릴 수 없고, 번호·주소를 누르면 바로 전화·메일 앱이 열려서 복사 버튼은 숨겨요 */
+  .contact__copy,
+  .contact__tip {
+    display: none;
+  }
+
+  .contact__bar {
+    width: 1px;
+    height: 3.4vw;
+    margin: 0 2.4vw 0 1.8vw;
+  }
+
+  /* 태그 더미: Figma 판 크기 그대로 두고 2.1배 확대해서 화면 아래에 붙여요 (양옆은 조금 잘려요) */
+  .contact__pile {
+    inset: auto;
+    left: 50%;
+    bottom: 0;
+    width: 192rem;
+    height: 110.3rem;
+    transform: translateX(-50%) scale(2.1);   /* ★ 모바일 태그 크기 */
+    transform-origin: 50% 100%;
+  }
+
+  .contact__top {
+    top: 5vw;
+    right: 5vw;
+    bottom: auto;
+    gap: 1vw;
+  }
+
+  .contact__top-icon {
+    width: 9vw;
+    height: 9vw;
+  }
+
+  .contact__top-label {
+    font-size: 3vw;
+    line-height: 1;
+  }
+
+  /* THE END? 문구: 화면 가운데 정렬 */
+  .contact__end {
+    inset: auto 0 auto 0;
+    top: 24%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5vw;
+    text-align: center;
+  }
+
+  .contact__end-title,
+  .contact__end-sub,
+  .contact__end-ko {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+
+  .contact__end-title { font-size: 17vw; }
+  .contact__end-mark  { position: relative; margin-left: 3vw; }
+  .contact__end-sub   { font-size: 5.6vw; }
+  .contact__end-ko    { font-size: 4.4vw; }
+
+  /* THANK YOU: 판째로 살짝 확대해서 화면 아래에 */
+  .contact__thanks {
+    inset: auto;
+    left: 50%;
+    bottom: 6vw;
+    width: 192rem;
+    height: 110.3rem;
+    transform: translateX(-50%) scale(1.3);   /* ★ 모바일 THANK YOU 크기 (양옆이 조금 잘려도 괜찮아요) */
+    transform-origin: 50% 100%;
+  }
+
+  /* 모바일(터치)은 마우스 휠이 없어서 아이콘을 숨겨요 */
+  .contact__scroll {
+    display: none;
+  }
+
+  .contact__back {
+    left: 5vw;
+    top: 5vw;
+    gap: 1.6vw;
+    padding: 1.6vw 2.6vw;
+    border-width: 1px;
+    font-size: 3.6vw;
+    letter-spacing: 0.2vw;
+  }
+
+  .contact__back img {
+    width: 4.2vw;
+    height: 4.2vw;
+  }
+
+  .contact__sign {
+    bottom: 3vw;
+    font-size: 3.4vw;
+  }
+
+  .contact__sign--name { left: 4vw; }
+  .contact__sign--year { right: 4vw; }
+}

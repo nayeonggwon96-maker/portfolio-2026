@@ -1,0 +1,89 @@
+/* =========================================================
+   preloader.css — 첫 화면 로딩 화면
+   검정 화면 + LOADING 퍼센트 + 알약 모양 진행 막대
+   100%가 되면 흰 막대가 화면 전체로 커지면서 INTRO로 이어져요.
+   ========================================================= */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;             /* 헤더(10)를 포함한 모든 요소보다 위 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-black);   /* 검정 */
+  color: var(--color-white);
+  font-family: var(--font-base);
+}
+
+/* 이미 로딩 화면을 본 경우 (같은 창에서 두 번째 방문부터) */
+.no-preloader .preloader {
+  display: none;
+}
+
+/* 로딩 중에는 스크롤 막기 */
+.is-loading,
+.is-loading body {
+  overflow: hidden;
+}
+
+/* ---------- 가운데: 글자 + 막대 ---------- */
+.preloader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4rem;
+  opacity: 0;                /* preloader.js가 폰트를 불러온 뒤 나타나게 해요 */
+}
+
+.preloader__message {
+  font-size: 1.7rem;
+  letter-spacing: 0.4rem;    /* PORTFOLIO 로고처럼 넓은 자간 */
+  line-height: normal;
+}
+
+.preloader__percent {
+  display: inline-block;
+  min-width: 3ch;            /* 숫자 자리 폭을 고정해서 글자가 흔들리지 않게 */
+  text-align: right;
+  /* Raleway 기본 숫자는 높낮이가 들쭉날쭉한 모양이라, 반듯한 숫자(lnum) + 같은 폭(tnum)으로 */
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+/* 알약 모양 막대 (LIGHT/DARK 토글과 같은 형태) */
+.preloader__bar {
+  width: 56rem;
+  height: 2rem;
+  padding: 0.3rem;
+  border: 0.1rem solid var(--color-white);
+  border-radius: 3rem;
+}
+
+.preloader__fill {
+  width: 0%;                 /* preloader.js가 진행률에 맞춰 늘려요 */
+  height: 100%;
+  background: var(--color-white);
+  border-radius: 3rem;
+  box-shadow: 0 0 1.6rem rgba(255, 255, 255, 0.6);   /* 은은한 빛 번짐 */
+}
+
+/* ---------- 하단 문구 ---------- */
+.preloader__copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.25rem;
+  text-align: center;
+  opacity: 0;
+}
+
+/* ---------- 화면 전체로 커지는 흰 막 ----------
+   clip-path로 "보이는 영역"을 막대 크기로 잘라두었다가 화면 전체로 넓혀요. */
+.preloader__cover {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);   /* INTRO 배경과 같은 흰색 */
+  visibility: hidden;
+}

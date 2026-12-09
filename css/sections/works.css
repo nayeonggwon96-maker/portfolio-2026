@@ -1,0 +1,448 @@
+/* =========================================================
+   works.css — 3. WORKS 섹션
+   Figma: work 01 (첫 화면) / WORKS (논픽션) / 펫하우스 프로젝트
+   위치는 Figma 좌표 ÷ 10 (rem). 1920 × 1103 Figma 화면을 화면 정가운데에 놓고 그 안에 배치해요.
+   움직임은 js/sections/works.js (참고: itddaa.com 세 번째 화면)
+   ========================================================= */
+
+/* ---------- 섹션 + 고정되는 무대 ---------- */
+.works {
+  position: relative;
+  background: #000;              /* ABOUT 마지막 화면(검정)과 이어지게 */
+}
+
+.works__stage {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 검은 화면 전체 (works.js가 처음엔 작게 → 화면 가득 키워요) */
+.works__view,
+.works__inner {
+  position: absolute;
+  inset: 0;
+}
+
+.works__inner {
+  overflow: hidden;
+  background: #000;
+  color: var(--color-white);
+}
+
+/* ABOUT → WORKS 전환: 세로 블라인드 (막대 8개, works.js가 위에서 아래로 늘려요) */
+.works__blinds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  pointer-events: none;
+}
+
+.works__blind {
+  flex: 1;
+  margin-right: -1px;            /* 막대 사이 틈이 보이지 않게 1px 겹쳐요 */
+  background: #000;
+  transform: scaleY(0);
+  transform-origin: 50% 0%;      /* 위에서 아래로 내려와요 */
+}
+
+/* 안쪽 층들: 모두 화면 가득 겹쳐 있어요 (아래 → 위: 가장자리 글자, 첫 화면, 프로젝트 화면) */
+.works__border,
+.works__card,
+.works__list {
+  position: absolute;
+  inset: 0;
+}
+
+/* 1920 × 1103 Figma 화면을 그대로 옮긴 판: 화면 정가운데 기준 */
+.works__board,
+.works__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 192rem;
+  height: 110.3rem;
+  margin: -55.15rem 0 0 -96rem;
+}
+
+.works__board > *,
+.works__item > * {
+  position: absolute;
+}
+
+/* ---------- 가장자리 글자: Raleway 20px (Figma y=1060 → 아래에서 20px) ---------- */
+.works__border {
+  pointer-events: none;
+}
+
+.works__sign {
+  position: absolute;
+  bottom: 2rem;
+  font-size: 2rem;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.works__sign--name { left: 2.8rem; }
+.works__sign--year { right: 2.9rem; }   /* Figma x=1715 → 오른쪽 끝에서 */
+
+/* =========================================================
+   첫 화면 (Figma work 01)
+   ========================================================= */
+/* 십자선: 흰색 50%, 1px (화면 정가운데) */
+.works__line {
+  position: absolute;
+  background: var(--color-line);
+}
+
+.works__line--v {
+  top: 0;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: 100%;
+  transform-origin: 50% 0%;      /* 위에서 아래로 그려져요 */
+}
+
+.works__line--h {
+  top: calc(50% - 0.5px);
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform-origin: 0% 50%;      /* 왼쪽에서 오른쪽으로 그려져요 */
+}
+
+/* 가운데 박스: 786 × 428px, 흰색 50% 테두리 (Figma 567.5, 338.5) */
+.works__box {
+  position: absolute;
+  top: calc(50% - 21.35rem);
+  left: calc(50% - 39.3rem);
+  width: 78.6rem;
+  height: 42.7rem;
+  border: 1px solid var(--color-line);
+}
+
+/* PROJECT: Raleway SemiBold 30px, 자간 7.2px, (872, 532) */
+.works__project {
+  top: 53.2rem;
+  left: 87.2rem;
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 4rem;
+  letter-spacing: 0.72rem;
+  white-space: nowrap;
+}
+
+/* 키워드: Rajdhani SemiBold 30px, 자간 7.2px */
+.works__word {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 4rem;
+  letter-spacing: 0.72rem;
+  white-space: nowrap;
+}
+
+.works__word--html       { top: 24.8rem; left: 102.7rem; }
+.works__word--create     { top: 41.7rem; left: 39.9rem; }
+.works__word--design     { top: 47.1rem; left: 143.5rem; }
+.works__word--uxui       { top: 62.7rem; left: 22.7rem; }
+.works__word--detail     { top: 78.9rem; left: 122.4rem; }
+.works__word--responsive { top: 90.6rem; left: 77.2rem; }
+
+/* 색 점 31px */
+.works__dot {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+
+.works__dot--yellow { top: 21.7rem; left: 80rem; }
+.works__dot--green  { top: 62.7rem; left: 155.4rem; }
+.works__dot--pink   { top: 91.5rem; left: 44.2rem; }
+
+/* 흩어진 이미지 (works.js가 하나씩 보여주며 화면 중앙으로 옮겨요) */
+.works__thumb {
+  overflow: hidden;
+}
+
+.works__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.works__thumb--nonfiction { top: 9.4rem;  left: 30.2rem;  width: 28rem;   height: 14.9rem; background: #fff; }
+.works__thumb--pethouse   { top: 13.2rem; left: 138rem;   width: 9.7rem;  height: 18rem; }
+.works__thumb--gray1      { top: 63.1rem; left: 39.9rem;  width: 36.5rem; height: 19.3rem; background: #d9d9d9; }
+.works__thumb--gray2      { top: 75.6rem; left: 145.5rem; width: 19.7rem; height: 10.5rem; background: #d9d9d9; }
+
+/* 기호 조각 캔버스: 흩어진 것들이 부서진 기호를 그려요 (works.js의 bits) */
+.works__bits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* =========================================================
+   프로젝트 화면 (Figma WORKS · 펫하우스 프로젝트)
+   ========================================================= */
+.works__list {
+  pointer-events: none;          /* 다 나타난 뒤에만 누를 수 있게 (works.js가 .is-on을 붙여요) */
+}
+
+.works__list.is-on {
+  pointer-events: auto;
+}
+
+.works__list-inner {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+.works__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 배경을 어둡게: 검정 50% (works.js가 0 → 0.5로 올려요) */
+.works__dim {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0.5;
+}
+
+.works__projects {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- 프로젝트 글자 ---------- */
+.works__name {
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.works__desc {
+  font-size: 2.4rem;
+  line-height: 3.5rem;
+  white-space: nowrap;
+}
+
+.works__tags {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.096rem;
+  color: #fff9f9;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.works__tags img {
+  width: 1.141rem;
+  height: 1.085rem;
+  flex-shrink: 0;
+}
+
+.works__share {
+  font-size: 1.4rem;
+  letter-spacing: 0.084rem;
+  color: #fff9f9;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.works__share b {
+  margin-left: 0.6rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.096rem;
+}
+
+/* 툴 아이콘 22px, 간격 36px */
+.works__tools {
+  display: flex;
+  gap: 1.4rem;
+}
+
+.works__tool {
+  position: relative;
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.works__tool img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.4rem;
+}
+
+/* Figma 아이콘: 흰 둥근 상자 안에 로고 11 × 14px */
+.works__tool--figma {
+  background: #fffcfc;
+  border-radius: 0.4rem;
+}
+
+.works__tool--figma img {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.6rem;
+  width: 1.1rem;
+  height: 1.4rem;
+  border-radius: 0;
+}
+
+/* View 버튼: 101 × 36px, 흰 테두리 알약 */
+.works__view-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 10.1rem;
+  height: 3.6rem;
+  border: 1px solid var(--color-white);
+  border-radius: 5rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: normal;
+  transition: background 0.2s, color 0.2s;
+}
+
+.works__view-btn:hover {
+  background: var(--color-white);
+  color: #000;
+}
+
+/* 큰 영문 제목: Raleway SemiBold 250px (글자는 아래에서 올라와요) */
+.works__title {
+  overflow: hidden;
+  font-size: 25rem;
+  font-weight: 600;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.works__title span {
+  display: inline-block;
+}
+
+/* 프로젝트 번호: Project 19px / 번호 14px (선택된 번호만 흰색) */
+.works__nums {
+  font-weight: 600;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.works__nums p {
+  font-size: 1.9rem;
+  letter-spacing: 0.19rem;
+}
+
+.works__nums ol {
+  display: flex;
+  gap: 1.6rem;
+  margin-top: 0.8rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.028rem;
+  color: var(--color-num-off);
+}
+
+.works__nums li.is-on {
+  color: var(--color-white);
+}
+
+/* 누를 수 있는 번호 (works.js가 .is-link를 붙여요): 마우스를 올리면 흰색으로 */
+.works__nums li.is-link {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.works__nums li.is-link:hover,
+.works__nums li.is-link:focus-visible {
+  color: var(--color-white);
+}
+
+.works__nums li.is-link:focus-visible {
+  outline: 1px solid var(--color-white);
+  outline-offset: 0.4rem;
+}
+
+/* ---------- 프로젝트별 위치 ---------- */
+/* 01 논픽션: 펫하우스와 같은 위치로 맞췄어요 (글자 묶음 1210, 403 / 큰 제목 높이 868 / 번호 왼쪽 위 42, 27)
+   ※ Figma 원래 위치: 글자 묶음 (1327, 386), 큰 제목 (384, 877), 번호 (43, 27) */
+.works__item--nonfiction .works__txt   { top: 40.3rem; left: 121rem; }
+.works__item--nonfiction .works__title { top: 86.8rem; left: 38.4rem; }
+.works__item--nonfiction .works__nums  { top: 2.7rem;  left: 4.2rem; }
+
+/* 02 펫하우스 (수정한 Figma): 글자 묶음 (1210, 403) / 번호 왼쪽 위 (42, 27) */
+.works__item--pethouse .works__txt   { top: 40.3rem; left: 121rem; }
+.works__item--pethouse .works__title { top: 86.8rem; left: 78.4rem; }
+.works__item--pethouse .works__nums  { top: 2.7rem;  left: 4.2rem; }
+
+/* 글자 묶음 안의 세로 간격 (Figma 간격 그대로) */
+.works__txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.works__txt > * {
+  flex-shrink: 0;
+}
+
+.works__name  { margin-left: 0.2rem; }   /* 이름은 다른 줄보다 2px 오른쪽 */
+.works__desc  { margin-top: 1.9rem; }
+.works__tags  { margin-top: 1.9rem; }
+.works__share { margin-top: 1.6rem; margin-left: 0.2rem; }
+.works__tools { margin-top: 2rem; }
+.works__view-btn { margin-top: 2.3rem; margin-left: -0.4rem; }
+
+/* ---------- 프로젝트가 바뀔 때 글자 움직임 (참고 사이트와 같은 시간) ----------
+   보이는 프로젝트(.is-on)만: 글자는 오른쪽에서 120px 미끄러져 들어오고, 큰 제목은 아래에서 올라와요 */
+.works__item {
+  pointer-events: none;
+}
+
+.works__item.is-on {
+  pointer-events: auto;
+}
+
+.works__txt > *,
+.works__nums {
+  opacity: 0;
+  transform: translateX(120px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+
+.works__item.is-on .works__txt > *,
+.works__item.is-on .works__nums {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.works__item.is-on .works__txt > :nth-child(1) { transition-delay: 0.6s; }
+.works__item.is-on .works__txt > :nth-child(2) { transition-delay: 0.7s; }
+.works__item.is-on .works__txt > :nth-child(3) { transition-delay: 0.8s; }
+.works__item.is-on .works__txt > :nth-child(4) { transition-delay: 0.9s; }
+.works__item.is-on .works__txt > :nth-child(5) { transition-delay: 1s; }
+.works__item.is-on .works__txt > :nth-child(6) { transition-delay: 1s; }
+.works__item.is-on .works__nums                { transition-delay: 0.6s; }
+
+.works__title span {
+  transform: translateY(110%);
+  transition: transform 1s;
+}
+
+.works__item.is-on .works__title span {
+  transform: translateY(0);
+  transition-delay: 0.6s;
+}

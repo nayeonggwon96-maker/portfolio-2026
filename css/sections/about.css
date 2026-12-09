@@ -1,0 +1,397 @@
+/* =========================================================
+   about.css — 2. ABOUT 섹션
+   Figma: ABOUT 01(정육면체 화면) → ABOUT 6(ABOUT ME 화면), 1920 × 1103px
+
+   [위치 계산 규칙]
+   이 섹션은 화면에 고정된 채 움직여서, 모든 요소를 "화면 세로 중앙" 기준으로 배치했어요.
+   Figma 프레임의 세로 중앙 = y 551.5px
+   → top: calc(50% + (Figma y - 551.5) ÷ 10 rem)
+   예) WHO의 y=476 → 476 - 551.5 = -75.5 → calc(50% - 7.55rem)
+   화면 높이가 Figma(1103px)와 달라도 정육면체가 항상 정중앙에 와요.
+   ========================================================= */
+
+.about {
+  position: relative;
+  background: var(--color-bg);
+}
+
+/* 화면 하나 크기의 무대 (스크롤하는 동안 고정돼요) */
+.about__stage {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- WHO / AM I ----------
+   Figma: Raleway 65px, 자간 6.5px / WHO x=246, AM I x=1437, y=476 */
+.about__title {
+  position: absolute;
+  top: calc(50% - 7.55rem);
+  z-index: 2;
+  overflow: hidden;            /* 아래에서 올라오는 등장 효과용 마스크 */
+  font-size: 6.5rem;
+  letter-spacing: 0.65rem;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* 화면(무대) 가운데 기준으로 배치해요. 1920 화면에서는 기존 27.6rem / 146.7rem과 같은 자리예요.
+   (rem은 스크롤바 폭까지 포함한 화면 너비 기준이라, 스크롤바가 있으면 가운데가 어긋나요) */
+.about__title--who { left: calc(50% - 68.4rem); }   /* Figma 246 + 30 (화면 중앙 정렬) */
+.about__title--ami { left: calc(50% + 50.7rem); }   /* Figma 1437 + 30 */
+
+.about__title-inner {
+  display: block;
+}
+
+.js .about__title-inner {
+  transform: translateY(110%);   /* about.js가 위로 올려요 */
+}
+
+/* ---------- 정육면체 ----------
+   Figma: 475 × 475px 검정 정사각형 (693, 314)
+   ※ Figma 원본은 x=930 중심이었지만, 화면 중앙(960)에 맞추기 위해 WHO·AM I·정육면체·문구를 모두 30px 오른쪽으로 옮겼어요 */
+.cube-scene {
+  position: absolute;
+  top: calc(50% - 23.75rem);         /* 세로는 화면 정중앙 */
+  left: calc(50% - 23.75rem);        /* 화면(무대) 정중앙 - 한 변의 절반 → 확대 후 화면과 같은 중심 */
+  z-index: 3;
+  width: 47.5rem;
+  height: 47.5rem;
+  perspective: 200rem;               /* 원근감: 작을수록 회전할 때 입체감이 커져요 */
+}
+
+/* 정육면체 중심을 반지름만큼 뒤로 보내서,
+   정면이 정확히 화면 평면(475px 크기)에 오도록 해요 */
+.cube-anchor {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translateZ(-23.75rem);
+}
+
+.cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  /* 회전 값은 about.js가 스크롤에 맞춰 바꿔요 */
+}
+
+.cube__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3.3rem;
+  background: var(--cube-bg);       /* 색은 variables.css의 --cube-* 값 */
+  border: 0.2rem solid var(--cube-edge);   /* LIGHT는 투명, DARK는 흰 테두리 */
+  color: var(--cube-ink);
+  backface-visibility: hidden;
+}
+
+/* 면마다 어두운 그림자 막: 회전할 때 각도에 따라 밝기가 달라져서 모서리가 보여요
+   (--shade 값은 about.js가 조절해요) */
+.cube__face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cube-shade);
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+/* 면 6개를 정육면체 모양으로 조립 (23.75rem = 한 변의 절반) */
+.cube__face--front  { transform: translateZ(23.75rem); }
+.cube__face--back   { transform: rotateY(180deg) translateZ(23.75rem); }
+.cube__face--top    { transform: rotateX(90deg) translateZ(23.75rem); }
+.cube__face--bottom { transform: rotateX(-90deg) translateZ(23.75rem); --shade: 0.14; }
+.cube__face--left   { transform: rotateY(-90deg) translateZ(23.75rem); --shade: 0.1; }
+.cube__face--right  { transform: rotateY(90deg) translateZ(23.75rem); --shade: 0.1; }
+
+/* 면 안의 글자 (Figma: Raleway ExtraBold 35px, 자간 4.2px / 한글 20px, 자간 2.4px) */
+.cube__heading {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: 0.42rem;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.cube__sub {
+  font-size: 2rem;
+  letter-spacing: 0.24rem;
+  line-height: normal;
+}
+
+/* ---------- 화면 전체로 커지는 평평한 면 ---------- */
+.about__plate {
+  position: absolute;
+  top: calc(50% - 23.75rem);    /* 정육면체 면과 같은 위치·크기에서 시작 */
+  left: calc(50% - 23.75rem);   /* 정육면체와 같은 기준(무대 가운데) → 커지는 동안 중심이 그대로 */
+  z-index: 4;
+  width: 47.5rem;
+  height: 47.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* 큐브 색에서 시작해서, 커지는 동안 검정으로 바뀌어요 (--plate-dark: 0 → 1, about.js가 움직여요)
+     LIGHT 모드는 큐브도 검정이라 처음부터 끝까지 검정이에요 */
+  background: color-mix(in srgb, var(--color-black) calc(var(--plate-dark, 0) * 100%), var(--cube-bg));
+  /* 큐브와 같은 테두리로 시작해서, 커지는 동안 사라져요 (화면 가장자리에 선이 남지 않게) */
+  border: 0.2rem solid color-mix(in srgb, transparent calc(var(--plate-dark, 0) * 100%), var(--cube-edge));
+  color: var(--cube-ink);
+  visibility: hidden;           /* 회전이 끝나는 순간 about.js가 보여줘요 */
+}
+
+/* ---------- 긴 문장 ----------
+   Figma: Raleway 35px, 자간 3.5px, 가운데 정렬, 중심 x=930, y=837 */
+.about__sentence {
+  position: absolute;
+  top: calc(50% + 28.55rem);
+  left: 50%;                    /* 화면(무대) 정중앙 = 정육면체 중심 */
+  z-index: 2;
+  transform: translateX(-50%);
+  /* 자간(letter-spacing)은 각 줄 마지막 글자 뒤에도 붙어서 글자가 왼쪽으로 쏠려 보여요.
+     같은 크기만큼 왼쪽 여백을 줘서 정확히 가운데로 맞춰요 */
+  padding-left: 0.35rem;
+  font-size: 3.5rem;
+  letter-spacing: 0.35rem;
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.js .about__sentence {
+  opacity: 0;
+}
+
+/* ---------- 스크롤 마우스 아이콘 / TOP (화면 아래쪽 기준) ---------- */
+/* 아이콘 모양은 common.css의 .scroll-mouse, 여기서는 위치만 정해요 */
+.about__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.8rem;   /* 화살표까지 포함한 전체 아이콘의 아래 여백 */
+  z-index: 6;
+  transform: translateX(-50%);
+  color: var(--color-text);   /* 테두리·휠 색 (ABOUT ME 화면에서는 아래 .is-on-dark로 흰색) */
+}
+
+.top-btn {
+  position: absolute;
+  right: 3.1rem;
+  bottom: 2.8rem;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.top-btn__icon {
+  position: relative;
+  width: 5.4rem;
+  height: 5.4rem;
+  transition: transform 0.3s ease;
+}
+
+.top-btn:hover .top-btn__icon {
+  transform: translateY(-0.4rem);
+}
+
+.top-btn__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 흰색 아이콘은 검정 화면에서만 보여요 (about.js가 바꿔요) */
+.top-btn__img--white {
+  opacity: 0;
+}
+
+.top-btn__label {
+  font-size: 1.7rem;
+  font-weight: 300;
+  line-height: 1.6rem;
+  color: var(--color-text);
+}
+
+/* ABOUT ME(검정) 화면에서는 흰색 — about.js가 is-on-dark 클래스를 붙였다 뗐다 해요 */
+.about__scroll.is-on-dark,
+.top-btn__label.is-on-dark {
+  color: var(--color-white);
+}
+
+/* ---------- ABOUT ME 화면 (Figma ABOUT 6, 검정 배경) ---------- */
+.about-me {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  color: var(--color-white);
+  pointer-events: none;         /* 다 나타나기 전에는 클릭되지 않게 */
+}
+
+.about-me.is-active {
+  pointer-events: auto;
+}
+
+/* 가운데 정렬 요소들의 공통 배치 */
+.about-me__title,
+.about-me__subtitle,
+.about-me__view,
+.about-me__keyword,
+.about-me__desc {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  line-height: normal;
+}
+
+/* ABOUT ME: Rammetto One 120px, y=173 */
+.about-me__title {
+  top: calc(50% - 37.85rem);
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 12rem;
+}
+
+.about-me__title-inner {
+  display: block;
+}
+
+.js .about-me__title-inner {
+  transform: translateY(110%);
+}
+
+/* What makes me different ?: Ramabhadra 30px, y=366 */
+.about-me__subtitle {
+  top: calc(50% - 18.55rem);
+  font-family: 'Ramabhadra', var(--font-base);
+  font-size: 3rem;
+}
+
+/* View 버튼: 140 × 44px, 흰 테두리, y=448 */
+.about-me__view {
+  top: calc(50% - 10.35rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 14rem;
+  height: 4.4rem;
+  border: 0.1rem solid var(--color-white);
+  border-radius: 5rem;
+  font-size: 2.4rem;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.about-me__view:hover {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* 큰 원 (Figma: 1764 × 1516px, x=78, y=612) */
+.about-me__arc {
+  position: absolute;
+  left: calc(50% - 88.2rem);       /* 화면(무대) 가운데 - 가로 반지름 882px → 원의 중심이 화면 정중앙 */
+  top: calc(50% + 6.05rem);
+  width: 176.4rem;
+  height: 151.6rem;
+  max-width: none;
+}
+
+/* ---------- 원 위를 도는 점 + 번호 ----------
+   위치(x, y)와 기울기, 점 색은 about.js가 계산해서 넣어요.
+   Figma 기준 자리: 맨 위(960, 612) / 오른쪽(1646, 893) / 왼쪽(289, 878) */
+.about-me__wheel {
+  position: absolute;
+  inset: 0;
+}
+
+.wheel-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* 점: Figma 31px 원 */
+.wheel-item__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.1rem;
+  height: 3.1rem;
+  margin: -1.55rem 0 0 -1.55rem;    /* 점의 중심이 계산한 위치에 오도록 */
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+/* 번호 [ 01 ]: Ramabhadra 20px, 점 바깥쪽에 원을 따라 기울어져요 */
+.wheel-item__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: 'Ramabhadra', var(--font-base);
+  font-size: 2rem;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* 가운데 키워드 묶음: 3개가 같은 자리에 겹쳐 있고, 지금 차례인 것만 보여요 */
+.about-me__traits {
+  position: absolute;
+  inset: 0;
+}
+
+.about-me__trait {
+  position: absolute;
+  inset: 0;
+}
+
+.about-me__trait + .about-me__trait {
+  opacity: 0;                       /* 처음엔 01(DETAIL)만 보여요 */
+}
+
+/* 점에 붙은 선 (Figma: 172px, 맨 위 점 아래 x=960, y=652)
+   위치와 기울기는 about.js가 점 위치에 맞춰 계산해요.
+   선의 왼쪽 끝을 기준으로 돌아가요 (점 쪽 끝이 고정된 채 원 안쪽을 향해요) */
+.wheel-item__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 17.2rem;
+  max-width: none;
+  height: 1px;
+  margin-top: -0.5px;               /* 선 두께의 가운데가 계산한 위치에 오도록 */
+  transform-origin: 0 50%;
+}
+
+/* DETAIL: Ramabhadra 40px, y=818 */
+.about-me__keyword {
+  top: calc(50% + 26.65rem);
+  font-family: 'Ramabhadra', var(--font-base);
+  font-size: 4rem;
+}
+
+/* 설명: 20px, y=890 */
+.about-me__desc {
+  top: calc(50% + 33.85rem);
+  font-family: 'Ramabhadra', var(--font-base);
+  font-size: 2rem;
+}
+
+/* 키워드가 바뀔 때 커지고 작아지는 기준점 = 키워드 한가운데 (초점 당기기, about.js) */
+.about-me__trait {
+  transform-origin: 50% calc(50% + 29rem);
+}
+
+/* 처음엔 숨겨두고 about.js가 스크롤에 맞춰 보여줘요 */
+.js .about-me [data-about-in] {
+  opacity: 0;
+}

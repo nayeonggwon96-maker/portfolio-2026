@@ -1,0 +1,507 @@
+/* =========================================================
+   about-detail.css — ABOUT ME 상세 패널
+   Figma: 클로드 > ABOUT 5 (PROFILE) · ABOUT 6 (MY JOURNEY) · ABOUT 7 (CERTIFICATIONS)
+   각 화면 안의 위치는 "화면 왼쪽 위" 기준 Figma 좌표 ÷ 10 (rem)이에요. (1rem = Figma 10px)
+   ========================================================= */
+
+/* ---------- 패널 전체 ---------- */
+.about-detail {
+  position: fixed;
+  inset: 0;
+  z-index: 900;                  /* 헤더·ABOUT보다 위, 로딩 화면보다 아래 */
+  background: var(--color-bg);
+  visibility: hidden;            /* about-detail.js가 열 때 보여줘요 */
+  clip-path: circle(0 at 50% 50%);  /* 열 때 about-detail.js가 원을 키워서 보여줘요 (원형 전환) */
+  outline: none;                 /* 열릴 때 패널에 포커스를 줘도 테두리는 안 보이게 */
+}
+
+/* 패널 안에서만 스크롤되는 영역 */
+.about-detail__scroller {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;  /* 패널 끝에서 뒤 페이지가 같이 스크롤되지 않게 */
+  scrollbar-width: none;         /* 기본 스크롤바 숨기기 */
+}
+
+.about-detail__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- 상단: BACK + 메뉴 + 토글 (스크롤해도 항상 위에) ---------- */
+.about-detail .about-detail__header {
+  opacity: 1;                    /* 공통 .header의 "처음엔 숨김" 규칙을 덮어써요 */
+  z-index: 20;                   /* 스크롤되는 화면보다 위 */
+  pointer-events: none;          /* 헤더의 빈 공간은 클릭이 아래로 통과하게 */
+}
+
+.about-detail__header .back-btn,
+.about-detail__header .header__right {
+  pointer-events: auto;          /* 버튼·메뉴는 그대로 누를 수 있게 */
+}
+
+/* BACK 버튼 (Figma Frame 52: 107 × 41px, 테두리 둥근 알약) — 흰 배경용으로 검정 */
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2.5rem;            /* Figma y=45 */
+  padding: 0.8rem 1rem;
+  border: 0.1rem solid var(--color-text);
+  border-radius: 5rem;
+  font-size: 1.8rem;
+  letter-spacing: 0.144rem;
+  line-height: normal;
+  opacity: 0.45;                 /* ★ 연하게: 숫자가 작을수록 더 연해요 (1 = 진한 검정) */
+  transition: background 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+}
+
+.back-btn__icon {
+  width: 2.1rem;
+  height: 2.1rem;
+  filter: invert(1);             /* Figma의 흰 화살표를 검정으로 */
+  transition: filter 0.3s ease;
+}
+
+.back-btn:hover {
+  opacity: 1;                    /* 마우스를 올리면 진하게 */
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.back-btn:hover .back-btn__icon {
+  filter: none;
+}
+
+/* 키보드로 이동했을 때 표시되는 테두리 (브라우저 기본 파란색 대신 검정) */
+.back-btn:focus-visible {
+  outline: 0.2rem solid var(--color-text);
+  outline-offset: 0.3rem;
+}
+
+.back-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* 패널이 열릴 때 자동으로 BACK에 포커스가 가는데, 그때는 테두리를 숨겨요
+   (버튼 테두리와 겹쳐 두 겹으로 보이지 않게). Tab 키로 이동하면 다시 보여요 */
+.back-btn.is-auto-focus:focus-visible {
+  outline: none;
+}
+
+/* ---------- 화면 한 장 (Figma 프레임 1920 × 1103) ---------- */
+/* 화면 한 장 = 브라우저 화면 높이 하나. 안의 요소는 Figma 좌표로 놓여요 */
+.detail-page {
+  position: relative;
+  height: 100vh;
+  min-height: 90rem;             /* 창이 아주 낮아도 내용이 SCROLL DOWN과 겹치지 않게 */
+  overflow: hidden;
+}
+
+.detail-page > * {
+  position: absolute;
+}
+
+/* 화면 제목 [PROFILE] 등: Raleway SemiBold 60px, 자간 3px, (106, 126) */
+.detail-page__title {
+  top: 12.6rem;
+  left: 10.6rem;
+  font-size: 6rem;
+  font-weight: 600;
+  letter-spacing: 0.3rem;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* 제목 열림 인터랙션용: 괄호 [ ] 와 글자를 따로 움직여요 (about-detail.js)
+   처음엔 괄호가 글자 가운데에서 [] 로 닫혀 있다가 → 양쪽으로 열리며 글자가 드러나요 */
+.title__bracket,
+.title__text {
+  display: inline-block;
+}
+
+/* 스크롤 마우스 아이콘: 화면 가운데 아래 (모양은 common.css의 .scroll-mouse) */
+.detail-page__scroll {
+  left: 50%;
+  bottom: 1.8rem;   /* 화살표까지 포함한 전체 아이콘의 아래 여백 */
+  transform: translateX(-50%);
+}
+
+/* Noto Sans를 쓰는 글자들 (한글은 Noto Sans KR로) */
+.profile__tag,
+.journey__year,
+.journey__name,
+.journey__desc,
+.cert {
+  font-family: 'Noto Sans', 'Noto Sans KR', sans-serif;
+}
+
+/* =========================================================
+   화면 1: PROFILE (Figma ABOUT 5)
+   ========================================================= */
+/* 사진 자리: 542 × 541px, 둥근 모서리 44px, (271, 295) */
+.profile__photo {
+  top: 29.5rem;
+  left: 27.1rem;
+  width: 54.2rem;
+  height: 54.1rem;
+  overflow: hidden;
+  background: var(--color-placeholder);
+  border-radius: 4.4rem;
+}
+
+.profile__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 이름: Raleway ExtraBold 62px, (1029, 280) */
+.profile__name {
+  top: 28rem;
+  left: 102.9rem;
+  font-size: 6.2rem;
+  font-weight: 800;
+  letter-spacing: -0.062rem;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* 키워드(영문): Raleway 30px, #4b4b4b, (1029, 395) */
+.profile__keywords {
+  top: 39.5rem;
+  left: 102.9rem;
+  font-size: 3rem;
+  letter-spacing: 0.09rem;
+  color: var(--color-gray-dark);
+  line-height: normal;
+  white-space: pre;              /* 단어 사이 공백 3칸을 그대로 */
+}
+
+/* 키워드(한글): 27px, (1029, 472) */
+.profile__keywords-ko {
+  top: 47.2rem;
+  left: 102.9rem;
+  font-family: 'Raleway', 'Noto Sans KR', sans-serif;
+  font-size: 2.7rem;
+  letter-spacing: 0.081rem;
+  color: var(--color-gray-dark);
+  line-height: normal;
+  white-space: pre;
+}
+
+/* 키워드 사이 점 */
+.profile__dot--en1,
+.profile__dot--en2 { top: 41.1rem; width: 0.4rem; height: 0.4rem; }
+.profile__dot--en1 { left: 114.4rem; }
+.profile__dot--en2 { left: 141.6rem; }
+
+.profile__dot--ko1,
+.profile__dot--ko2 { top: 48.7rem; width: 0.2rem; height: 0.2rem; }
+.profile__dot--ko1 { left: 111.6rem; }
+.profile__dot--ko2 { left: 119rem; }
+
+/* 태그 3개: 145 × 39px, 둥근 알약, y=546 */
+.profile__tags {
+  inset: 0;
+  pointer-events: none;
+}
+
+.profile__tag {
+  position: absolute;
+  top: 54.6rem;
+  width: 14.5rem;
+  height: 3.9rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-chip);
+  border: 0.1rem solid var(--color-chip-border);   /* LIGHT는 투명, DARK는 흰색 */
+  border-radius: 5rem;
+  font-size: 1.8rem;
+  font-weight: 500;
+  letter-spacing: -0.018rem;
+  color: var(--color-chip-ink);
+  white-space: nowrap;
+}
+
+.profile__tag--1 { left: 102.2rem; }
+.profile__tag--2 { left: 119.8rem; }
+.profile__tag--3 { left: 137.4rem; }
+
+/* 자기소개: Raleway Medium 22px, 줄 간격 32px, 70% 검정, (1022, 626) */
+.profile__desc {
+  top: 62.6rem;
+  left: 102.2rem;
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: 0.11rem;
+  line-height: 3.2rem;
+  color: var(--color-sub-70);
+  white-space: nowrap;
+}
+
+/* 툴 아이콘 60px (y=763) */
+.profile__tools {
+  inset: 0;
+  pointer-events: none;
+}
+
+.profile__tool {
+  position: absolute;
+  top: 76.3rem;
+  width: 6rem;
+  height: 6rem;
+}
+
+.profile__tool img {
+  width: 100%;
+  height: 100%;
+}
+
+.profile__tool--ps     { left: 102.2rem; }
+.profile__tool--ai     { left: 111.8rem; }
+.profile__tool--vscode { left: 130.2rem; }
+.profile__tool--claude { left: 139.8rem; }
+
+.profile__tool--vscode img,
+.profile__tool--claude img {
+  border-radius: 0.4rem;
+}
+
+/* Figma 아이콘: 흰 둥근 상자 52 × 58px 안에 로고 27 × 40px */
+.profile__tool--figma {
+  left: 121.4rem;
+  width: 5.2rem;
+  height: 5.78rem;
+  background: #fffcfc;
+  border-radius: 0.8rem;
+}
+
+.profile__tool--figma img {
+  position: absolute;
+  top: 0.97rem;
+  left: 1.21rem;
+  width: 2.71rem;
+  height: 3.95rem;
+}
+
+/* =========================================================
+   화면 2: MY JOURNEY (Figma ABOUT 6)
+   ========================================================= */
+/* 가로선: 첫 네모 ~ 마지막 네모 (x 238 → 1632, y=571) */
+.journey__line {
+  top: 57.05rem;
+  left: 23.8rem;
+  width: 139.4rem;
+  max-width: none;
+  height: 1px;
+}
+
+.journey__list {
+  inset: 0;
+}
+
+.journey__item > * {
+  position: absolute;
+}
+
+/* 네모 표시 30px (y=556) */
+.journey__mark {
+  top: 55.6rem;
+  width: 3rem;
+  height: 3rem;
+  background: var(--color-text);
+}
+
+/* 연도·이름·설명 묶음: 네모의 가운데에 맞춰 가운데 정렬 */
+.journey__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+  text-align: center;
+  white-space: nowrap;
+  line-height: normal;
+  transform: translateX(-50%);   /* left 값 = 네모의 가운데 */
+}
+
+/* 연도: 33px */
+.journey__year {
+  font-size: 3.3rem;
+  font-weight: 500;
+  letter-spacing: -0.033rem;
+}
+
+/* 이름: 23px, #565656 */
+.journey__name {
+  font-size: 2.3rem;
+  font-weight: 500;
+  letter-spacing: -0.023rem;
+  color: var(--color-gray-mid);
+}
+
+/* 설명: 19px, #838282 */
+.journey__desc {
+  font-size: 1.9rem;
+  letter-spacing: -0.019rem;
+  color: var(--color-gray-light);
+}
+
+/* 선 아래쪽 항목 (2019, 2023, 2026): y=656 / 선 위쪽 항목 (2020, 2025): y=332 */
+.journey__item--2019 .journey__text,
+.journey__item--2023 .journey__text,
+.journey__item--2026 .journey__text { top: 65.6rem; }
+.journey__item--2020 .journey__text,
+.journey__item--2025 .journey__text { top: 33.2rem; }
+
+/* 항목별 가로 위치: 네모 x / 글자 묶음은 네모 가운데(x + 15px) */
+.journey__item--2019 .journey__mark { left: 21rem; }
+.journey__item--2019 .journey__text { left: 22.5rem; }
+
+.journey__item--2020 .journey__mark { left: 57.1rem; }
+.journey__item--2020 .journey__text { left: 58.6rem; }
+
+.journey__item--2023 .journey__mark { left: 93.4rem; }
+.journey__item--2023 .journey__text { left: 94.9rem; }
+
+.journey__item--2025 .journey__mark { left: 127.2rem; }
+.journey__item--2025 .journey__text { left: 128.7rem; }
+
+.journey__item--2026 .journey__mark { left: 163.1rem; }
+.journey__item--2026 .journey__text { left: 164.6rem; }
+
+/* =========================================================
+   화면 3: CERTIFICATIONS (Figma ABOUT 7)
+   ========================================================= */
+/* 설명: Raleway Medium 22px, 줄 간격 36px, 50% 검정, (106, 240) */
+.skills__desc {
+  top: 24rem;
+  left: 10.6rem;
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: 0.132rem;
+  line-height: 3.6rem;
+  color: var(--color-sub-50);
+  white-space: nowrap;
+}
+
+/* 폴더 전체 영역: Figma (734, 422), 453 × 299px */
+.skills__folder {
+  top: 42.2rem;
+  left: 73.4rem;
+  width: 45.286rem;
+  height: 29.897rem;
+}
+
+.skills__folder > * {
+  position: absolute;
+}
+
+.skills__folder-back {
+  top: 0;
+  left: 0;
+  width: 45.286rem;
+  height: 29.897rem;
+  max-width: none;
+}
+
+/* 자격증 카드: 193 × 206px, 둥근 모서리 30px, 그림자 (y=504 → 폴더 기준 8.2rem) */
+.cert {
+  top: 8.2rem;
+  width: 19.3rem;
+  height: 20.6rem;
+  overflow: hidden;
+  background: var(--color-bg);
+  border: 0.1rem solid var(--color-text);
+  border-radius: 3rem;
+  box-shadow: 0 0.4rem 0.4rem rgba(0, 0, 0, 0.25);
+  will-change: transform;
+}
+
+/* 겹쳐진 자리 (Figma x - 734) */
+.cert--acp-ps { left: 4.7rem; }
+.cert--acp-ai { left: 9.8rem; }
+.cert--gtq    { left: 15.8rem; }
+.cert--gtqi   { left: 21.1rem; }
+
+/* 카드 안 글자: 위에서 아래로 14px 간격 (카드 기준 30, 20) */
+.cert__info {
+  position: absolute;
+  top: 2rem;
+  left: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.cert__name    { font-size: 3.4rem; font-weight: 800; letter-spacing: -0.034rem; }
+.cert__subject { font-size: 1.5rem; letter-spacing: -0.015rem; }
+.cert__date    { font-size: 1.3rem; letter-spacing: -0.013rem; }
+.cert__org     { font-size: 1rem;   letter-spacing: -0.01rem; color: var(--color-sub-50); }
+
+/* 로고 25px (카드 기준 137, 149) */
+.cert__logo {
+  position: absolute;
+  top: 14.9rem;
+  left: 13.7rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+
+.cert__logo--adobe {
+  top: 15.025rem;
+  height: 2.21rem;
+}
+
+/* 쌓이는 순서: 뒷판(0) < 자격증(폴더 안 1) < 앞주머니(3) < 밖으로 나온 자격증(4, about-detail.js가 바꿔요) */
+.skills__folder-back { z-index: 0; }
+.cert               { z-index: 1; }
+.skills__pocket     { z-index: 3; }
+
+/* 앞주머니: 반투명 유리 판 (Figma: 453 × 252px, rotateX -28°, y=561.8 → 폴더 기준) */
+.skills__pocket {
+  top: 13.981rem;
+  left: 0;
+  width: 45.286rem;
+  height: 25.219rem;
+}
+
+.skills__pocket-glass {
+  position: absolute;
+  inset: 0;
+  background: var(--color-glass);
+  border-radius: 2.6rem;
+  box-shadow: 0 0.4rem 0.4rem rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(0.6rem);
+  backdrop-filter: blur(0.6rem);   /* 뒤의 카드가 흐릿하게 비쳐 보이는 유리 효과 */
+  transform: rotateX(-28deg);
+}
+
+/* 화살표 버튼 69px (앞주머니 기준 358, 148) */
+.skills__arrow {
+  position: absolute;
+  top: 14.825rem;
+  left: 35.796rem;
+  width: 6.884rem;
+  height: 6.884rem;
+  transition: transform 0.3s ease;
+}
+
+.skills__arrow img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+
+.skills__arrow:hover {
+  transform: scale(1.08);
+}
+
+/* 펼쳐졌을 때 화살표가 반대 방향을 가리키도록 */
+.skills__folder.is-open .skills__arrow img {
+  transform: rotate(180deg);
+}

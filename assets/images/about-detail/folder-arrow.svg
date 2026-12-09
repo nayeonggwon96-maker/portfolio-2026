@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="39.6876" height="39.6876" viewBox="0 0 39.6876 39.6876" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 27">
+<circle id="Ellipse 19" cx="19.8438" cy="19.8438" r="19.8438" fill="black" fill-opacity="0.8"/>
+<g id="arrow_back">
+<mask id="mask0_0_4" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="4" y="4" width="33" height="32">
+<rect id="Bounding box" width="22.3659" height="22.3659" transform="matrix(-0.735254 0.677792 0.677792 0.735254 21.331 4.27469)" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_4)">
+<path id="arrow_back_2" d="M24.176 18.1252L23.8761 25.4995L25.7368 25.5587L26.1652 15.024L15.6305 14.5956L15.5384 16.4549L22.9127 16.7548L14.5705 24.4451L15.8338 25.8155L24.176 18.1252Z" fill="white"/>
+</g>
+</g>
+</g>
+</svg>

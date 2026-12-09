@@ -1,0 +1,417 @@
+/* =========================================================
+   common.css — 여러 섹션이 함께 쓰는 스타일
+   (기본 글꼴, 헤더, LIGHT/DARK 토글)
+   ========================================================= */
+
+body {
+  font-family: var(--font-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- HEADER ----------
+   Figma 위치: 로고 (43, 31) / 메뉴 y=30 / 토글 (1808, 31) */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  /* ★ 헤더 위쪽 여백 (Figma 30px → 20px로 줄임) */
+  padding: 2rem var(--page-margin) 0;
+}
+
+/* JS가 켜져 있으면 처음엔 숨겨두고 intro.js가 위에서 내려오게 해요 */
+.js .header {
+  opacity: 0;
+}
+
+.header__logo {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.1rem; /* 로고는 메뉴보다 1px 아래 (y=31) */
+  line-height: normal;
+}
+
+.header__title {
+  font-size: 5rem;           /* 50px */
+  letter-spacing: 1.35rem;   /* 13.5px */
+}
+
+/* PORTFOLIO 한 글자씩 등장용 (intro.js가 글자마다 감싸요). inline-block이어야 위아래로 움직일 수 있어요 */
+.split-letter {
+  display: inline-block;
+}
+
+.header__name {
+  margin-top: 0.4rem;        /* PORTFOLIO와 이름 사이 간격 */
+  font-size: 2rem;           /* 20px */
+}
+
+.header__right {
+  display: flex;
+  align-items: center;       /* 메뉴 글자와 토글의 세로 중심을 맞춰요 */
+  gap: 4rem;                 /* 메뉴와 토글 사이 40px */
+  /* ★ 메뉴 위쪽 추가 여백: 숫자를 키우면 메뉴가 더 아래로 내려가요 */
+  padding-top: 1.6rem;
+}
+
+.header__nav {
+  display: flex;
+  gap: 2.8rem;               /* 메뉴 사이 28px */
+  font-size: 1.7rem;         /* 17px */
+  line-height: normal;
+}
+
+.header__nav a {
+  position: relative;
+}
+
+/* 메뉴에 마우스를 올리면 밑줄이 왼쪽에서 오른쪽으로 그려져요 */
+.header__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.2rem;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+}
+
+.header__nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- LIGHT / DARK 토글 ----------
+   [동작] 첫 진입 때 작은 원으로 나타났다가 → 가운데를 기준으로 좌우로 펼쳐져 LIGHT | DARK가 보여요
+          → 그 뒤로는 펼친 그대로, 클릭하면 알약이 반대 모드로 미끄러져요 (js/theme-toggle.js)
+   ※ 버튼 자리(110 × 30px)는 항상 그대로라서, 펼치거나 접어도 메뉴 위치는 움직이지 않아요.
+   ★ 크기를 바꾸려면 아래 변수 3개만 고치세요. */
+.theme-toggle {
+  --toggle-w: 11rem;         /* 펼쳤을 때 너비 110px (= 버튼 자리 너비) */
+  --toggle-h: 3rem;          /* 높이 30px (= 접혔을 때 원의 지름) */
+  --toggle-ease: cubic-bezier(0.76, 0, 0.24, 1);   /* 펼치기·접기 속도 곡선: 천천히 → 빠르게 → 부드럽게 멈춤 */
+
+  position: relative;
+  flex-shrink: 0;
+  width: var(--toggle-w);
+  height: var(--toggle-h);
+  font-family: 'Inter', var(--font-base);
+}
+
+/* 테두리 캡슐: 이 상자의 너비가 원(30px) ↔ 캡슐(110px)로 바뀌어요.
+   가운데에 고정돼 있어서 양옆으로 똑같이 늘어나요 */
+.theme-toggle__track {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--toggle-h);
+  height: 100%;
+  transform: translateX(-50%);
+  border: 0.1rem solid var(--color-text);
+  border-radius: 3rem;
+  overflow: hidden;          /* 펼쳐지는 동안 안쪽 내용이 가운데부터 드러나요 */
+  transition: width 0.6s var(--toggle-ease);
+}
+
+.theme-toggle.is-expanded .theme-toggle__track {
+  width: var(--toggle-w);
+}
+
+/* 펼쳤을 때 보이는 내용: LIGHT | DARK 두 칸 + 검정 알약
+   항상 펼친 크기로 가운데에 놓여 있고, 캡슐이 넓어지면서 보여요 */
+.theme-toggle__options {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--toggle-w) - 0.2rem);
+  height: 100%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.theme-toggle.is-expanded .theme-toggle__options {
+  opacity: 1;
+  transition-delay: 0.15s;   /* 펼쳐지기 시작한 뒤에 나타나요 */
+}
+
+/* 선택된 칸 뒤의 검정 알약: DARK를 고르면 오른쪽으로 미끄러져요 */
+.theme-toggle__pill {
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: 0.3rem;
+  width: calc((100% - 0.8rem) / 2);
+  border-radius: 3rem;
+  background: var(--color-text);
+  transition: transform 0.45s var(--toggle-ease);
+}
+
+.theme-toggle.is-dark .theme-toggle__pill {
+  transform: translateX(calc(100% + 0.2rem));
+}
+
+/* LIGHT / DARK 각각의 칸 */
+.theme-toggle__option {
+  position: relative;        /* 알약보다 위에 보이게 */
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;         /* 9px */
+  letter-spacing: 0.05rem;
+  color: var(--color-text);
+  transition: color 0.45s var(--toggle-ease);
+}
+
+/* 알약 위에 있는 칸은 흰 글씨 */
+.theme-toggle:not(.is-dark) .theme-toggle__option--light,
+.theme-toggle.is-dark .theme-toggle__option--dark {
+  color: var(--color-bg);        /* 알약과 반대색 (LIGHT: 흰 글씨 / DARK: 진회색 글씨) */
+}
+
+/* 아이콘: 원래 해(sun)는 흰색, 달(moon)은 검정 이미지예요.
+   알약 위에서는 흰색, 밖에서는 검정이 되도록 필요할 때만 색을 뒤집어요(invert) */
+.theme-toggle__icon {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  transition: filter 0.45s var(--toggle-ease);
+}
+
+/* DARK 상태: 해는 알약 밖(→ 검정), 달은 알약 위(→ 흰색) → 둘 다 뒤집기 */
+.theme-toggle.is-dark .theme-toggle__options .theme-toggle__icon {
+  filter: invert(1);
+}
+
+/* 접혔을 때 보이는 원: 검정 원 안에 지금 모드의 아이콘 하나 */
+.theme-toggle__badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--toggle-h) - 0.8rem);
+  height: calc(var(--toggle-h) - 0.8rem);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--color-text);
+  transition: opacity 0.35s ease 0.25s, transform 0.5s var(--toggle-ease) 0.15s;
+}
+
+.theme-toggle.is-expanded .theme-toggle__badge {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition: opacity 0.2s ease, transform 0.3s var(--toggle-ease);
+}
+
+/* 원 안의 달 아이콘: DARK가 되면 돌면서 나타나요 (LIGHT일 땐 빈 검정 원) */
+.theme-toggle__badge .theme-toggle__icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition: opacity 0.4s ease, transform 0.6s var(--toggle-ease);
+}
+
+/* 검정 원 안의 달 아이콘은 흰색으로 */
+.theme-toggle__badge .theme-toggle__icon--moon {
+  filter: invert(1);
+}
+
+.theme-toggle__badge .theme-toggle__icon--moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.theme-toggle.is-dark .theme-toggle__badge .theme-toggle__icon--moon {
+  opacity: 1;
+  transform: none;
+}
+
+/* 키보드로 이동했을 때 위치가 보이도록 */
+.theme-toggle:focus-visible {
+  outline: none;
+}
+
+.theme-toggle:focus-visible .theme-toggle__track {
+  outline: 0.2rem solid var(--color-text);
+  outline-offset: 0.2rem;
+}
+
+/* 움직임 줄이기 설정이면 애니메이션 없이 바로 바뀌어요 */
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle * {
+    transition: none !important;
+  }
+}
+
+/* ---------- 스크롤 안내 마우스 아이콘 (SCROLL DOWN 대신, D안) ----------
+   얇은 세로형 마우스 + 아래 화살표 2개.
+   휠은 내려갔다 올라오기를 반복하고, 화살표는 위→아래 순서로 깜빡여요.
+   색은 부모의 color를 따라가요 (currentColor) → 흰 배경엔 검정, 검정 배경엔 흰색.
+   크기: .scroll-mouse__body의 width/height / 휠 이동 거리: --scroll-mouse-travel
+   속도: --scroll-mouse-dur / 화살표 크기: .scroll-mouse__chev의 width/height */
+.scroll-mouse {
+  --scroll-mouse-travel: 0.8rem;                 /* 휠이 내려가는 거리 */
+  --scroll-mouse-dur: 1.8s;                      /* 한 번 반복하는 시간 */
+  --scroll-mouse-line: max(1px, 0.15rem);        /* 선 두께 (최소 1px) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+/* 마우스 몸체 */
+.scroll-mouse__body {
+  position: relative;
+  display: block;
+  width: 2.2rem;                                 /* 22px */
+  height: 3.4rem;                                /* 34px */
+  border: var(--scroll-mouse-line) solid currentColor;
+  border-radius: 1.1rem;                         /* 폭의 절반 → 위아래가 둥근 캡슐 */
+}
+
+/* 안쪽 휠 */
+.scroll-mouse__wheel {
+  position: absolute;
+  top: 0.6rem;
+  left: 50%;
+  width: max(2px, 0.3rem);
+  height: 0.7rem;
+  margin-left: calc(max(2px, 0.3rem) / -2);      /* 가운데 정렬 (transform은 애니메이션이 써요) */
+  border-radius: 0.3rem;
+  background: currentColor;
+  animation: scroll-mouse-wheel var(--scroll-mouse-dur) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* 아래 화살표 (네모의 오른쪽·아래 선만 그리고 45° 돌려서 ∨ 모양) */
+.scroll-mouse__chev {
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: -0.2rem;                           /* 두 화살표를 촘촘하게 */
+  border-right: var(--scroll-mouse-line) solid currentColor;
+  border-bottom: var(--scroll-mouse-line) solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.15;
+  animation: scroll-mouse-chev var(--scroll-mouse-dur) ease-in-out infinite;
+}
+
+.scroll-mouse__chev + .scroll-mouse__chev {
+  animation-delay: 0.25s;                        /* 두 번째 화살표는 조금 늦게 → 아래로 흐르는 느낌 */
+}
+
+/* 휠: 위 → 아래로 내려가며 살짝 흐려졌다가, 다시 위로 올라와요 */
+@keyframes scroll-mouse-wheel {
+  0%, 10%   { transform: translateY(0); opacity: 1; }
+  50%       { transform: translateY(var(--scroll-mouse-travel)); opacity: 0.3; }
+  90%, 100% { transform: translateY(0); opacity: 1; }
+}
+
+/* 화살표: 흐림 → 진하게 → 흐림 */
+@keyframes scroll-mouse-chev {
+  0%, 100% { opacity: 0.15; }
+  40%      { opacity: 1; }
+}
+
+/* 움직임 줄이기 설정이면 멈춰 있고, 화살표는 또렷하게 보여요 */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-mouse__wheel,
+  .scroll-mouse__chev {
+    animation: none;
+  }
+  .scroll-mouse__chev {
+    opacity: 1;
+  }
+}
+
+/* ---------- 아직 구현 전인 섹션 자리 ---------- */
+.section-placeholder {
+  height: 110.3rem;
+}
+
+/* =========================================================
+   다크모드 (<html data-theme="dark">)
+   색 대부분은 css/variables.css의 변수가 알아서 바꿔요.
+   여기에는 "검정 그림(이미지)"처럼 변수로 못 바꾸는 것만 모았어요.
+   ========================================================= */
+
+/* LIGHT/DARK 토글: 다크모드에선 알약이 흰색이라 아이콘을 뒤집지 않아요
+   (해 = 원래 흰색 → 알약 밖 진회색 위에서 그대로, 달 = 원래 검정 → 흰 알약 위에서 그대로) */
+html[data-theme="dark"] .theme-toggle.is-dark .theme-toggle__options .theme-toggle__icon {
+  filter: none;
+}
+
+/* 검정 선·점·화살표 그림 → 흰색으로 뒤집기 */
+html[data-theme="dark"] .top-btn__img--black,      /* ABOUT 첫 화면 TOP 화살표 */
+html[data-theme="dark"] .contact__top-icon,        /* CONTACT TOP 화살표 */
+html[data-theme="dark"] .journey__line,            /* MY JOURNEY 연결선 */
+html[data-theme="dark"] .profile__dot {            /* PROFILE 가운뎃점 */
+  filter: invert(1);
+}
+
+/* 자격증 폴더: 다크 유리 (앞주머니 색은 variables.css의 --color-glass)
+   뒤판(밝은 회색 그림)은 어둡게, 앞주머니는 위쪽 가장자리에 얇은 빛, 화살표 버튼은 밝은 원으로 */
+html[data-theme="dark"] .skills__folder-back {
+  filter: brightness(0.27);
+}
+html[data-theme="dark"] .skills__pocket-glass {
+  -webkit-backdrop-filter: blur(1.2rem) saturate(1.6);
+  backdrop-filter: blur(1.2rem) saturate(1.6);
+  box-shadow: inset 0 0.1rem 0 rgba(255, 255, 255, 0.18), 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5);
+}
+html[data-theme="dark"] .skills__arrow img {
+  filter: invert(1);
+}
+
+/* 자격증 카드 4장: 다크모드에서도 LIGHT와 같은 흰 카드 (흰 바탕 + 검정 테두리·글자)
+   카드 안에서만 색 변수를 LIGHT 값으로 되돌려요 */
+html[data-theme="dark"] .cert {
+  --color-bg: #ffffff;
+  --color-text: #000000;
+  --color-sub-50: rgba(0, 0, 0, 0.5);
+  color: var(--color-text);
+}
+
+/* BACK 버튼: 반투명(회색빛) 대신 라이트그레이로, 마우스를 올리면 흰 배경 + 검정 */
+html[data-theme="dark"] .back-btn {
+  opacity: 1;
+  border-color: var(--color-light-gray);
+  color: var(--color-light-gray);
+}
+html[data-theme="dark"] .back-btn:hover {
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+/* BACK 화살표: 평소엔 흰 화살표 그대로, 마우스를 올려 흰 배경이 되면 검정으로 */
+html[data-theme="dark"] .back-btn__icon {
+  filter: none;
+}
+html[data-theme="dark"] .back-btn:hover .back-btn__icon {
+  filter: invert(1);
+}
+
+/* ---------- 모드가 바뀔 때: 토글 버튼에서 원이 퍼져요 ----------
+   theme-toggle.js가 브라우저의 View Transition 기능으로 "바뀌기 전 화면"과 "바뀐 화면"을 겹쳐 놓고,
+   바뀐 화면을 원 모양으로 잘라서 키워요. (원 크기·속도는 theme-toggle.js의 SETTINGS에서) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;       /* 브라우저 기본 효과(서서히 겹치기)는 끄고 */
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;            /* 바뀐 화면이 위에 */
+}

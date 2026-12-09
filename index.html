@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTFOLIO | Kwon Na Yeong</title>
+
+  <!-- JavaScript가 켜져 있으면 <html>에 "js" 클래스를 붙여요.
+       등장 애니메이션 전에 글자를 미리 숨겨두는 데 사용해요. (JS가 꺼져 있으면 글자가 그냥 보여요) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- 로딩 화면은 같은 창에서 처음 한 번만 보여줘요.
+       이미 봤다면 "no-preloader" 클래스를 붙여서 화면에 그리기 전에 숨겨요. (검정 화면 깜빡임 방지)
+       처음이라면 "is-loading" 클래스로 로딩 중 스크롤을 막아요. -->
+  <script>
+    // 새로고침하면 완전히 처음으로: 로딩 화면 기록을 지우고, 주소의 #위치도 없애고, 맨 위에서 시작해요.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    try {
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'reload') {
+        sessionStorage.removeItem('preloaderShown');
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      }
+    } catch (e) {}
+    window.scrollTo(0, 0);
+
+    try {
+      if (sessionStorage.getItem('preloaderShown')) {
+        document.documentElement.classList.add('no-preloader');
+      } else {
+        document.documentElement.classList.add('is-loading');
+      }
+    } catch (e) {
+      document.documentElement.classList.add('is-loading');
+    }
+  </script>
+
+  <!-- 폰트: Raleway(영문, 굵기 300~800), Rammetto One(큰 제목), Ramabhadra(ABOUT ME 화면),
+       Inter(토글 글자), Rajdhani(WORKS 키워드), Pretendard(한글) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Noto+Sans:wght@400;500;800&family=Noto+Sans+KR:wght@400;500;800&family=Raleway:wght@300;400;500;600;700;800&family=Rammetto+One&family=Ramabhadra&family=Rajdhani:wght@600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+
+  <!-- CSS: 순서가 중요해요 (초기화 → 변수 → 공통 → 섹션) -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/sections/intro.css" />
+  <link rel="stylesheet" href="css/sections/preloader.css" />
+  <link rel="stylesheet" href="css/sections/about.css" />
+  <link rel="stylesheet" href="css/sections/about-detail.css" />
+  <link rel="stylesheet" href="css/sections/works.css" />
+  <link rel="stylesheet" href="css/sections/contact.css" />
+
+  <!-- 부드러운 스크롤(Lenis) 기본 스타일 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" />
+</head>
+<body>
+
+  <!-- ===================== PRELOADER (로딩 화면) ===================== -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__content">
+      <p class="preloader__message">
+        LOADING <span class="preloader__percent">0</span>%
+      </p>
+      <!-- 진행 막대: 헤더의 LIGHT/DARK 토글과 같은 알약 모양 -->
+      <div class="preloader__bar">
+        <div class="preloader__fill"></div>
+      </div>
+    </div>
+
+    <p class="preloader__copy">KWON NA YEONG — WEB DESIGN PORTFOLIO 2026</p>
+
+    <!-- 100%가 되면 흰 막대 자리에서 이 흰 화면이 커지면서 화면 전체를 덮어요 -->
+    <div class="preloader__cover"></div>
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <a class="header__logo" href="#intro">
+      <span class="header__title">PORTFOLIO</span>
+      <span class="header__name">Kwon Na Yeong</span>
+    </a>
+
+    <div class="header__right">
+      <nav class="header__nav" aria-label="주요 메뉴">
+        <a href="#about">ABOUT</a>
+        <a href="#works">WORKS</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+
+      <!-- LIGHT / DARK 토글: 토글 안의 상태 표시만 바뀌어요. (사이트 색이 바뀌는 다크 모드는 전체 완성 후 추가 예정) -->
+      <button class="theme-toggle" type="button" aria-label="화면 모드: LIGHT (눌러서 바꾸기)" aria-pressed="false">
+        <!-- 테두리 캡슐: 첫 진입 때 작은 원 → 좌우로 펼쳐진 뒤 계속 그대로 (js/theme-toggle.js) -->
+        <span class="theme-toggle__track">
+          <!-- 접혔을 때: 검정 원 (LIGHT일 땐 아이콘 없음, DARK일 땐 달 아이콘) -->
+          <span class="theme-toggle__badge" aria-hidden="true">
+            <img class="theme-toggle__icon theme-toggle__icon--moon" src="assets/icons/moon.svg" alt="" width="5" height="5" />
+          </span>
+          <!-- 펼쳤을 때: LIGHT | DARK 두 칸 + 선택된 칸 뒤의 검정 알약 -->
+          <span class="theme-toggle__options" aria-hidden="true">
+            <span class="theme-toggle__pill"></span>
+            <span class="theme-toggle__option theme-toggle__option--light"><img class="theme-toggle__icon theme-toggle__icon--sun" src="assets/icons/sun.svg" alt="" width="5" height="5" />LIGHT</span>
+            <span class="theme-toggle__option theme-toggle__option--dark"><img class="theme-toggle__icon theme-toggle__icon--moon" src="assets/icons/moon.svg" alt="" width="5" height="5" />DARK</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 1. INTRO ===================== -->
+    <section class="intro" id="intro">
+
+      <!-- 원형 텍스트: 글자가 원을 따라 배치되고 계속 회전해요
+           스크롤하면 아래로 내려오며 커져서 ABOUT으로 넘어가요 (intro.js의 buildZoom)
+           .circle-text__zoom = 스크롤 확대·이동 담당 / svg = 회전 담당 (서로 안 겹치게 나눴어요) -->
+      <div class="circle-text" data-fade aria-hidden="true">
+        <div class="circle-text__zoom">
+        <svg class="circle-text__svg" viewBox="0 0 261 267">
+          <defs>
+            <!-- 원의 중심(130.5, 133.5), 반지름 117. 왼쪽(9시)에서 시작해 시계 방향으로 한 바퀴 -->
+            <path id="circlePath" d="M 13.5 133.5 a 117 117 0 1 1 234 0 a 117 117 0 1 1 -234 0" />
+          </defs>
+          <text class="circle-text__text" textLength="735" lengthAdjust="spacing">
+            <textPath href="#circlePath">DESIGN WITH DETAIL DESIGN WITH DETAIL DESIGN WITH DETAIL&#160;</textPath>
+          </text>
+        </svg>
+        </div>
+      </div>
+
+      <!-- 원형 텍스트를 뺀 인트로 내용 묶음 (위치는 그대로) -->
+      <div class="intro__content">
+
+      <!-- 3D 포스터: 이미지 목록은 js/sections/intro-posters.js 위쪽에서 바꿀 수 있어요 -->
+      <div class="poster-stage" aria-label="작업물 포스터 (드래그해서 돌려보세요)">
+        <div class="poster-drum"></div>
+      </div>
+
+      <!-- 메인 문구: 줄마다 "마스크(창문)"로 감싸서 아래에서 위로 올라오게 해요 -->
+      <h1 class="headline">
+        <span class="headline__line"><span class="headline__inner">BEYOND</span></span>
+        <span class="headline__line"><span class="headline__inner">THE</span></span>
+        <span class="headline__line"><span class="headline__inner">ORDINARY.</span></span>
+      </h1>
+
+      <p class="philosophy" data-fade>
+        MY DESIGN PHILOSOPHY<br />
+        작은 디테일까지 세심하게 살피고,<br />
+        꾸준한 노력으로 완성도를 높여갑니다.
+      </p>
+      </div>
+    </section>
+
+    <!-- ===================== 2~5. 다음 단계에서 구현할 섹션 =====================
+         메뉴 링크가 이동할 자리만 만들어 두었어요. 디자인을 받으면 하나씩 채워요. -->
+    <!-- ===================== 2. ABOUT =====================
+         스크롤하는 동안 화면에 고정(pin)된 채로 아래 순서가 진행돼요. (about.js)
+         01 WHO AM I 등장 → 02 좌우로 분리 + 정육면체 등장 → 03 정육면체가 위로 회전
+         → 04 아랫면이 화면 전체로 커짐 → ABOUT ME 화면 -->
+    <section class="about" id="about">
+      <div class="about__stage">
+
+        <!-- 01·02: WHO / AM I -->
+        <p class="about__title about__title--who"><span class="about__title-inner">WHO</span></p>
+        <p class="about__title about__title--ami"><span class="about__title-inner">AM I</span></p>
+
+        <!-- 02·03: 정육면체 (CSS 3D, 면 6개) -->
+        <div class="cube-scene" aria-hidden="true">
+          <div class="cube-anchor">
+            <div class="cube">
+              <!-- 정면: Figma ABOUT 01의 검정 정사각형 -->
+              <div class="cube__face cube__face--front">
+                <strong class="cube__heading">Where It All Begins</strong>
+                <span class="cube__sub">모든 것이 시작되는 곳</span>
+              </div>
+              <!-- 아랫면: 위로 굴러가면 정면에 나타나요 -->
+              <div class="cube__face cube__face--bottom">
+                <strong class="cube__heading">ABOUT ME</strong>
+              </div>
+              <div class="cube__face cube__face--top"></div>
+              <div class="cube__face cube__face--back"></div>
+              <div class="cube__face cube__face--left"></div>
+              <div class="cube__face cube__face--right"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04: 회전이 끝나면 정육면체 대신 나타나서 화면 전체로 커지는 평평한 면 -->
+        <div class="about__plate" aria-hidden="true">
+          <strong class="cube__heading about__plate-text">ABOUT ME</strong>
+        </div>
+
+        <!-- 01: 아래쪽 긴 문장 -->
+        <p class="about__sentence">
+          I embrace new challenges with curiosity,<br />
+          learn through every process,<br />
+          and turn my ideas into thoughtful designs.
+        </p>
+
+        <!-- 04 이후: ABOUT ME 화면 (Figma ABOUT 6) -->
+        <div class="about-me">
+          <h2 class="about-me__title"><span class="about-me__title-inner">ABOUT ME</span></h2>
+          <p class="about-me__subtitle" data-about-in>What makes me different ?</p>
+          <!-- View: 누르면 ABOUT ME 상세 패널(ABOUT 5)이 열려요 -->
+          <button class="about-me__view" type="button" data-about-in data-open-detail>View</button>
+
+          <img class="about-me__arc" src="assets/images/about/arc.svg" alt="" width="1764" height="1516" data-about-in />
+
+          <!-- 원 위를 도는 점 3개 (위치·색은 about.js가 스크롤에 맞춰 계산해요)
+               data-color: 맨 위(정면)에 왔을 때의 점 색
+               wheel-item__line: 점에 붙은 선. 항상 원 안쪽을 향하고, 점과 함께 회전해요 -->
+          <div class="about-me__wheel" data-about-in>
+            <div class="wheel-item" data-color="#F6F238">
+              <img class="wheel-item__line" src="assets/images/about/line.svg" alt="" width="172" height="1" />
+              <span class="wheel-item__dot"></span>
+              <span class="wheel-item__label">[ 01 ]</span>
+            </div>
+            <div class="wheel-item" data-color="#FF8DDB">
+              <img class="wheel-item__line" src="assets/images/about/line.svg" alt="" width="172" height="1" />
+              <span class="wheel-item__dot"></span>
+              <span class="wheel-item__label">[ 02 ]</span>
+            </div>
+            <div class="wheel-item" data-color="#6BFD5B">
+              <img class="wheel-item__line" src="assets/images/about/line.svg" alt="" width="172" height="1" />
+              <span class="wheel-item__dot"></span>
+              <span class="wheel-item__label">[ 03 ]</span>
+            </div>
+          </div>
+
+          <!-- 가운데 키워드: 원이 돌 때마다 하나씩 바뀌어요 (01 → 02 → 03) -->
+          <div class="about-me__traits" data-about-in>
+            <div class="about-me__trait">
+              <p class="about-me__keyword">DETAIL</p>
+              <p class="about-me__desc">작은 차이가 완성도를 만든다고 생각합니다.</p>
+            </div>
+            <div class="about-me__trait">
+              <p class="about-me__keyword">CURIOSITY</p>
+              <p class="about-me__desc">새로운 것을 발견하고 시도하는 데 즐거움을 느낍니다.</p>
+            </div>
+            <div class="about-me__trait">
+              <p class="about-me__keyword">PERSEVERANCE</p>
+              <p class="about-me__desc">원하는 결과가 나올 때까지 고민하고 시도합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 공통: 스크롤 안내 마우스 아이콘 / TOP 버튼 (검정 → 흰색으로 바뀌어요) -->
+        <span class="about__scroll scroll-mouse" aria-hidden="true"><span class="scroll-mouse__body"><span class="scroll-mouse__wheel"></span></span><span class="scroll-mouse__chev"></span><span class="scroll-mouse__chev"></span></span>
+        <a class="top-btn" href="#intro" aria-label="맨 위로">
+          <span class="top-btn__icon">
+            <img class="top-btn__img top-btn__img--black" src="assets/icons/top-black.svg" alt="" width="54" height="54" />
+            <img class="top-btn__img top-btn__img--white" src="assets/icons/top-white.svg" alt="" width="54" height="54" />
+          </span>
+          <span class="top-btn__label">TOP</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== 3. WORKS (Figma: work 01 → WORKS(논픽션) → 펫하우스 프로젝트) =====================
+         참고: itddaa.com 세 번째 화면 (흩어진 이미지가 화면 중앙으로 빨려 들어가는 전환)
+         화면 맨 위에 닿으면 스크롤이 잠시 멈추고 애니메이션이 정해진 시간대로 재생돼요 (js/sections/works.js)
+         ① 검은 세로 막대가 내려와 덮음(블라인드) → ② 십자선·박스·글자 → ③ 이미지·키워드가 기호 조각으로 부서져 중앙으로 흘러 들어감
+         → ④ 가운데에서 프로젝트 화면이 커지며 덮음 → 휠 한 번에 프로젝트 하나씩 (픽셀 전환) -->
+    <section class="works" id="works">
+      <div class="works__stage">
+        <!-- 검은 화면 전체 (처음엔 작게 → 커져요) -->
+        <div class="works__view">
+          <div class="works__inner">
+
+            <!-- 화면 가장자리 글자: 바깥에서 안으로 줄어들며 나타나요 -->
+            <div class="works__border">
+              <p class="works__sign works__sign--name">Kwon Na Yeong</p>
+              <p class="works__sign works__sign--year">WEB DESIGN 2026</p>
+            </div>
+
+            <!-- 첫 화면 (Figma work 01) -->
+            <div class="works__card">
+              <!-- 십자선 + 가운데 박스 -->
+              <span class="works__line works__line--v"></span>
+              <span class="works__line works__line--h"></span>
+              <span class="works__box"></span>
+
+              <!-- 1920 × 1103 Figma 화면을 그대로 옮긴 판 (화면 정가운데 기준) -->
+              <div class="works__board">
+                <p class="works__project">PROJECT</p>
+
+                <!-- 흩어진 키워드 + 색 점 -->
+                <p class="works__word works__word--html">Html/Css/Js</p>
+                <p class="works__word works__word--create">Create</p>
+                <p class="works__word works__word--design">Design</p>
+                <p class="works__word works__word--uxui">ux/ui</p>
+                <p class="works__word works__word--detail">Detail</p>
+                <p class="works__word works__word--responsive">Responsive</p>
+                <img class="works__word works__dot works__dot--yellow" src="assets/images/works/card/dot-yellow.svg" alt="" width="31" height="31" />
+                <img class="works__word works__dot works__dot--green" src="assets/images/works/card/dot-green.svg" alt="" width="31" height="31" />
+                <img class="works__word works__dot works__dot--pink" src="assets/images/works/card/dot-pink.svg" alt="" width="31" height="31" />
+
+                <!-- 흩어진 이미지: 하나씩 나타나며 화면 중앙으로 빨려 들어가요 -->
+                <div class="works__thumb works__thumb--nonfiction"><img src="assets/images/works/nonfiction/main-banner.jpg" alt="" /></div>
+                <div class="works__thumb works__thumb--pethouse"><img src="assets/images/works/pethouse/screen-9.png" alt="" /></div>
+                <!-- 회색 상자: 이미지가 생기면 안에 <img src="..." alt=""> 를 넣으세요 -->
+                <div class="works__thumb works__thumb--gray1"></div>
+                <div class="works__thumb works__thumb--gray2"></div>
+              </div>
+            </div>
+
+            <!-- 기호 조각 캔버스: 이미지·키워드·색 점이 ~!@# 기호로 부서져 중앙으로 흘러 들어가는 모습을 그려요 (works.js) -->
+            <canvas class="works__bits" aria-hidden="true"></canvas>
+
+            <!-- 프로젝트 화면: 가운데에서 커지며 화면을 덮어요 -->
+            <div class="works__list">
+              <div class="works__list-inner">
+                <!-- 배경: 프로젝트별 화면 모음을 캔버스에 그려요 (픽셀 전환) -->
+                <canvas class="works__canvas"></canvas>
+                <div class="works__dim"></div>
+
+                <ul class="works__projects">
+                  <!-- 프로젝트 01: 논픽션 (Figma WORKS) -->
+                  <li class="works__item works__item--nonfiction">
+                    <div class="works__txt">
+                      <h3 class="works__name">논픽션</h3>
+                      <p class="works__desc">웹사이트 리뉴얼, UI 디자인, 반응형 웹 디자인</p>
+                      <p class="works__tags"><img src="assets/images/works/star.svg" alt="" width="11" height="11" />Website Renewal / Responsive Website / UI Design</p>
+                      <p class="works__share">기여도 <b>100%</b></p>
+                      <ul class="works__tools">
+                        <li class="works__tool works__tool--ps"><img src="assets/images/about-detail/tools/photoshop.svg" alt="Photoshop" width="22" height="22" /></li>
+                        <li class="works__tool works__tool--ai"><img src="assets/images/about-detail/tools/illustrator.svg" alt="Illustrator" width="22" height="22" /></li>
+                        <li class="works__tool works__tool--figma"><img src="assets/images/about-detail/tools/figma.svg" alt="Figma" width="11" height="14" /></li>
+                        <li class="works__tool works__tool--vscode"><img src="assets/images/about-detail/tools/vscode.jpg" alt="VS Code" width="22" height="22" /></li>
+                        <li class="works__tool works__tool--claude"><img src="assets/images/about-detail/tools/claude.jpg" alt="Claude" width="22" height="22" /></li>
+                      </ul>
+                      <!-- 상세 페이지가 생기면 href에 주소를 넣으세요 -->
+                      <a class="works__view-btn" href="#">View</a>
+                    </div>
+                    <h4 class="works__title"><span>NONFICTION</span></h4>
+                    <div class="works__nums works__nums--top">
+                      <p>Project</p>
+                      <ol><li class="is-on">01</li><li>02</li><li>03</li><li>04</li></ol>
+                    </div>
+                  </li>
+
+                  <!-- 프로젝트 02: 펫하우스 (Figma 펫하우스 프로젝트) -->
+                  <li class="works__item works__item--pethouse">
+                    <div class="works__txt">
+                      <h3 class="works__name">펫하우스</h3>
+                      <p class="works__desc">반려동물 맞춤형 서비스 기획 및 모바일 앱 UI/UX 디자인</p>
+                      <p class="works__tags"><img src="assets/images/works/star.svg" alt="" width="11" height="11" />Service Planning / UI/UX Design / Mobile App Design</p>
+                      <p class="works__share">기여도 <b>100%</b></p>
+                      <ul class="works__tools">
+                        <li class="works__tool works__tool--ps"><img src="assets/images/about-detail/tools/photoshop.svg" alt="Photoshop" width="22" height="22" /></li>
+                        <li class="works__tool works__tool--ai"><img src="assets/images/about-detail/tools/illustrator.svg" alt="Illustrator" width="22" height="22" /></li>
+                        <li class="works__tool works__tool--figma"><img src="assets/images/about-detail/tools/figma.svg" alt="Figma" width="11" height="14" /></li>
+                      </ul>
+                      <a class="works__view-btn" href="#">View</a>
+                    </div>
+                    <h4 class="works__title"><span>PetHouse</span></h4>
+                    <div class="works__nums works__nums--bottom">
+                      <p>Project</p>
+                      <ol><li>01</li><li class="is-on">02</li><li>03</li><li>04</li></ol>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- ABOUT → WORKS 전환: 검은 세로 막대 8개 (위에서 시간차로 내려와 화면을 덮어요) -->
+        <div class="works__blinds" aria-hidden="true">
+          <span class="works__blind"></span><span class="works__blind"></span><span class="works__blind"></span><span class="works__blind"></span>
+          <span class="works__blind"></span><span class="works__blind"></span><span class="works__blind"></span><span class="works__blind"></span>
+        </div>
+      </div>
+    </section>
+    <!-- ===================== 4. CONTACT (Figma: Frame 10 → Frame 49) =====================
+         CONTACT에 들어오면 화면이 고정되고, 스크롤을 내리는 만큼 아래 순서대로 이어서 움직여요 (js/sections/contact.js)
+         ① Hope to work together. 글자가 왼쪽부터 마스크 안에서 올라옴 → Name·Phone·E-mail
+         ② 키워드 태그가 화면 위에서 하나씩 떨어져 쌓임 → 색 점 등장
+         ③ (휠 한 번 → 끝까지 자동) 어두운 막이 덮음 → BACK → THE END. 쾅 → 마침표가 물음표로 → NO, JUST THE BEGINNING. 타이핑 → 끝이 아닌, 새로운 시작
+         ④ THANK YOU 글자가 하나씩 떨어져 쌓임 → 색 점 → Kwon Na Yeong / WEB DESIGN 2026 -->
+    <section class="contact" id="contact">
+      <div class="contact__stage">
+
+        <!-- 1920 × 1103 Figma 화면을 그대로 옮긴 판 (화면 정가운데 기준) -->
+        <div class="contact__board">
+
+          <!-- [장면 1] 메인 문구 + 연락처 -->
+          <div class="contact__intro">
+            <!-- 글자는 contact.js가 한 글자씩 나눠요 (aria-label: 화면 낭독기는 문장 그대로 읽어요) -->
+            <h2 class="contact__headline" aria-label="Hope to work together.">Hope to work together.</h2>
+            <ul class="contact__info">
+              <li class="contact__item contact__item--name"><span class="contact__label">Name</span><span class="contact__bar"></span><span class="contact__value">Kwon Na Yeong</span></li>
+              <li class="contact__item contact__item--phone"><span class="contact__label">Phone</span><span class="contact__bar"></span><span class="contact__copy-wrap"><a class="contact__value" href="tel:010-8003-7221">010-8003-7221</a><button class="contact__copy" type="button" data-copy="010-8003-7221" aria-label="전화번호 복사"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button><span class="contact__tip" role="status"></span></span></li>
+              <li class="contact__item contact__item--mail"><span class="contact__label">E-mail</span><span class="contact__bar"></span><span class="contact__copy-wrap"><a class="contact__value" href="mailto:qhfl891@naver.com">qhfl891@naver.com</a><button class="contact__copy" type="button" data-copy="qhfl891@naver.com" aria-label="이메일 복사"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button><span class="contact__tip" role="status"></span></span></li>
+            </ul>
+          </div>
+
+          <!-- [장면 1] 키워드 태그 더미: 위에서 떨어져 이 자리에 쌓여요
+               --x, --y: 위치 (Figma px) / --w, --h: 기울어진 태그를 감싸는 상자 크기 / --pw: 태그 너비 / --r: 기울기
+               아래에 있는 줄일수록 화면에서 위에 겹쳐 보여요 -->
+          <div class="contact__pile" aria-hidden="true">
+            <span class="contact__tag" style="--x:102; --y:841; --w:258.358; --h:126.939; --pw:248; --r:12.51deg"><span class="contact__pill">UX/UI</span></span>
+            <span class="contact__tag" style="--x:1518; --y:986; --w:248; --h:75; --pw:248; --r:0deg"><span class="contact__pill">UX/UI</span></span>
+            <span class="contact__tag" style="--x:294; --y:757; --w:258.933; --h:135.915; --pw:248; --r:-14.81deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:859; --y:681; --w:248; --h:75; --pw:248; --r:0deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:1195; --y:835; --w:259.027; --h:148.404; --pw:248; --r:-18.12deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:1553; --y:761; --w:259.04; --h:139.221; --pw:248; --r:-15.68deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:793; --y:895; --w:252.322; --h:90.842; --pw:248; --r:3.7deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:1468; --y:617; --w:259.071; --h:140.768; --pw:248; --r:-16.08deg"><span class="contact__pill">DETAIL</span></span>
+            <span class="contact__tag" style="--x:866; --y:825; --w:248; --h:75; --pw:248; --r:0deg"><span class="contact__pill">DETAIL</span></span>
+            <span class="contact__tag" style="--x:1153; --y:986; --w:296; --h:75; --pw:296; --r:0deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:609; --y:744; --w:304.717; --h:162.43; --pw:296; --r:-17.92deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:540; --y:986; --w:296; --h:75; --pw:296; --r:0deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:1457; --y:689; --w:305.209; --h:153.595; --pw:296; --r:-15.98deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:1194.47; --y:615.03; --w:304.048; --h:169.593; --pw:296; --r:-19.52deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:472; --y:674; --w:259.004; --h:137.898; --pw:248; --r:15.33deg"><span class="contact__pill">DESIGN</span></span>
+            <span class="contact__tag" style="--x:1066; --y:740; --w:258.979; --h:137.132; --pw:248; --r:15.13deg"><span class="contact__pill">DESIGN</span></span>
+            <span class="contact__tag" style="--x:859; --y:986; --w:248; --h:75; --pw:248; --r:0deg"><span class="contact__pill">DESIGN</span></span>
+            <span class="contact__tag" style="--x:93.97; --y:923.29; --w:353.052; --h:148.415; --pw:345; --r:12.59deg"><span class="contact__pill">WEB DESIGN</span></span>
+            <span class="contact__tag" style="--x:434; --y:904; --w:345; --h:75; --pw:345; --r:0deg"><span class="contact__pill">WEB DESIGN</span></span>
+            <span class="contact__tag" style="--x:1403; --y:891; --w:254.835; --h:102.283; --pw:248; --r:-6.43deg"><span class="contact__pill">DESIGN</span></span>
+            <span class="contact__tag" style="--x:129; --y:688; --w:352.744; --h:159.982; --pw:345; --r:-14.68deg"><span class="contact__pill">WEB DESIGN</span></span>
+            <!-- 태그가 다 쌓인 뒤 톡 나타나는 색 점 -->
+            <img class="contact__dot" style="--x:210; --y:830" src="assets/images/contact/dot-green.svg" alt="" width="33" height="33" />
+            <img class="contact__dot" style="--x:1317; --y:831" src="assets/images/contact/dot-pink.svg" alt="" width="33" height="33" />
+            <img class="contact__dot" style="--x:830; --y:976" src="assets/images/contact/dot-yellow.svg" alt="" width="33" height="33" />
+            <img class="contact__dot" style="--x:1645; --y:952" src="assets/images/contact/dot-mint.svg" alt="" width="33" height="33" />
+          </div>
+
+          <!-- 스크롤 마우스 아이콘: 연락처와 태그 사이 빈 곳 가운데.
+               태그가 다 쌓인 뒤 나타나고, 어두운 막이 덮기 시작하면 사라져요 (모양은 common.css) -->
+          <span class="contact__scroll scroll-mouse" aria-hidden="true"><span class="scroll-mouse__body"><span class="scroll-mouse__wheel"></span></span><span class="scroll-mouse__chev"></span><span class="scroll-mouse__chev"></span></span>
+        </div>
+
+        <!-- TOP 버튼 (어두운 막이 덮으면 뒤에 어둡게 남아요) -->
+        <a class="contact__top" href="#intro" aria-label="맨 위로">
+          <img class="contact__top-icon" src="assets/icons/top-black.svg" alt="" width="54" height="54" />
+          <span class="contact__top-label">TOP</span>
+        </a>
+
+        <!-- [장면 2] 짙은 차콜 반투명 막: 장면 1을 덮어 어둡게 만들어요 -->
+        <div class="contact__overlay" aria-hidden="true"></div>
+
+        <!-- [장면 2·3] 어두운 막 위에 올라오는 내용 -->
+        <div class="contact__board contact__board--top">
+          <div class="contact__end">
+            <!-- 처음엔 "THE END." (마침표) → 마침표가 튀어 오르며 물음표로 바뀌어요 -->
+            <p class="contact__end-title" aria-label="THE END?"><span aria-hidden="true">THE END</span><span class="contact__end-mark" aria-hidden="true"><span class="contact__end-q">?</span><span class="contact__end-dot">.</span></span></p>
+            <!-- 글자는 contact.js가 한 글자씩 타이핑해요 -->
+            <p class="contact__end-sub" aria-label="NO, JUST THE BEGINNING."><span class="contact__end-typed" aria-hidden="true"></span><span class="contact__end-cursor" aria-hidden="true"></span></p>
+            <p class="contact__end-ko">끝이 아닌, 새로운 시작</p>
+          </div>
+
+          <!-- 거대한 THANK YOU: 글자마다 기울기는 다르지만 한 덩어리로 함께 올라와요 -->
+          <div class="contact__thanks" aria-label="THANK YOU">
+            <div class="contact__thanks-inner" aria-hidden="true">
+              <span class="contact__letter" style="--x:91; --y:663.36; --w:275.139; --h:345.684; --r:-14.4deg"><span>T</span></span>
+              <span class="contact__letter" style="--x:313.61; --y:668.74; --w:231.912; --h:320.923; --r:-5.04deg"><span>H</span></span>
+              <span class="contact__letter" style="--x:503.74; --y:664.54; --w:245.655; --h:329.325; --r:7.86deg"><span>A</span></span>
+              <span class="contact__letter" style="--x:705.57; --y:681.2; --w:228.38; --h:318.695; --r:-4.33deg"><span>N</span></span>
+              <span class="contact__letter" style="--x:921.57; --y:675.2; --w:245.655; --h:329.325; --r:7.86deg"><span>K</span></span>
+              <span class="contact__letter" style="--x:1153.9; --y:654.55; --w:276.999; --h:346.625; --r:-14.84deg"><span>Y</span></span>
+              <span class="contact__letter" style="--x:1318.78; --y:649.45; --w:299.236; --h:356.817; --r:20.45deg"><span>O</span></span>
+              <span class="contact__letter" style="--x:1541.96; --y:648; --w:286.456; --h:351.215; --r:17.14deg"><span>U</span></span>
+              <img class="contact__dot" style="--x:538; --y:841" src="assets/images/contact/dot-yellow-34.svg" alt="" width="34" height="34" />
+              <img class="contact__dot" style="--x:1437; --y:872" src="assets/images/contact/dot-pink-34.svg" alt="" width="34" height="34" />
+              <img class="contact__dot" style="--x:1041; --y:785" src="assets/images/contact/dot-green-34.svg" alt="" width="34" height="34" />
+              <img class="contact__dot" style="--x:1657; --y:873" src="assets/images/contact/dot-mint-34.svg" alt="" width="34" height="34" />
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK: 첫 CONTACT 화면으로 돌아가요 -->
+        <button class="contact__back" type="button">
+          <img src="assets/icons/arrow-back.svg" alt="" width="21" height="21" />
+          <span>BACK</span>
+        </button>
+
+        <!-- 맨 마지막: 화면 아래 양쪽 글자 -->
+        <p class="contact__sign contact__sign--name">Kwon Na Yeong</p>
+        <p class="contact__sign contact__sign--year">WEB DESIGN 2026</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== ABOUT ME 상세 패널 (Figma 클로드 > ABOUT 5 · 6 · 7) =====================
+       View를 누르거나, ABOUT 끝까지 스크롤한 뒤 더 내리면 원형으로 퍼지며 화면을 덮어요.
+       화면 3장(PROFILE → MY JOURNEY → CERTIFICATIONS)이 위아래로 이어져 있어서, 아래로 스크롤하면 다음 화면이 나와요.
+       닫기: BACK / ESC / 첫 화면 맨 위에서 위로 스크롤 / 메뉴 클릭 -->
+  <!-- data-lenis-prevent: 페이지 전체 스크롤(Lenis)이 이 패널 안의 휠 입력은 건드리지 않게 해요 -->
+  <div class="about-detail" role="dialog" aria-modal="true" aria-label="ABOUT ME 상세" aria-hidden="true" tabindex="-1" data-lenis-prevent>
+    <!-- 상단: BACK 버튼 + 메뉴 + 토글 (스크롤해도 항상 위에 있어요) -->
+    <div class="header about-detail__header">
+      <button class="back-btn" type="button" data-close-detail>
+        <img class="back-btn__icon" src="assets/icons/arrow-back.svg" alt="" width="21" height="21" />
+        <span>BACK</span>
+      </button>
+      <div class="header__right">
+        <nav class="header__nav" aria-label="주요 메뉴">
+          <a href="#about">ABOUT</a>
+          <a href="#works">WORKS</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="화면 모드: LIGHT (눌러서 바꾸기)" aria-pressed="false">
+          <!-- 테두리 캡슐: 첫 진입 때 작은 원 → 좌우로 펼쳐진 뒤 계속 그대로 (js/theme-toggle.js) -->
+          <span class="theme-toggle__track">
+            <!-- 접혔을 때: 검정 원 (LIGHT일 땐 아이콘 없음, DARK일 땐 달 아이콘) -->
+            <span class="theme-toggle__badge" aria-hidden="true">
+              <img class="theme-toggle__icon theme-toggle__icon--moon" src="assets/icons/moon.svg" alt="" width="5" height="5" />
+            </span>
+            <!-- 펼쳤을 때: LIGHT | DARK 두 칸 + 선택된 칸 뒤의 검정 알약 -->
+            <span class="theme-toggle__options" aria-hidden="true">
+              <span class="theme-toggle__pill"></span>
+              <span class="theme-toggle__option theme-toggle__option--light"><img class="theme-toggle__icon theme-toggle__icon--sun" src="assets/icons/sun.svg" alt="" width="5" height="5" />LIGHT</span>
+              <span class="theme-toggle__option theme-toggle__option--dark"><img class="theme-toggle__icon theme-toggle__icon--moon" src="assets/icons/moon.svg" alt="" width="5" height="5" />DARK</span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 스크롤 영역: 화면 3장이 위아래로 이어져요 -->
+    <div class="about-detail__scroller">
+      <div class="about-detail__track">
+
+        <!-- 화면 1: PROFILE (Figma ABOUT 5) -->
+        <section class="detail-page detail-page--profile">
+          <h3 class="detail-page__title" aria-label="PROFILE"><span class="title__bracket title__bracket--l" aria-hidden="true">[</span><span class="title__text" aria-hidden="true">PROFILE</span><span class="title__bracket title__bracket--r" aria-hidden="true">]</span></h3>
+          <!-- 프로필 사진 자리: 사진이 생기면 이 div 안에 <img src="..." alt="권나영 프로필 사진"> 를 넣으세요 -->
+          <div class="profile__photo"></div>
+          <p class="profile__name">Kwon Na Yeong</p>
+          <p class="profile__keywords">DETAIL   PERSEVERANCE   CURIOSITY</p>
+          <img class="profile__dot profile__dot--en1" src="assets/images/about-detail/dot-lg.svg" alt="" width="4" height="4" />
+          <img class="profile__dot profile__dot--en2" src="assets/images/about-detail/dot-lg.svg" alt="" width="4" height="4" />
+          <p class="profile__keywords-ko">섬세함   끈기   호기심</p>
+          <img class="profile__dot profile__dot--ko1" src="assets/images/about-detail/dot.svg" alt="" width="2" height="2" />
+          <img class="profile__dot profile__dot--ko2" src="assets/images/about-detail/dot.svg" alt="" width="2" height="2" />
+          <ul class="profile__tags">
+            <li class="profile__tag profile__tag--1">Web Design</li>
+            <li class="profile__tag profile__tag--2">UI/UX Design</li>
+            <li class="profile__tag profile__tag--3">Visual Design</li>
+          </ul>
+          <p class="profile__desc">
+            사진 보정 작업을 하며 시각적인 표현의 즐거움을 알게 되었습니다.<br />
+            더 다양한 디자인을 경험하고 싶다는 호기심이 웹디자인이라는<br />
+            새로운 도전으로 이어졌습니다.
+          </p>
+          <ul class="profile__tools">
+            <li class="profile__tool profile__tool--ps"><img src="assets/images/about-detail/tools/photoshop.svg" alt="Photoshop" width="35" height="35" /></li>
+            <li class="profile__tool profile__tool--ai"><img src="assets/images/about-detail/tools/illustrator.svg" alt="Illustrator" width="35" height="35" /></li>
+            <li class="profile__tool profile__tool--figma"><img src="assets/images/about-detail/tools/figma.svg" alt="Figma" width="16" height="24" /></li>
+            <li class="profile__tool profile__tool--vscode"><img src="assets/images/about-detail/tools/vscode.jpg" alt="VS Code" width="35" height="35" /></li>
+            <li class="profile__tool profile__tool--claude"><img src="assets/images/about-detail/tools/claude.jpg" alt="Claude" width="35" height="35" /></li>
+          </ul>
+          <span class="detail-page__scroll scroll-mouse" aria-hidden="true"><span class="scroll-mouse__body"><span class="scroll-mouse__wheel"></span></span><span class="scroll-mouse__chev"></span><span class="scroll-mouse__chev"></span></span>
+        </section>
+
+        <!-- 화면 2: MY JOURNEY (Figma ABOUT 6) -->
+        <section class="detail-page detail-page--journey">
+          <h3 class="detail-page__title" aria-label="MY JOURNEY"><span class="title__bracket title__bracket--l" aria-hidden="true">[</span><span class="title__text" aria-hidden="true">MY JOURNEY</span><span class="title__bracket title__bracket--r" aria-hidden="true">]</span></h3>
+          <img class="journey__line" src="assets/images/about-detail/journey-line.svg" alt="" width="818" height="1" />
+          <ol class="journey__list">
+            <li class="journey__item journey__item--2019">
+              <span class="journey__mark"></span>
+              <div class="journey__text">
+                <p class="journey__year">2019</p>
+                <p class="journey__name">경원고등학교 졸업</p>
+                <p class="journey__desc">새로운 시작과<br />성장의 시간을 보냈습니다.</p>
+              </div>
+            </li>
+            <li class="journey__item journey__item--2020">
+              <span class="journey__mark"></span>
+              <div class="journey__text">
+                <p class="journey__year">2020</p>
+                <p class="journey__name">롯데백화점 아동</p>
+                <p class="journey__desc">아동 상품 판매 및<br />고객 응대 경험을 쌓았습니다.</p>
+              </div>
+            </li>
+            <li class="journey__item journey__item--2023">
+              <span class="journey__mark"></span>
+              <div class="journey__text">
+                <p class="journey__year">2023</p>
+                <p class="journey__name">신라대학교 제약공학과 졸업</p>
+                <p class="journey__desc">전공을 통해 기초 지식과<br />분석적 사고를 쌓았습니다.</p>
+              </div>
+            </li>
+            <li class="journey__item journey__item--2025">
+              <span class="journey__mark"></span>
+              <div class="journey__text">
+                <p class="journey__year">2025</p>
+                <p class="journey__name">필마이스냅</p>
+                <p class="journey__desc">아이폰 스냅 촬영 및<br />사진 보정 업무를 진행했습니다.</p>
+              </div>
+            </li>
+            <li class="journey__item journey__item--2026">
+              <span class="journey__mark"></span>
+              <div class="journey__text">
+                <p class="journey__year">2026</p>
+                <p class="journey__name">SBS 아카데미 컴퓨터아트학원</p>
+                <p class="journey__desc">디자인과 웹 제작 기술을<br />배우며 새로운 분야에 도전했습니다.</p>
+              </div>
+            </li>
+          </ol>
+          <span class="detail-page__scroll scroll-mouse" aria-hidden="true"><span class="scroll-mouse__body"><span class="scroll-mouse__wheel"></span></span><span class="scroll-mouse__chev"></span><span class="scroll-mouse__chev"></span></span>
+        </section>
+
+        <!-- 화면 3: CERTIFICATIONS (Figma ABOUT 7) -->
+        <section class="detail-page detail-page--skills">
+          <h3 class="detail-page__title" aria-label="CERTIFICATIONS"><span class="title__bracket title__bracket--l" aria-hidden="true">[</span><span class="title__text" aria-hidden="true">CERTIFICATIONS</span><span class="title__bracket title__bracket--r" aria-hidden="true">]</span></h3>
+          <p class="skills__desc">
+            자격증 취득을 위해 시각 디자인의 기초를 익히고,<br />
+            디자인 툴 활용 능력과 기본 역량을 차근차근 갖추었습니다.
+          </p>
+          <div class="skills__folder">
+            <img class="skills__folder-back" src="assets/images/about-detail/folder-back.svg" alt="" width="261" height="172" />
+
+            <!-- 자격증 카드 (뒤 → 앞 순서) -->
+            <div class="cert cert--acp-ps">
+              <div class="cert__info">
+                <p class="cert__name">ACP</p>
+                <p class="cert__subject">Photoshop</p>
+                <p class="cert__date">2026.06.13</p>
+                <p class="cert__org">Adobe Certified<br />Professional</p>
+              </div>
+              <img class="cert__logo cert__logo--adobe" src="assets/images/about-detail/certs/adobe.svg" alt="Adobe" width="25" height="22" />
+            </div>
+            <div class="cert cert--acp-ai">
+              <div class="cert__info">
+                <p class="cert__name">ACP</p>
+                <p class="cert__subject">Illustrator</p>
+                <p class="cert__date">2026.06.13</p>
+                <p class="cert__org">Adobe Certified<br />Professional</p>
+              </div>
+              <img class="cert__logo cert__logo--adobe" src="assets/images/about-detail/certs/adobe.svg" alt="Adobe" width="25" height="22" />
+            </div>
+            <div class="cert cert--gtq">
+              <div class="cert__info">
+                <p class="cert__name">GTQ</p>
+                <p class="cert__subject">Photoshop 1급</p>
+                <p class="cert__date">2026.09.11</p>
+                <p class="cert__org">그래픽 기술자격</p>
+              </div>
+              <img class="cert__logo" src="assets/images/about-detail/certs/kpc.jpg" alt="한국생산성본부" width="25" height="25" />
+            </div>
+            <div class="cert cert--gtqi">
+              <div class="cert__info">
+                <p class="cert__name">GTQi</p>
+                <p class="cert__subject">Illustrator 1급</p>
+                <p class="cert__date">2026.11.13</p>
+                <p class="cert__org">그래픽 기술자격</p>
+              </div>
+              <img class="cert__logo" src="assets/images/about-detail/certs/kpc.jpg" alt="한국생산성본부" width="25" height="25" />
+            </div>
+
+            <!-- 폴더 앞주머니 (반투명 유리) + 화살표 버튼 -->
+            <div class="skills__pocket">
+              <span class="skills__pocket-glass"></span>
+              <button class="skills__arrow" type="button" aria-label="자격증 카드 펼치기/접기">
+                <img src="assets/images/about-detail/folder-arrow.svg" alt="" width="40" height="40" />
+              </button>
+            </div>
+          </div>
+          <span class="detail-page__scroll scroll-mouse" aria-hidden="true"><span class="scroll-mouse__body"><span class="scroll-mouse__wheel"></span></span><span class="scroll-mouse__chev"></span><span class="scroll-mouse__chev"></span></span>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 라이브러리: GSAP (애니메이션) + ScrollTrigger (스크롤 연동) + Lenis (부드러운 스크롤) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- 우리가 만든 JS: 공통 → 섹션 기능 → main.js(실행) 순서 -->
+  <script src="js/smooth-scroll.js"></script>
+  <script src="js/theme-toggle.js"></script>
+  <script src="js/sections/preloader.js"></script>
+  <script src="js/sections/intro-posters.js"></script>
+  <script src="js/sections/intro.js"></script>
+  <script src="js/sections/about.js"></script>
+  <script src="js/sections/about-detail.js"></script>
+  <script src="js/sections/works.js"></script>
+  <script src="js/sections/contact.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

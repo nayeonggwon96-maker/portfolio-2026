@@ -1,0 +1,189 @@
+/* =========================================================
+   intro.css — 1. INTRO 섹션
+   Figma 프레임: 1920 × 1103px
+   위치 값은 모두 Figma 좌표 ÷ 10 (rem) 이에요.
+   ========================================================= */
+
+.intro {
+  position: relative;
+  height: 110.3rem;          /* 1103px */
+  overflow: hidden;
+}
+
+/* ---------- 원형 텍스트 ----------
+   Figma: 원의 위치 (236, 298), 지름 약 233px
+   글자가 원 바깥으로 14px 정도 나오므로 상자를 14px씩 크게 잡았어요. */
+.circle-text {
+  position: absolute;
+  top: 28.4rem;
+  left: 22.2rem;
+  width: 26.1rem;
+  height: 26.7rem;
+}
+
+/* 스크롤 전환 중에는 화면에 고정해요 (intro.js가 is-zoom을 붙여요)
+   → 인트로 영역 밖으로 커져도 잘리지 않아요. 스크롤 전 위치·크기는 똑같아요.
+   z-index: 다음 섹션(ABOUT) 위, 헤더(10) 아래 */
+.circle-text.is-zoom {
+  position: fixed;
+  z-index: 9;
+  pointer-events: none;
+}
+
+/* 확대·이동 담당 상자 (가운데를 기준으로 커져요) */
+.circle-text__zoom {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+}
+
+/* ---------- INTRO → ABOUT 아이리스 전환 (intro.js가 켜요) ---------- */
+/* 인트로가 고정된 동안 뒤에서 올라오는 ABOUT보다 위에 있도록 */
+.intro.is-iris {
+  z-index: 7;
+}
+
+/* 원 안쪽 "창문": ABOUT 첫 화면 복사본. 원 모양(clip-path)만큼만 보여요
+   z-index: 인트로(7) 위, 원형 텍스트(9) 아래 */
+.iris {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  background: var(--color-bg);
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+/* 원형 텍스트를 뺀 인트로 내용 묶음: 인트로 전체를 덮는 투명한 상자라
+   안의 요소들 위치(top/left)는 예전과 똑같이 인트로 기준이에요 */
+.intro__content {
+  position: absolute;
+  inset: 0;
+}
+
+.circle-text__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* ★ 회전 속도: 숫자가 클수록 느려져요 (한 바퀴 도는 시간) */
+  animation: circle-spin 24s linear infinite;
+}
+
+.circle-text__text {
+  font-family: var(--font-base);
+  font-size: 19px;           /* SVG 안의 px = Figma px (SVG가 알아서 비율을 맞춰요) */
+  fill: var(--color-text);
+}
+
+@keyframes circle-spin {
+  from { transform: rotate(-20deg); }   /* 시작 위치: Figma처럼 WITH가 위쪽에 오도록 */
+  to   { transform: rotate(340deg); }   /* 정확히 360° 더 돌아서 이음새가 안 보여요 */
+}
+
+/* ---------- 3D 포스터 무대 ----------
+   Figma: 포스터 영역 (721, 130), 765 × 843px */
+.poster-stage {
+  position: absolute;
+  top: 13rem;
+  left: 72.1rem;
+  width: 76.5rem;
+  height: 84.3rem;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.poster-stage.is-dragging {
+  cursor: grabbing;
+}
+
+/* 원통의 중심점 (포스터들이 이 점을 기준으로 돌아요)
+   원근감·회전 값은 intro-posters.js에서 포스터마다 계산해요. */
+.poster-drum {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.poster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* 뒤쪽 포스터: Figma의 반투명 회색 판 */
+  background: var(--poster-plane);
+  outline: 1px solid rgba(var(--ink-rgb), 0.08);
+  /* 회전 기준점을 왼쪽 위로 두고, JS의 translate(-50%, -50%)로 포스터 중심을 원통 위에 정확히 맞춰요 */
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;      /* 이미지를 끌어서 저장하는 기본 동작 막기 */
+}
+
+/* ---------- 메인 문구 ----------
+   Figma: (43, 746), Rammetto One 120px, 줄 간격 108px */
+.headline {
+  position: absolute;
+  top: 74.6rem;
+  left: var(--page-margin);
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 12rem;
+  line-height: 10.8rem;
+  pointer-events: none;      /* 글자 위에서도 포스터를 드래그할 수 있게 */
+  /* flex로 세로 정렬: 줄 사이 여백이 서로 겹쳐서 간격이 틀어지는 현상(마진 상쇄)을 막아요 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 마스크(창문): 이 상자 밖으로 나간 글자는 안 보여요 */
+.headline__line {
+  display: block;
+  overflow: hidden;
+  /* 글자 윗부분이 잘리지 않도록 창문을 위아래로 조금 키우고, 그만큼 당겨서 위치는 그대로 */
+  padding: 0.12em 0;
+  margin: -0.12em 0;
+}
+
+.headline__inner {
+  display: block;
+}
+
+/* JS가 켜져 있으면 처음엔 창문 아래로 숨겨둬요 → intro.js가 위로 올려요 */
+.js .headline__inner {
+  transform: translateY(115%);
+}
+
+/* ---------- 디자인 철학 문구 ----------
+   Figma: 오른쪽 끝 x=1877, y=988, 18px, 자간 1.8px, 줄 간격 23px */
+.philosophy {
+  position: absolute;
+  top: 98.8rem;
+  right: var(--page-margin);
+  font-size: 1.8rem;
+  line-height: 2.3rem;
+  letter-spacing: 0.18rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- 부드럽게 나타나는 요소들 (data-fade) ---------- */
+.js [data-fade] {
+  opacity: 0;
+}
+
+/* ---------- 움직임 줄이기 설정 사용자 배려 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .circle-text__svg {
+    animation: none;
+    transform: rotate(-20deg);
+  }
+}
