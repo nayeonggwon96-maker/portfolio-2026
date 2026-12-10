@@ -19,6 +19,11 @@ if [ -z "$(git status --porcelain)" ]; then
   exit 0
 fi
 
+# 브라우저가 예전 CSS·JS를 기억해 두고 새 버전을 안 받는 문제 방지:
+# index.html의 css/js 주소 뒤 ?v=… 를 지금 시각으로 바꿔요
+VERSION=$(date +%Y%m%d%H%M)
+sed -i '' -E "s/\?v=[0-9a-z]+\"/?v=${VERSION}\"/g" index.html
+
 echo "바뀐 파일:"
 git status --short
 
