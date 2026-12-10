@@ -44,15 +44,15 @@
 
   <!-- CSS: 순서가 중요해요 (초기화 → 변수 → 공통 → 섹션) -->
   <!-- ?v=… : 배포할 때마다 deploy.sh가 숫자를 바꿔서, 방문자 브라우저가 예전 CSS·JS를 쓰지 않고 새 파일을 받아요 -->
-  <link rel="stylesheet" href="css/reset.css?v=202612101018" />
-  <link rel="stylesheet" href="css/variables.css?v=202612101018" />
-  <link rel="stylesheet" href="css/common.css?v=202612101018" />
-  <link rel="stylesheet" href="css/sections/intro.css?v=202612101018" />
-  <link rel="stylesheet" href="css/sections/preloader.css?v=202612101018" />
-  <link rel="stylesheet" href="css/sections/about.css?v=202612101018" />
-  <link rel="stylesheet" href="css/sections/about-detail.css?v=202612101018" />
-  <link rel="stylesheet" href="css/sections/works.css?v=202612101018" />
-  <link rel="stylesheet" href="css/sections/contact.css?v=202612101018" />
+  <link rel="stylesheet" href="css/reset.css?v=202612101022" />
+  <link rel="stylesheet" href="css/variables.css?v=202612101022" />
+  <link rel="stylesheet" href="css/common.css?v=202612101022" />
+  <link rel="stylesheet" href="css/sections/intro.css?v=202612101022" />
+  <link rel="stylesheet" href="css/sections/preloader.css?v=202612101022" />
+  <link rel="stylesheet" href="css/sections/about.css?v=202612101022" />
+  <link rel="stylesheet" href="css/sections/about-detail.css?v=202612101022" />
+  <link rel="stylesheet" href="css/sections/works.css?v=202612101022" />
+  <link rel="stylesheet" href="css/sections/contact.css?v=202612101022" />
 
   <!-- 부드러운 스크롤(Lenis) 기본 스타일 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" />
@@ -548,11 +548,12 @@
 
     <!-- 스크롤 영역: 화면 3장이 위아래로 이어져요 -->
     <!-- 페이지 표시 점 3개 (오른쪽 가운데): 지금 보고 있는 페이지의 점만 까맣게 채워져요 (about-detail.js) -->
-    <div class="detail-dots" aria-hidden="true">
-      <span class="detail-dots__dot"></span>
-      <span class="detail-dots__dot"></span>
-      <span class="detail-dots__dot"></span>
-    </div>
+    <!-- 점을 누르면 그 페이지로 이동해요 (버튼이 점보다 커서 누르기 쉬워요) -->
+    <nav class="detail-dots" aria-label="상세 페이지 이동">
+      <button class="detail-dots__btn" type="button" data-dot="0" aria-label="PROFILE로 이동"><span class="detail-dots__dot"></span></button>
+      <button class="detail-dots__btn" type="button" data-dot="1" aria-label="MY JOURNEY로 이동"><span class="detail-dots__dot"></span></button>
+      <button class="detail-dots__btn" type="button" data-dot="2" aria-label="CERTIFICATIONS로 이동"><span class="detail-dots__dot"></span></button>
+    </nav>
 
     <div class="about-detail__scroller">
       <div class="about-detail__track">
@@ -706,16 +707,16 @@
   <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
 
   <!-- 우리가 만든 JS: 공통 → 섹션 기능 → main.js(실행) 순서 -->
-  <script src="js/smooth-scroll.js?v=202612101018"></script>
-  <script src="js/theme-toggle.js?v=202612101018"></script>
-  <script src="js/sections/preloader.js?v=202612101018"></script>
-  <script src="js/sections/intro-posters.js?v=202612101018"></script>
-  <script src="js/sections/intro.js?v=202612101018"></script>
-  <script src="js/sections/about.js?v=202612101018"></script>
-  <script src="js/sections/about-detail.js?v=202612101018"></script>
-  <script src="js/sections/works.js?v=202612101018"></script>
-  <script src="js/sections/contact.js?v=202612101018"></script>
-  <script src="js/scroll-progress.js?v=202612101018"></script>
-  <script src="js/main.js?v=202612101018"></script>
+  <script src="js/smooth-scroll.js?v=202612101022"></script>
+  <script src="js/theme-toggle.js?v=202612101022"></script>
+  <script src="js/sections/preloader.js?v=202612101022"></script>
+  <script src="js/sections/intro-posters.js?v=202612101022"></script>
+  <script src="js/sections/intro.js?v=202612101022"></script>
+  <script src="js/sections/about.js?v=202612101022"></script>
+  <script src="js/sections/about-detail.js?v=202612101022"></script>
+  <script src="js/sections/works.js?v=202612101022"></script>
+  <script src="js/sections/contact.js?v=202612101022"></script>
+  <script src="js/scroll-progress.js?v=202612101022"></script>
+  <script src="js/main.js?v=202612101022"></script>
 </body>
 </html>

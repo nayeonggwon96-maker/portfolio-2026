@@ -615,11 +615,19 @@ const AboutDetail = (() => {
     dotIndex = index;
     panel.querySelectorAll('.detail-dots__dot').forEach((dot, i) => {
       dot.classList.toggle('is-active', i === index);
+      dot.parentElement.setAttribute('aria-current', i === index ? 'page' : 'false');
     });
   }
 
   // 패널 안이 스크롤되다가 보이는 페이지가 바뀌면 점도 바꿔요
   function watchDots() {
+    // 점을 누르면 그 페이지로 이동 (넘어가는 중이거나 열고 닫는 중이면 무시)
+    panel.querySelectorAll('[data-dot]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!isOpen || isAnimating || isStepping) return;
+        goTo(Number(btn.dataset.dot));
+      });
+    });
     scroller.addEventListener('scroll', () => {
       if (!isOpen) return;
       const i = currentIndex();

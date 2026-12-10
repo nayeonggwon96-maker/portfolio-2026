@@ -130,9 +130,32 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.8rem;                   /* ★ 점 사이 간격 */
   transform: translate(50%, -50%);
-  pointer-events: none;
+  pointer-events: none;          /* 빈 곳은 클릭이 아래로 통과 (버튼만 누를 수 있어요) */
+}
+
+/* 점 버튼: 누르는 영역은 2.8rem (점 1rem + 위아래 간격), 점은 가운데 */
+.detail-dots__btn {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;                /* ★ 점 사이 간격 = 이 높이 (점 가운데 ↔ 가운데) */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.detail-dots__btn:hover .detail-dots__dot:not(.is-active) {
+  opacity: 0.7;                  /* 마우스를 올리면 빈 점이 조금 진해져요 */
+  transition-delay: 0s;
+}
+
+.detail-dots__btn:focus-visible {
+  outline: 0.15rem solid var(--color-text);
+  outline-offset: 0.2rem;
+  border-radius: 50%;
 }
 
 .detail-dots__dot {
