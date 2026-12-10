@@ -120,12 +120,38 @@
   display: inline-block;
 }
 
-/* 스크롤 막대: ABOUT 화면의 TOP 버튼 위와 같은 자리 (모양은 common.css의 .scroll-line)
-   상세 페이지엔 TOP 버튼이 없어서, 같은 위치에 막대만 있어요 */
-.detail-page__scroll {
+/* 페이지 표시 점 3개: 오른쪽 가운데에 세로로 (페이지가 넘어가도 제자리)
+   ABOUT 화면의 TOP 버튼과 같은 세로줄(오른쪽 5.8rem)에 맞췄어요 (2026-12-10, 막대 대신) */
+.detail-dots {
+  position: absolute;
   right: 5.8rem;
-  bottom: 12.5rem;
-  transform: translateX(50%);
+  top: 50%;
+  z-index: 20;                   /* 스크롤되는 화면보다 위 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;                   /* ★ 점 사이 간격 */
+  transform: translate(50%, -50%);
+  pointer-events: none;
+}
+
+.detail-dots__dot {
+  width: 1rem;                   /* ★ 점 크기 (10px) */
+  height: 1rem;
+  box-sizing: border-box;
+  border: max(1px, 0.15rem) solid var(--color-text);
+  border-radius: 50%;
+  background: transparent;
+  /* 페이지가 반쯤 넘어간 뒤에 바뀌도록 0.4초 기다렸다가 채워져요 */
+  opacity: 0.35;                 /* ★ 빈 점 진하기 (작을수록 연하게) */
+  transition: background-color 0.4s 0.4s, transform 0.4s 0.4s, opacity 0.4s 0.4s;
+}
+
+/* 지금 페이지: 까맣게 채우고 살짝 크게 */
+.detail-dots__dot.is-active {
+  background: var(--color-text);
+  transform: scale(1.2);
+  opacity: 1;                    /* ★ 지금 페이지 점은 진하게 */
 }
 
 /* Noto Sans를 쓰는 글자들 (한글은 Noto Sans KR로) */

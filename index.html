@@ -247,7 +247,7 @@
         </div>
 
         <!-- 공통: 스크롤 안내 마우스 아이콘 / TOP 버튼 (검정 → 흰색으로 바뀌어요) -->
-        <span class="about__scroll scroll-line" aria-hidden="true"><span class="scroll-line__flow"></span></span>
+        <span class="about__scroll scroll-line" aria-hidden="true"><span class="scroll-line__fill"></span></span>
         <a class="top-btn" href="#intro" aria-label="맨 위로">
           <span class="top-btn__icon">
             <img class="top-btn__img top-btn__img--black" src="assets/icons/top-black.svg" alt="" width="54" height="54" />
@@ -398,35 +398,57 @@
           </div>
 
           <!-- [장면 1] 키워드 태그 더미: 위에서 떨어져 이 자리에 쌓여요
-               --x, --y: 위치 (Figma px) / --w, --h: 기울어진 태그를 감싸는 상자 크기 / --pw: 태그 너비 / --r: 기울기
-               아래에 있는 줄일수록 화면에서 위에 겹쳐 보여요 -->
+               --x, --y: 위치 (Figma px) / --w, --h: 기울어진 태그를 감싸는 상자 크기 / --pw: 태그 너비 / --r: 기울기 -->
           <div class="contact__pile" aria-hidden="true">
-            <span class="contact__tag" style="--x:102; --y:841; --w:258.358; --h:126.939; --pw:248; --r:12.51deg"><span class="contact__pill">UX/UI</span></span>
-            <span class="contact__tag" style="--x:1518; --y:986; --w:248; --h:75; --pw:248; --r:0deg"><span class="contact__pill">UX/UI</span></span>
-            <span class="contact__tag" style="--x:294; --y:757; --w:258.933; --h:135.915; --pw:248; --r:-14.81deg"><span class="contact__pill">VISUAL</span></span>
-            <span class="contact__tag" style="--x:859; --y:681; --w:248; --h:75; --pw:248; --r:0deg"><span class="contact__pill">VISUAL</span></span>
-            <span class="contact__tag" style="--x:1195; --y:835; --w:259.027; --h:148.404; --pw:248; --r:-18.12deg"><span class="contact__pill">VISUAL</span></span>
-            <span class="contact__tag" style="--x:1553; --y:761; --w:259.04; --h:139.221; --pw:248; --r:-15.68deg"><span class="contact__pill">VISUAL</span></span>
-            <span class="contact__tag" style="--x:793; --y:895; --w:252.322; --h:90.842; --pw:248; --r:3.7deg"><span class="contact__pill">VISUAL</span></span>
-            <span class="contact__tag" style="--x:1468; --y:617; --w:259.071; --h:140.768; --pw:248; --r:-16.08deg"><span class="contact__pill">DETAIL</span></span>
-            <span class="contact__tag" style="--x:866; --y:825; --w:248; --h:75; --pw:248; --r:0deg"><span class="contact__pill">DETAIL</span></span>
-            <span class="contact__tag" style="--x:1153; --y:986; --w:296; --h:75; --pw:296; --r:0deg"><span class="contact__pill">CREATIVE</span></span>
-            <span class="contact__tag" style="--x:609; --y:744; --w:304.717; --h:162.43; --pw:296; --r:-17.92deg"><span class="contact__pill">CREATIVE</span></span>
-            <span class="contact__tag" style="--x:540; --y:986; --w:296; --h:75; --pw:296; --r:0deg"><span class="contact__pill">CREATIVE</span></span>
-            <span class="contact__tag" style="--x:1457; --y:689; --w:305.209; --h:153.595; --pw:296; --r:-15.98deg"><span class="contact__pill">CREATIVE</span></span>
-            <span class="contact__tag" style="--x:1194.47; --y:615.03; --w:304.048; --h:169.593; --pw:296; --r:-19.52deg"><span class="contact__pill">CREATIVE</span></span>
-            <span class="contact__tag" style="--x:472; --y:674; --w:259.004; --h:137.898; --pw:248; --r:15.33deg"><span class="contact__pill">DESIGN</span></span>
-            <span class="contact__tag" style="--x:1066; --y:740; --w:258.979; --h:137.132; --pw:248; --r:15.13deg"><span class="contact__pill">DESIGN</span></span>
-            <span class="contact__tag" style="--x:859; --y:986; --w:248; --h:75; --pw:248; --r:0deg"><span class="contact__pill">DESIGN</span></span>
-            <span class="contact__tag" style="--x:93.97; --y:923.29; --w:353.052; --h:148.415; --pw:345; --r:12.59deg"><span class="contact__pill">WEB DESIGN</span></span>
-            <span class="contact__tag" style="--x:434; --y:904; --w:345; --h:75; --pw:345; --r:0deg"><span class="contact__pill">WEB DESIGN</span></span>
-            <span class="contact__tag" style="--x:1403; --y:891; --w:254.835; --h:102.283; --pw:248; --r:-6.43deg"><span class="contact__pill">DESIGN</span></span>
-            <span class="contact__tag" style="--x:129; --y:688; --w:352.744; --h:159.982; --pw:345; --r:-14.68deg"><span class="contact__pill">WEB DESIGN</span></span>
-            <!-- 태그가 다 쌓인 뒤 톡 나타나는 색 점 -->
-            <img class="contact__dot" style="--x:210; --y:830" src="assets/images/contact/dot-green.svg" alt="" width="33" height="33" />
-            <img class="contact__dot" style="--x:1317; --y:831" src="assets/images/contact/dot-pink.svg" alt="" width="33" height="33" />
-            <img class="contact__dot" style="--x:830; --y:976" src="assets/images/contact/dot-yellow.svg" alt="" width="33" height="33" />
-            <img class="contact__dot" style="--x:1645; --y:952" src="assets/images/contact/dot-mint.svg" alt="" width="33" height="33" />
+            <!-- 태그 40개 (2026-12-10 재배치): 화면 가운데를 기준으로 고르게 흩어지고, 서로 겹치지 않게 (간격 약 16~35px)
+                 위에서 떨어지는 움직임은 그대로예요. 아래 줄부터 떨어져 쌓여요 -->
+            <span class="contact__tag" style="--x:1268; --y:505; --w:253.593; --h:96.329; --pw:248; --r:-5deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:718; --y:505; --w:350.224; --h:104.783; --pw:345; --r:5deg"><span class="contact__pill">WEB DESIGN</span></span>
+            <span class="contact__tag" style="--x:113; --y:505; --w:256.024; --h:108.785; --pw:248; --r:-8deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:1550; --y:511; --w:258.961; --h:136.632; --pw:248; --r:15deg"><span class="contact__pill">DESIGN</span></span>
+            <span class="contact__tag" style="--x:383; --y:517; --w:304.872; --h:130.102; --pw:296; --r:-11deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:1082; --y:577; --w:305.285; --h:139.663; --pw:296; --r:13deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:112; --y:622; --w:250.466; --h:83.609; --pw:248; --r:-2deg"><span class="contact__pill">DETAIL</span></span>
+            <span class="contact__tag" style="--x:817; --y:600; --w:258.961; --h:136.632; --pw:248; --r:15deg"><span class="contact__pill">DESIGN</span></span>
+            <span class="contact__tag" style="--x:531; --y:619; --w:256.024; --h:108.785; --pw:248; --r:-8deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:1401; --y:640; --w:304.872; --h:130.102; --pw:296; --r:-11deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:109; --y:691; --w:353.029; --h:150.686; --pw:345; --r:-13deg"><span class="contact__pill">WEB DESIGN</span></span>
+            <span class="contact__tag" style="--x:1027; --y:730; --w:350.224; --h:104.783; --pw:345; --r:-5deg"><span class="contact__pill">WEB DESIGN</span></span>
+            <span class="contact__tag" style="--x:469; --y:747; --w:250.466; --h:83.609; --pw:248; --r:-2deg"><span class="contact__pill">UX/UI</span></span>
+            <span class="contact__tag" style="--x:1558; --y:737; --w:256.024; --h:108.785; --pw:248; --r:-8deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:737; --y:727; --w:258.961; --h:136.632; --pw:248; --r:-15deg"><span class="contact__pill">DETAIL</span></span>
+            <span class="contact__tag" style="--x:1285; --y:792; --w:257.754; --h:120.943; --pw:248; --r:-11deg"><span class="contact__pill">UX/UI</span></span>
+            <span class="contact__tag" style="--x:168; --y:843; --w:298.437; --h:85.285; --pw:296; --r:-2deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:771; --y:825; --w:258.515; --h:128.866; --pw:248; --r:-13deg"><span class="contact__pill">UX/UI</span></span>
+            <span class="contact__tag" style="--x:494; --y:847; --w:258.515; --h:128.866; --pw:248; --r:13deg"><span class="contact__pill">DESIGN</span></span>
+            <span class="contact__tag" style="--x:1485; --y:850; --w:304.872; --h:130.102; --pw:296; --r:-11deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:1015; --y:853; --w:258.961; --h:136.632; --pw:248; --r:-15deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:1157; --y:918; --w:305.325; --h:149.055; --pw:296; --r:-15deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:108; --y:937; --w:258.515; --h:128.866; --pw:248; --r:13deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:777; --y:972; --w:253.593; --h:96.329; --pw:248; --r:5deg"><span class="contact__pill">DETAIL</span></span>
+            <span class="contact__tag" style="--x:396; --y:981; --w:347.407; --h:86.995; --pw:345; --r:2deg"><span class="contact__pill">WEB DESIGN</span></span>
+            <span class="contact__tag" style="--x:1540; --y:984; --w:250.466; --h:83.609; --pw:248; --r:2deg"><span class="contact__pill">DESIGN</span></span>
+            <!-- 2026-12-10 추가 6개 (물리 모드에서는 자리 상관없이 떨어져 쌓여요. 아래 좌표는 움직임 줄이기 설정일 때만 쓰여요) -->
+            <span class="contact__tag" style="--x:620; --y:970; --w:254.481; --h:100.512; --pw:248; --r:-6deg"><span class="contact__pill">UX/UI</span></span>
+            <span class="contact__tag" style="--x:1250; --y:960; --w:255.292; --h:104.665; --pw:248; --r:7deg"><span class="contact__pill">DETAIL</span></span>
+            <span class="contact__tag" style="--x:330; --y:965; --w:252.628; --h:92.117; --pw:248; --r:4deg"><span class="contact__pill">DESIGN</span></span>
+            <span class="contact__tag" style="--x:880; --y:972; --w:348.452; --h:92.953; --pw:345; --r:-3deg"><span class="contact__pill">WEB DESIGN</span></span>
+            <span class="contact__tag" style="--x:1560; --y:960; --w:256.024; --h:108.785; --pw:248; --r:-8deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:120; --y:970; --w:301.410; --h:100.513; --pw:296; --r:5deg"><span class="contact__pill">CREATIVE</span></span>
+            <!-- 2026-12-10 추가 8개 (물리 모드에서는 자리 상관없이 떨어져 쌓여요) -->
+            <span class="contact__tag" style="--x:200; --y:930; --w:254.481; --h:100.512; --pw:248; --r:6deg"><span class="contact__pill">VISUAL</span></span>
+            <span class="contact__tag" style="--x:520; --y:935; --w:301.410; --h:100.513; --pw:296; --r:-5deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:800; --y:930; --w:251.585; --h:87.877; --pw:248; --r:3deg"><span class="contact__pill">DESIGN</span></span>
+            <span class="contact__tag" style="--x:1050; --y:935; --w:255.292; --h:104.665; --pw:248; --r:-7deg"><span class="contact__pill">UX/UI</span></span>
+            <span class="contact__tag" style="--x:1330; --y:930; --w:253.593; --h:96.329; --pw:248; --r:5deg"><span class="contact__pill">DETAIL</span></span>
+            <span class="contact__tag" style="--x:1480; --y:935; --w:349.391; --h:98.883; --pw:345; --r:-4deg"><span class="contact__pill">WEB DESIGN</span></span>
+            <span class="contact__tag" style="--x:700; --y:860; --w:303.557; --h:115.465; --pw:296; --r:8deg"><span class="contact__pill">CREATIVE</span></span>
+            <span class="contact__tag" style="--x:1180; --y:860; --w:254.481; --h:100.512; --pw:248; --r:-6deg"><span class="contact__pill">VISUAL</span></span>
+            <!-- 태그가 다 쌓인 뒤 톡 나타나는 색 점 (태그 사이 빈자리에) -->
+            <img class="contact__dot" style="--x:468; --y:664" src="assets/images/contact/dot-green.svg" alt="" width="33" height="33" />
+            <img class="contact__dot" style="--x:796; --y:704" src="assets/images/contact/dot-pink.svg" alt="" width="33" height="33" />
+            <img class="contact__dot" style="--x:1184; --y:508" src="assets/images/contact/dot-yellow.svg" alt="" width="33" height="33" />
+            <img class="contact__dot" style="--x:1460; --y:1028" src="assets/images/contact/dot-mint.svg" alt="" width="33" height="33" />
           </div>
 
           <!-- 스크롤 마우스 아이콘: 연락처와 태그 사이 빈 곳 가운데.
@@ -524,6 +546,13 @@
     </div>
 
     <!-- 스크롤 영역: 화면 3장이 위아래로 이어져요 -->
+    <!-- 페이지 표시 점 3개 (오른쪽 가운데): 지금 보고 있는 페이지의 점만 까맣게 채워져요 (about-detail.js) -->
+    <div class="detail-dots" aria-hidden="true">
+      <span class="detail-dots__dot"></span>
+      <span class="detail-dots__dot"></span>
+      <span class="detail-dots__dot"></span>
+    </div>
+
     <div class="about-detail__scroller">
       <div class="about-detail__track">
 
@@ -556,7 +585,6 @@
             <li class="profile__tool profile__tool--vscode"><img src="assets/images/about-detail/tools/vscode.jpg" alt="VS Code" width="35" height="35" /></li>
             <li class="profile__tool profile__tool--claude"><img src="assets/images/about-detail/tools/claude.jpg" alt="Claude" width="35" height="35" /></li>
           </ul>
-          <span class="detail-page__scroll scroll-line" aria-hidden="true"><span class="scroll-line__flow"></span></span>
         </section>
 
         <!-- 화면 2: MY JOURNEY (Figma ABOUT 6) -->
@@ -605,7 +633,6 @@
               </div>
             </li>
           </ol>
-          <span class="detail-page__scroll scroll-line" aria-hidden="true"><span class="scroll-line__flow"></span></span>
         </section>
 
         <!-- 화면 3: CERTIFICATIONS (Figma ABOUT 7) -->
@@ -664,7 +691,6 @@
               </button>
             </div>
           </div>
-          <span class="detail-page__scroll scroll-line" aria-hidden="true"><span class="scroll-line__flow"></span></span>
         </section>
 
       </div>
@@ -675,6 +701,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <!-- 2D 물리 엔진: CONTACT 태그가 부딪히며 쌓이는 움직임 -->
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
 
   <!-- 우리가 만든 JS: 공통 → 섹션 기능 → main.js(실행) 순서 -->
   <script src="js/smooth-scroll.js"></script>
@@ -686,6 +714,7 @@
   <script src="js/sections/about-detail.js"></script>
   <script src="js/sections/works.js"></script>
   <script src="js/sections/contact.js"></script>
+  <script src="js/scroll-progress.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

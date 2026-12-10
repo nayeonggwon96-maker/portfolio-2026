@@ -341,7 +341,7 @@ body {
 /* ---------- 스크롤 안내 막대 (마우스 아이콘 대신, 2026-12-09 A안 + B 굵기) ----------
    가는 세로 막대(흐린 길) 위로 짧은 빛 조각이 위→아래로 계속 흘러요.
    색은 부모의 color를 따라가요 (currentColor) → 흰 배경엔 검정, 검정 배경엔 흰색.
-   위치는 각 섹션 CSS에서 정해요 (TOP 버튼 바로 위: .about__scroll, .detail-page__scroll)
+   위치는 각 섹션 CSS에서 정해요 (TOP 버튼 바로 위: .about__scroll — 상세 페이지는 막대 대신 점 3개 .detail-dots)
    ※ CONTACT의 마우스 아이콘(.scroll-mouse)은 지금 숨겨진 끝 장면용이라 그대로 남겨 뒀어요 */
 .scroll-line {
   --scroll-line-w: max(2px, 0.2rem);             /* ★ 막대 굵기 (B안 정도, 최소 2px) */
@@ -380,6 +380,16 @@ body {
 @keyframes scroll-line-flow {
   0%   { transform: translateY(calc(var(--scroll-line-flow) * -1)); }
   100% { transform: translateY(var(--scroll-line-h)); }
+}
+
+/* 차오르는 진행바 (흐르는 빛 조각 대신, 2026-12-10)
+   위에서부터 아래로 늘어나요: scaleY 0 = 빈 막대, 1 = 꽉 참 */
+.scroll-line__fill {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform-origin: top;
+  transform: scaleY(0);
 }
 
 /* 움직임 줄이기 설정이면 빛 조각이 막대 위쪽에 멈춰 있어요 */

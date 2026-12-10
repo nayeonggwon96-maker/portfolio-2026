@@ -389,6 +389,7 @@ const AboutDetail = (() => {
     // 카드 내용을 처음 상태로, 패널 스크롤을 맨 위로
     resetReveals();
     resetInnerScroll();
+    setDots(0);                                // 첫 페이지(PROFILE) 점부터
     // 창 크기가 바뀌었을 수도 있으니 이 패널의 화면 위치만 다시 계산해요
     // ※ ScrollTrigger.refresh()(전체)를 쓰면 ABOUT 원 애니메이션까지 다시 계산돼서,
     //   닫고 위로 돌아갔을 때 [01] 노란 점과 세로선이 제자리로 안 돌아와요
@@ -607,6 +608,25 @@ const AboutDetail = (() => {
   }
 
   /* ---------- 패널 안 부드러운 스크롤 ---------- */
+  /* ---------- 오른쪽 가운데 점 3개: 지금 페이지의 점만 채워요 ---------- */
+  let dotIndex = -1;         // 지금 채워진 점 번호
+
+  function setDots(index) {
+    dotIndex = index;
+    panel.querySelectorAll('.detail-dots__dot').forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === index);
+    });
+  }
+
+  // 패널 안이 스크롤되다가 보이는 페이지가 바뀌면 점도 바꿔요
+  function watchDots() {
+    scroller.addEventListener('scroll', () => {
+      if (!isOpen) return;
+      const i = currentIndex();
+      if (i !== dotIndex) setDots(i);
+    }, { passive: true });
+  }
+
   function setupInnerScroll() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion || typeof Lenis === 'undefined') return;
@@ -629,6 +649,7 @@ const AboutDetail = (() => {
 
     setupInnerScroll();
     buildTriggers();
+    watchDots();
 
     resetReveals();                            // 처음 상태(숨김)로
     reveals.profile = buildProfile();

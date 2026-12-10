@@ -237,6 +237,7 @@ a.contact__value:focus-visible::before {
 /* 태그를 감싸는 상자 (기울어진 태그가 쏙 들어가는 크기). 떨어지는 움직임은 이 상자에 줘요 */
 .contact__tag {
   position: absolute;
+  backface-visibility: hidden;   /* 물리로 움직일 때 화면 갱신을 가볍게 */
   left: calc(var(--x) * 0.1rem);
   top: calc(var(--y) * 0.1rem);
   width: calc(var(--w) * 0.1rem);
@@ -252,13 +253,14 @@ a.contact__value:focus-visible::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--pw) * 0.1rem);
-  height: 7.5rem;
+  /* --tag-scale: 태그 크기 배율 (contact.js의 SETTINGS.physics.tagScale이 정해요, 기본 1) */
+  width: calc(var(--pw) * 0.1rem * var(--tag-scale, 1));
+  height: calc(7.5rem * var(--tag-scale, 1));
   border: 0.1rem solid var(--color-text);
   border-radius: 5rem;
   background: var(--color-bg);   /* 겹친 태그 뒤가 비쳐 보이지 않게 (Figma처럼) */
-  font-size: 3rem;
-  letter-spacing: 0.24rem;
+  font-size: calc(3rem * var(--tag-scale, 1));
+  letter-spacing: calc(0.24rem * var(--tag-scale, 1));
   line-height: normal;
   white-space: nowrap;
   transform: rotate(var(--r));

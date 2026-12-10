@@ -44,6 +44,7 @@ const Works = (() => {
     eatAt: 0.95,           // 부서지기 시작한 뒤 "삼켰다"고 보는 시각 (초) = 빛이 가운데 닿는 순간
     boxShrink: 0.51,       // ★ 다 삼켰을 때 네모가 줄어드는 정도 (0.51 → 49% 크기 = 프로젝트 화면이 처음 나타나는 크기와 비슷)
     lineShrink: 0.55,      // 다 삼켰을 때 십자선이 가운데로 짧아지는 정도
+    lineFade: 14,          // ★ 십자선 끝이 흐려지는 길이 (rem, 최대값). 0이면 예전처럼 뚝 끊겨요
     gulp: 0.07,            // (0.035 → 0.07 크게) 삼킬 때마다 네모가 꿀렁 커지는 정도
     lightRun: 0.75,        // 빛 한 점이 선 끝에서 가운데까지 달리는 시간 (초)
     lightSize: 7,          // (5 → 7 크게) 빛 점 크기 (Figma px)
@@ -272,7 +273,20 @@ const Works = (() => {
     const cut = (S.lineShrink * eaten * 50).toFixed(2);
     lineV.style.clipPath = eaten ? `inset(${cut}% 0 ${cut}% 0)` : '';
     lineH.style.clipPath = eaten ? `inset(0 ${cut}% 0 ${cut}%)` : '';
-    const lineA = gulp ? `rgba(255, 255, 255, ${(0.8 + 0.2 * gulp).toFixed(3)})` : '';
+    // 잘린 끝이 뚝 끊기지 않고 부드럽게 흐려지며 사라지게 (2026-12-10 B안)
+    // 흐려지는 길이 = 남은 선 반쪽의 45% (최대 SETTINGS.lineFade rem), 줄어들기 시작하면서 서서히 생겨요
+    const fadeMask = (el, dir, size) => {
+      if (!eaten) { el.style.maskImage = el.style.webkitMaskImage = ''; return; }
+      const c = S.lineShrink * eaten * 50;                      // 한쪽에서 잘린 양 (%)
+      const half = size * (1 - c / 50) / 2;                     // 남은 선 반쪽 길이 (px)
+      const f = Math.min(S.lineFade * rem(), half * 0.45) * Math.min(1, eaten * 8);
+      const m = `linear-gradient(${dir}, transparent ${c}%, #000 calc(${c}% + ${f.toFixed(1)}px), #000 calc(${100 - c}% - ${f.toFixed(1)}px), transparent ${100 - c}%)`;
+      el.style.maskImage = el.style.webkitMaskImage = m;
+    };
+    fadeMask(lineV, 'to bottom', lineV.offsetHeight);
+    fadeMask(lineH, 'to right', lineH.offsetWidth);
+    // 십자선: 평소 60% → 삼키는 순간 최대 85%까지만 밝아져요 (조금 연하게, 2026-12-10)
+    const lineA = gulp ? `rgba(255, 255, 255, ${(0.6 + 0.25 * gulp).toFixed(3)})` : '';
     lineV.style.background = lineA;
     lineH.style.background = lineA;
     if (t < S.cardAt) return;

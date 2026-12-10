@@ -8,9 +8,10 @@
                → Name · Phone · E-mail이 시간차로 아래에서 올라와요
                (위로 스크롤해서 CONTACT를 벗어나면 처음 상태로 돌아가고, 다시 들어오면 또 재생돼요)
    그다음은 스크롤을 내리는 만큼 아래 순서대로 이어서 움직여요. (올리면 거꾸로 되감겨요)
-               → 키워드 태그와 색 점(초록·노랑·핑크·민트)이 화면 위에서 함께 떨어져 (아래 줄부터) 쌓여요
+               → 키워드 태그와 색 점(초록·노랑·핑크·민트)이 화면 위에서 각자 다른 자리·속도로 떨어져요
+                 (Matter.js 물리 엔진: 서로 부딪혀 밀려나고, 튕기고, 기울어지며 바닥에 쌓이다가 저절로 멈춰요.
+                  매번 쌓이는 모양이 달라요. SETTINGS.physics.on: false면 예전처럼 정해진 자리로 떨어져요)
                  처음엔 하나씩 띄엄띄엄 → 갈수록 우르르 (점점 빨라지는 간격)
-                 태그는 닿는 순간 납작해졌다가 살짝 한 번 튕기고, 색 점은 튈 때마다 말랑하게 찌그러지며 자리 잡아요
      ── 태그가 다 쌓이면 멈추고, 휠 한 번에 아래가 끝까지 저절로 재생돼요 ──
      [장면 2]  짙은 차콜 막이 아래에서 위로 덮어요 (첫 화면은 뒤에 어둡게 남아요)
                → BACK → "THE END."가 크게 있다가 쾅! 찍히고 화면이 살짝 흔들려요 (진짜 끝난 것처럼)
@@ -57,6 +58,33 @@ const Contact = (() => {
     accelPow: 0.4,        // ★ 점점 빨라지는 간격: 1이면 일정한 간격, 작을수록 처음엔 띄엄띄엄 → 나중엔 우르르
     squash: 0.14,         // ★ 태그가 닿을 때 납작해지는 정도 (세로 14% 줄고, 가로는 그 절반만큼 늘어요). 0이면 안 찌그러져요
     squashDot: 0.38,      // ★ 색 점이 튈 때 찌그러지는 정도 (첫 번째로 닿을 때 기준, 튈수록 약해져요)
+    // ★ 태그 물리 (Matter.js): 태그가 진짜 물건처럼 떨어져 서로 부딪히고, 밀려나고, 쌓여요 (2026-12-10)
+    //   매번 다른 자리에 쌓여요. on: false 로 바꾸면 예전처럼 정해진 자리로 떨어지는 애니메이션이에요
+    physics: {
+      on: true,
+      gravity: 1.8,         // ★ 중력 세기. 클수록 빨리 떨어져요 (1.3 → 1.8)
+      restitution: 0.5,     // ★ 태그 반발력 (0 = 안 튐, 1 = 공처럼 튐) (0.28 → 0.5 더 통통, 2026-12-10)
+      dotRestitution: 0.6,  // 색 점 반발력 (태그보다 통통, 너무 크면 멀리 굴러가 다른 점과 가까워져요)
+      dotFrictionAir: 0.1,  // 색 점 공기 저항 (데굴데굴 멀리 굴러가 한쪽으로 몰리지 않게)
+      friction: 0.8,        // ★ 마찰력. 클수록 덜 미끄러져요 (0.45 → 0.8)
+      frictionStatic: 1.2,  // 멈춰 있을 때 마찰력. 클수록 쌓인 뒤 잘 안 밀려 내려가요
+      frictionAir: 0.012,   // 공기 저항 (다 빨라진 뒤)
+      airStart: 0.035,      // ★ 떨어지기 시작할 때 공기 저항: 처음엔 둥실 느리게 → airRamp초 동안 줄어들며 점점 빨라져요
+      airRamp: 0.45,        // 느린 출발 → 빠른 낙하로 바뀌는 시간 (초)
+      density: 0.0015,      // 무게감
+      dotWeight: 20,        // 색 점 무게 배율 (작은 원이 태그에 눌려 겹치지 않게 태그와 비슷한 무게로)
+      tagScale: 0.8,        // ★ 태그 크기 배율 (1 = Figma 크기 그대로, 0.8 = 80%)
+      side: 100,            // ★ 양쪽 여백 (Figma px): 태그가 이 안쪽에만 쌓여요 (179 → 100으로 줄임)
+      floor: 1075,          // 바닥 높이 (Figma y). 실제로는 TOP 버튼 아래 끝에 맞춰 자동으로 정해져요 (placeFloor)
+      dropSec: 2.0,         // ★ 태그가 전부 떨어져 나오기까지 걸리는 시간 (초)
+      accelPow: 0.85,       // 처음엔 띄엄띄엄 → 갈수록 우르르 (1이면 일정한 간격). 1에 가까울수록 쌓인 높이가 고르게 돼요
+      speed: [0, 2],        // 떨어지기 시작할 때 속도 범위 (태그마다 달라요, 처음엔 느리게)
+      spin: 0.35,           // 떨어지기 시작할 때 기울기 범위 (라디안, ±약 20°)
+      spinVel: 0.03,        // 떨어지기 시작할 때 도는 속도 범위
+      inertia: 4,           // ★ 잘 안 구르는 정도 (클수록 덜 뒤집혀서 글자가 읽기 쉬워요, 1 = 실제 계산 그대로)
+      squash: 0.12,         // 세게 부딪힐 때 태그가 납작해지는 정도
+      squashSpeed: 4,       // 이 속도보다 세게 부딪혀야 납작해져요
+    },
     // 색 점
     dotDur: 0.9,          // 점이 떨어져 튀다가 멈출 때까지 시간
     hold1: 0.5,           // 장면 1이 다 보인 뒤 머무는 길이
@@ -304,49 +332,54 @@ const Contact = (() => {
     // 바닥(아래쪽)에 있는 것부터 → 위에 있는 것이 나중에 떨어져 쌓이는 느낌
     // 색 점도 같은 줄에 섞여서, 자기 높이 차례가 오면 태그 사이사이로 떨어져요
     // 찌그러짐이 바닥(아래 가운데)을 기준으로 일어나게
-    gsap.set([...tags, ...dots], { transformOrigin: '50% 100%' });
-    const order = [...tags, ...dots]
-      .map((el) => ({ el, bottom: el.offsetTop + el.offsetHeight }))
-      .sort((a, b) => b.bottom - a.bottom);
-
     let lastLand = S.tagAt;
-    // 점점 빨라지는 간격: 전체 길이는 일정한 간격일 때와 같고, 처음엔 띄엄띄엄 → 갈수록 촘촘하게
-    const span = (order.length - 1) * S.tagGap;
-    order.forEach(({ el }, i) => {
-      const isDot = el.classList.contains('contact__dot');
-      const at = S.tagAt + span * Math.pow(i / Math.max(order.length - 1, 1), S.accelPow)
-        + (rnd() - 0.5) * S.tagGap * 0.4;   // 출발 시간도 조금씩 달라요
-      const dur = isDot ? S.dotDur : between(rnd, S.tagDur);
+    if (S.physics.on && typeof Matter !== 'undefined') {
+      // 물리 모드: 태그는 타임라인이 아니라 물리 엔진이 움직여요 (setupPhysics / startPhysics)
+      lastLand = S.tagAt + 0.6;
+    } else {
+      gsap.set([...tags, ...dots], { transformOrigin: '50% 100%' });
+      const order = [...tags, ...dots]
+        .map((el) => ({ el, bottom: el.offsetTop + el.offsetHeight }))
+        .sort((a, b) => b.bottom - a.bottom);
 
-      // 화면 위 바깥까지의 거리 (창 크기가 바뀌면 다시 계산돼요)
-      const fromY = () => {
-        const s = scaleOf(pile);
-        const pileTop = pile.getBoundingClientRect().top - stage.getBoundingClientRect().top;
-        // + 너비의 절반: 더 기울어진 채 기다리는 태그의 모서리가 화면 위쪽에 삐져나오지 않게
-        return -(pileTop / s + el.offsetTop + el.offsetHeight + el.offsetWidth * 0.5 + 40);
-      };
+      // 점점 빨라지는 간격: 전체 길이는 일정한 간격일 때와 같고, 처음엔 띄엄띄엄 → 갈수록 촘촘하게
+      const span = (order.length - 1) * S.tagGap;
+      order.forEach(({ el }, i) => {
+        const isDot = el.classList.contains('contact__dot');
+        const at = S.tagAt + span * Math.pow(i / Math.max(order.length - 1, 1), S.accelPow)
+          + (rnd() - 0.5) * S.tagGap * 0.4;   // 출발 시간도 조금씩 달라요
+        const dur = isDot ? S.dotDur : between(rnd, S.tagDur);
 
-      if (isDot) {
-        // 색 점: 공처럼 통통 튀다가 멈춰요
-        tl.fromTo(el, { y: fromY }, { y: 0, duration: dur, ease: 'bounce.out' }, at);
-        // 튈 때마다 말랑하게 찌그러짐 (바닥 기준)
-        tl.fromTo(el,
-          { scaleX: 1, scaleY: 1 },
-          { scaleX: 1 + S.squashDot * 0.8, scaleY: 1 - S.squashDot, duration: dur, ease: dotSquashEase },
-          at);
-      } else {
-        // 태그: 기울어진 채 떨어져 한 번 살짝 튀고, 원래 각도로 자리 잡아요
-        const spin = between(rnd, S.tagSpin) * (rnd() < 0.5 ? -1 : 1);
-        tl.fromTo(el, { y: fromY }, { y: 0, duration: dur, ease: fallEase }, at);
-        tl.fromTo(el, { rotation: spin }, { rotation: 0, duration: dur, ease: tiltEase }, at);
-        // 닿는 순간 납작해졌다가 돌아옴 (바닥 기준)
-        tl.fromTo(el,
-          { scaleX: 1, scaleY: 1 },
-          { scaleX: 1 + S.squash * 0.5, scaleY: 1 - S.squash, duration: dur, ease: squashEase },
-          at);
-      }
-      lastLand = Math.max(lastLand, at + dur);
-    });
+        // 화면 위 바깥까지의 거리 (창 크기가 바뀌면 다시 계산돼요)
+        const fromY = () => {
+          const s = scaleOf(pile);
+          const pileTop = pile.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+          // + 너비의 절반: 더 기울어진 채 기다리는 태그의 모서리가 화면 위쪽에 삐져나오지 않게
+          return -(pileTop / s + el.offsetTop + el.offsetHeight + el.offsetWidth * 0.5 + 40);
+        };
+
+        if (isDot) {
+          // 색 점: 공처럼 통통 튀다가 멈춰요
+          tl.fromTo(el, { y: fromY }, { y: 0, duration: dur, ease: 'bounce.out' }, at);
+          // 튈 때마다 말랑하게 찌그러짐 (바닥 기준)
+          tl.fromTo(el,
+            { scaleX: 1, scaleY: 1 },
+            { scaleX: 1 + S.squashDot * 0.8, scaleY: 1 - S.squashDot, duration: dur, ease: dotSquashEase },
+            at);
+        } else {
+          // 태그: 기울어진 채 떨어져 한 번 살짝 튀고, 원래 각도로 자리 잡아요
+          const spin = between(rnd, S.tagSpin) * (rnd() < 0.5 ? -1 : 1);
+          tl.fromTo(el, { y: fromY }, { y: 0, duration: dur, ease: fallEase }, at);
+          tl.fromTo(el, { rotation: spin }, { rotation: 0, duration: dur, ease: tiltEase }, at);
+          // 닿는 순간 납작해졌다가 돌아옴 (바닥 기준)
+          tl.fromTo(el,
+            { scaleX: 1, scaleY: 1 },
+            { scaleX: 1 + S.squash * 0.5, scaleY: 1 - S.squash, duration: dur, ease: squashEase },
+            at);
+        }
+        lastLand = Math.max(lastLand, at + dur);
+      });
+    }
 
     scene1End = lastLand;
     const s2 = scene1End + S.hold1;
@@ -480,6 +513,233 @@ const Contact = (() => {
   const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 10;   // Figma 1px → 화면 px
 
   /* =========================================================
+     2-1) 태그 물리 (Matter.js)
+     - 태그·색 점 하나하나가 물리 물체예요 (태그 = 둥근 알약 모양, 색 점 = 원)
+     - 화면 위 바깥에서 각자 다른 자리·속도·기울기로 떨어지고, 서로 부딪혀 밀려나고 튕기며 쌓여요
+     - 바닥과 양쪽 벽이 있어서 화면 밖으로 나가지 않아요
+     - 움직임이 거의 없어지면 물체가 "잠들어" 멈춰요 (매번 쌓이는 모양이 달라요)
+     - 좌표는 Figma 단위(판 1920 × 1103)로 계산하고, 그릴 때 화면 크기로 바꿔요
+     ========================================================= */
+  let engine = null;
+  let phyItems = [];        // { el, pill, isDot, w, h, body }
+  let phyTimers = [];
+  let phyStarted = false;
+  let phyAwake = false;     // 물리 계산을 돌리는 중 (모두 멈추면 쉬어요)
+  let phyAllIn = false;     // 모두 떨어져 나왔는지
+  let phyAcc = 0;
+
+  function setupPhysics() {
+    const P = SETTINGS.physics;
+    if (!P.on || typeof Matter === 'undefined') return;
+    const { Engine, Bodies, Composite, Events } = Matter;
+
+    // positionIterations·velocityIterations: 겹침을 푸는 계산 횟수 (클수록 서로 파고들지 않아요)
+    engine = Engine.create({ enableSleeping: true, positionIterations: 8, velocityIterations: 5 });
+    engine.gravity.y = P.gravity;
+    const W = 1920, T = 400;
+    phyFloor = Bodies.rectangle(W / 2, P.floor + T / 2, W * 2, T, { isStatic: true, friction: 1, frictionStatic: 1.5 });   // 바닥
+    phyTopBtn = Bodies.circle(1862, 1025, 48, { isStatic: true });                              // TOP 버튼 자리 (태그가 덮지 않게)
+    Composite.add(engine.world, [
+      phyFloor,
+      Bodies.rectangle(P.side - T / 2, 0, T, 6000, { isStatic: true }),                        // 왼쪽 벽 (양쪽 여백만큼 안쪽)
+      Bodies.rectangle(W - P.side + T / 2, 0, T, 6000, { isStatic: true }),                    // 오른쪽 벽
+      phyTopBtn,
+    ]);
+    placeFloor();
+
+    const pile = section.querySelector('.contact__pile');
+    pile.style.setProperty('--tag-scale', P.tagScale);   // 태그 모양(CSS)도 같은 배율로
+    phyItems = [...pile.querySelectorAll('.contact__tag, .contact__dot')].map((el) => {
+      const isDot = el.classList.contains('contact__dot');
+      const pill = el.querySelector('.contact__pill');
+      const w = isDot ? 33 : parseFloat(el.style.getPropertyValue('--pw')) * P.tagScale;
+      const h = isDot ? 33 : 75 * P.tagScale;
+      // HTML에 적힌 자리(--x, --y) 대신 물리 엔진이 정한 자리에 그려요
+      Object.assign(el.style, {
+        left: '0', top: '0', width: `${w * 0.1}rem`, height: `${h * 0.1}rem`,
+        transformOrigin: '50% 50%', visibility: 'hidden', willChange: 'transform',
+      });
+      if (pill) pill.style.transform = 'none';   // 기울기는 물리 엔진이 정해요
+      return { el, pill, isDot, w, h, body: null };
+    });
+
+    // 세게 부딪히면 태그가 순간 납작해졌다가 돌아와요 (말랑한 느낌)
+    Events.on(engine, 'collisionStart', (e) => {
+      e.pairs.forEach(({ bodyA, bodyB }) => {
+        const sp = Math.hypot(bodyA.velocity.x - bodyB.velocity.x, bodyA.velocity.y - bodyB.velocity.y);
+        if (sp < P.squashSpeed) return;
+        [bodyA, bodyB].forEach((b) => {
+          const it = b.plugin && b.plugin.item;
+          if (!it || !it.pill || it.squashing) return;   // 이미 출렁이는 중이면 새로 만들지 않아요 (계산 절약)
+          const q = P.squash * Math.min(1, sp / 14);
+          it.squashing = true;
+          gsap.fromTo(it.pill, { scaleX: 1 + q * 0.5, scaleY: 1 - q }, { scaleX: 1, scaleY: 1, duration: 0.35, ease: 'elastic.out(1, 0.5)', onComplete: () => { it.squashing = false; } });
+        });
+      });
+    });
+
+    gsap.ticker.add(stepPhysics);
+    window.addEventListener('resize', drawPhysics);
+    window.addEventListener('resize', placeFloor);
+    ScrollTrigger.addEventListener('refresh', placeFloor);
+  }
+
+  /* 바닥 높이 = TOP 버튼의 아래 끝 (TOP 버튼 밑 여백과 태그 더미 밑 여백이 똑같아요)
+     TOP 버튼은 판 바깥(화면 기준)에 있어서, 화면 위치를 판의 Figma 좌표로 바꿔서 맞춰요 */
+  let phyFloor = null, phyTopBtn = null;
+  function placeFloor() {
+    const btn = section.querySelector('.contact__top');
+    const board = section.querySelector('.contact__pile');
+    if (!engine || !btn || !board) return;
+    const b = board.getBoundingClientRect(), t = btn.getBoundingClientRect();
+    const s = b.height / 1103 || 1;                         // 화면 px → Figma px
+    const floorY = (t.bottom - b.top) / s;                  // TOP 버튼 아래 끝 (Figma y)
+    SETTINGS.physics.floor = floorY;
+    Matter.Body.setPosition(phyFloor, { x: 960, y: floorY + 200 });
+    // TOP 버튼(동그라미 + TOP 글자) 자리도 실제 위치에 맞춰요 → 태그가 버튼을 덮지 않아요
+    Matter.Body.setPosition(phyTopBtn, { x: (t.left + t.width / 2 - b.left) / s, y: (t.top + t.height / 2 - b.top) / s });
+  }
+
+  // 물리 계산 한 프레임 (화면 주사율과 상관없이 1/60초 단위로 계산해요)
+  function stepPhysics(time, deltaTime) {
+    if (!engine || !phyAwake) return;
+    phyAcc += Math.min(deltaTime, 50);
+    // 느린 출발 → 점점 빨라짐: 떨어진 지 얼마 안 된 물체는 공기 저항이 커요
+    const P = SETTINGS.physics, now = performance.now();
+    phyItems.forEach((it) => {
+      if (!it.body) return;
+      const u = Math.min(1, (now - it.born) / (P.airRamp * 1000));
+      const air = it.isDot ? P.dotFrictionAir : P.frictionAir;
+      it.body.frictionAir = P.airStart + (air - P.airStart) * u * u;
+    });
+    let n = 0;
+    // 한 프레임을 반씩 두 번 계산 → 빠르게 부딪혀도 서로 덜 파고들어요
+    // 한 번에 최대 2프레임까지만 따라잡고, 더 밀린 시간은 버려요 (계산이 밀려 더 버벅이는 악순환 방지)
+    while (phyAcc >= 1000 / 60 && n < 2) { Matter.Engine.update(engine, 1000 / 120); Matter.Engine.update(engine, 1000 / 120); phyAcc -= 1000 / 60; n++; }
+    if (n === 2) phyAcc = 0;
+    drawPhysics();
+    // 다 떨어져 나왔고 모두 잠들었으면 계산을 쉬어요
+    if (phyAllIn && phyItems.every((it) => !it.body || it.body.isSleeping)) phyAwake = false;
+  }
+
+  // 물체 위치 → 화면 (Figma 단위 × 화면 배율)
+  let phyK = 0;   // 화면 배율 (Figma 1px → 화면 px), 창 크기가 바뀔 때만 다시 재요
+  function drawPhysics(e) {
+    if (!phyK || (e && e.type === 'resize')) phyK = rem();
+    const k = phyK;
+    const force = !!e;   // 창 크기가 바뀌었으면 전부 다시 그려요
+    phyItems.forEach((it) => {
+      const { el, body, w, h } = it;
+      if (!body || (body.isSleeping && it.drawn && !force)) return;   // 멈춘 물체는 그대로 (불필요한 화면 갱신 줄이기)
+      const tf = `translate(${((body.position.x - w / 2) * k).toFixed(1)}px, ${((body.position.y - h / 2) * k).toFixed(1)}px) rotate(${body.angle.toFixed(3)}rad)`;
+      if (tf !== it.tf) { el.style.transform = tf; it.tf = tf; }
+      it.drawn = body.isSleeping;
+    });
+  }
+
+  // 한쪽으로 쏠리지 않게: 지금 쌓인 높이가 가장 낮은 곳을 찾아 그 위에서 떨어뜨려요
+  // (떨어지는 중인 것도 높이로 쳐서, 같은 자리에 연달아 떨어지지 않아요)
+  // 낮은 곳 몇 군데 중에서 고르고, 원래 정해 둔 자리(hint)와 가까운 쪽을 조금 더 좋아해요 → 고르면서도 자연스럽게
+  // range: [왼쪽, 오른쪽] 이 안에서만 고르기 (색 점은 화면을 4칸으로 나눠 칸마다 하나씩)
+  function lowSpot(w, hint, range) {
+    const side = SETTINGS.physics.side;
+    const L = Math.max(side + w / 2 + 6, range ? range[0] : 0), R = Math.min(1920 - side - w / 2 - 6, range ? range[1] : 1920);
+    const bodies = phyItems.filter((it) => it.body).map((it) => it.body.bounds);
+    const cands = [];
+    for (let x = L; x <= R; x += 30) {
+      // 이 폭 안의 쌓인 높이를 20px마다 재서 평균 → 넓게 낮은 곳일수록 좋아요
+      let sum = 0, cnt = 0;
+      for (let sx = x - w / 2; sx <= x + w / 2; sx += 20) {
+        let top = SETTINGS.physics.floor;
+        bodies.forEach((b) => { if (b.max.x > sx && b.min.x < sx) top = Math.min(top, b.min.y); });
+        sum += top; cnt++;
+      }
+      cands.push({ x, score: sum / cnt - Math.abs(x - hint) * 0.02 });
+    }
+    cands.sort((a, b) => b.score - a.score);
+    const pick = cands[Math.floor(Math.random() * Math.min(3, cands.length))];
+    return pick.x + (Math.random() - 0.5) * 20;
+  }
+
+  // 하나를 화면 위 바깥에 만들어 떨어뜨려요
+  function spawn(it, x) {
+    const P = SETTINGS.physics;
+    const { Bodies, Body, Composite } = Matter;
+    const r = Math.random;
+    const opts = {
+      restitution: it.isDot ? P.dotRestitution : P.restitution,
+      friction: it.isDot ? 1 : P.friction,              // 색 점은 잘 안 굴러가게 더 끈끈하게
+      frictionStatic: it.isDot ? 2 : P.frictionStatic,
+      frictionAir: P.airStart,
+      // 색 점은 태그만큼 무겁게: 가벼우면 태그에 눌려 파고들어 겹쳐 보여요
+      density: it.isDot ? P.density * P.dotWeight : P.density,
+      sleepThreshold: 45,
+      plugin: { item: it },
+    };
+    const y = -it.h - 80 - r() * 220;   // 화면 위 바깥, 높이도 제각각
+    const body = it.isDot
+      ? Bodies.circle(x, y, it.w / 2, opts)
+      : Bodies.rectangle(x, y, it.w, it.h, { ...opts, chamfer: { radius: it.h / 2 - 0.5, quality: 5 } });   // quality: 둥근 끝을 이루는 점 개수 (적을수록 계산이 가벼워요)
+    Body.setAngle(body, (r() - 0.5) * 2 * P.spin);
+    Body.setVelocity(body, { x: (r() - 0.5) * 0.8, y: P.speed[0] + r() * (P.speed[1] - P.speed[0]) });
+    Body.setAngularVelocity(body, (r() - 0.5) * P.spinVel);
+    if (!it.isDot) Body.setInertia(body, body.inertia * P.inertia);   // 덜 굴러서 거꾸로 뒤집히는 일이 적게
+    Composite.add(engine.world, body);
+    it.body = body;
+    it.born = performance.now();
+    drawPhysics();
+    it.el.style.visibility = 'visible';
+    phyAwake = true;
+  }
+
+  // 떨어지기 시작 (매번 순서·자리·속도가 무작위라 쌓이는 모양이 달라요)
+  function startPhysics() {
+    if (!engine || phyStarted) return;
+    phyStarted = true;
+    phyAllIn = false;
+    phyAwake = true;
+    const P = SETTINGS.physics;
+    // 순서: 태그는 무작위로 섞고, 색 점 4개는 그 사이사이에 고르게 끼워요 (연달아 떨어지지 않게)
+    const tags = phyItems.filter((it) => !it.isDot).sort(() => Math.random() - 0.5);
+    const dots = phyItems.filter((it) => it.isDot);
+    const items = [...tags];
+    dots.forEach((d, k) => items.splice(Math.round(((k + 1) * (tags.length + k)) / (dots.length + 1)), 0, d));
+    const n = items.length;
+    // 색 점 자리: 화면을 4칸으로 나눠 칸마다 하나씩, 칸 가운데쯤에 (칸 순서는 매번 섞어요)
+    const X0 = P.side + 40, X1 = 1920 - P.side - 40, bw = (X1 - X0) / dots.length;
+    const bands = dots.map((_, k) => [X0 + bw * k + bw * 0.2, X0 + bw * (k + 1) - bw * 0.2]).sort(() => Math.random() - 0.5);
+    let dk = 0;
+    // 떨어지는 가로 자리: 화면 폭을 n칸으로 나눠 고르게 + 칸 안에서 조금씩 흔들기 → 순서는 섞어요
+    const span = 1920 - P.side * 2;
+    const slots = items.map((_, i) => P.side + (i + 0.5) * (span / n) + (Math.random() - 0.5) * (span / n) * 0.8)
+      .sort(() => Math.random() - 0.5);
+    items.forEach((it, i) => {
+      const at = P.dropSec * Math.pow(i / Math.max(n - 1, 1), P.accelPow) + Math.random() * 0.08;
+      const band = it.isDot ? bands[dk++] : null;
+      const hint = band ? (band[0] + band[1]) / 2 : slots[i];
+      phyTimers.push(gsap.delayedCall(at, () => spawn(it, lowSpot(it.w, hint, band))));
+    });
+    phyTimers.push(gsap.delayedCall(P.dropSec + 0.3, () => { phyAllIn = true; }));
+  }
+
+  // 처음 상태로 (CONTACT를 위로 완전히 벗어나면 → 다시 들어올 때 또 떨어져요)
+  function resetPhysics() {
+    if (!engine) return;
+    phyTimers.forEach((t) => t.kill());
+    phyTimers = [];
+    phyItems.forEach((it) => {
+      if (it.body) Matter.Composite.remove(engine.world, it.body);
+      it.body = null;
+      it.tf = null;
+      it.drawn = false;
+      it.el.style.visibility = 'hidden';
+    });
+    phyStarted = false;
+    phyAwake = false;
+  }
+
+
+  /* =========================================================
      3) 스크롤 연결
      - pinTrigger: 섹션이 화면 맨 위에 닿으면 무대를 고정
      - playTrigger: 섹션이 들어올 때부터 고정이 끝날 때까지 타임라인을 스크롤에 맞춰 진행
@@ -533,6 +793,7 @@ const Contact = (() => {
   function autoPlay(dir) {
     gated = false;
     auto = true;
+    if (dir > 0) startPhysics();   // 물리 모드: 태그가 떨어지기 시작
     const to = dir > 0 ? unitToY(scene1End) + 2 : pinTrigger.start - 2;   // 구간 끝에서 2px 바깥 (다시 걸리지 않게)
     const duration = Math.max(scene1End - pinUnit(), 0.5) * SETTINGS.autoSec;
     // 안전장치: 끝 알림이 오지 않아도 시간이 지나면 자동 이동 상태를 풀어요
@@ -565,6 +826,7 @@ const Contact = (() => {
      - 아직 고정 지점 전 → 고정 지점까지 부드럽게 내려간 뒤 떨어지기 시작
      - 이미 더 아래(태그가 다 쌓인 뒤 등) → 아무것도 안 해요 */
   function onIntroDone() {
+    if (window.scrollY >= pinTrigger.start - 2 && !gated) startPhysics();   // 이미 고정 지점 아래면 바로 떨어져요
     if (auto || anchoring()) return;
     if (gated) { autoPlay(1); return; }
     const y = window.scrollY;
@@ -703,6 +965,9 @@ const Contact = (() => {
     buildTriggers();
     buildIntro(parts);
     buildGate();
+    setupPhysics();
+    // CONTACT를 위로 완전히 벗어나면 태그를 치워 둬요 (다시 내려오면 또 떨어져요)
+    ScrollTrigger.create({ trigger: section, start: 'top bottom', onLeaveBack: resetPhysics });
 
     section.querySelector('.contact__back').addEventListener('click', goBack);
 

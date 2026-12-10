@@ -17,6 +17,7 @@ Preloader.run().then(() => {
   // Skills.init();     // 3. SKILLS  (다음 단계)
   Works.init();         // 3. WORKS - 이미지가 중앙으로 빨려 들어감 → 프로젝트 화면 (픽셀 전환)
   Contact.init();       // 4. CONTACT - 메인 문구·태그 낙하 → THE END? → THANK YOU (스크롤 진행)
+  ScrollProgress.init(); // 스크롤 진행바 - ABOUT 화면에서 내려온 만큼 차오름
 
   // 모든 스크롤 애니메이션을 만든 뒤 위치를 한 번 다시 계산
   if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
