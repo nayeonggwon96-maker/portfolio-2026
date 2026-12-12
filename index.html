@@ -44,15 +44,15 @@
 
   <!-- CSS: 순서가 중요해요 (초기화 → 변수 → 공통 → 섹션) -->
   <!-- ?v=… : 배포할 때마다 deploy.sh가 숫자를 바꿔서, 방문자 브라우저가 예전 CSS·JS를 쓰지 않고 새 파일을 받아요 -->
-  <link rel="stylesheet" href="css/reset.css?v=202612122112" />
-  <link rel="stylesheet" href="css/variables.css?v=202612122112" />
-  <link rel="stylesheet" href="css/common.css?v=202612122112" />
-  <link rel="stylesheet" href="css/sections/intro.css?v=202612122112" />
-  <link rel="stylesheet" href="css/sections/preloader.css?v=202612122112" />
-  <link rel="stylesheet" href="css/sections/about.css?v=202612122112" />
-  <link rel="stylesheet" href="css/sections/about-detail.css?v=202612122112" />
-  <link rel="stylesheet" href="css/sections/works.css?v=202612122112" />
-  <link rel="stylesheet" href="css/sections/contact.css?v=202612122112" />
+  <link rel="stylesheet" href="css/reset.css?v=202612122256" />
+  <link rel="stylesheet" href="css/variables.css?v=202612122256" />
+  <link rel="stylesheet" href="css/common.css?v=202612122256" />
+  <link rel="stylesheet" href="css/sections/intro.css?v=202612122256" />
+  <link rel="stylesheet" href="css/sections/preloader.css?v=202612122256" />
+  <link rel="stylesheet" href="css/sections/about.css?v=202612122256" />
+  <link rel="stylesheet" href="css/sections/about-detail.css?v=202612122256" />
+  <link rel="stylesheet" href="css/sections/works.css?v=202612122256" />
+  <link rel="stylesheet" href="css/sections/contact.css?v=202612122256" />
 
   <!-- 부드러운 스크롤(Lenis) 기본 스타일 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" />
@@ -332,8 +332,8 @@
                         <li class="works__tool works__tool--vscode"><img src="assets/images/about-detail/tools/vscode.jpg" alt="VS Code" width="22" height="22" /></li>
                         <li class="works__tool works__tool--claude"><img src="assets/images/about-detail/tools/claude.jpg" alt="Claude" width="22" height="22" /></li>
                       </ul>
-                      <!-- View: 논픽션 리뉴얼 사이트를 새 탭으로 열어요 (주소를 바꾸려면 href만 고치세요) -->
-                      <a class="works__view-btn" href="https://nayeonggwon96-maker.github.io/nonfiction-clone/" target="_blank" rel="noopener noreferrer">View</a>
+                      <!-- View: 논픽션 상세페이지(nonfiction.html)를 새 탭으로 열어요 (완성 사이트 링크는 상세페이지의 VISIT WEBSITE 버튼에 있어요) -->
+                      <a class="works__view-btn" href="nonfiction.html" target="_blank" rel="noopener">View</a>
                     </div>
                     <h4 class="works__title"><span>NONFICTION</span></h4>
                     <div class="works__nums works__nums--top">
@@ -562,32 +562,52 @@
         <!-- 화면 1: PROFILE (Figma ABOUT 5) -->
         <section class="detail-page detail-page--profile">
           <h3 class="detail-page__title" aria-label="PROFILE"><span class="title__bracket title__bracket--l" aria-hidden="true">[</span><span class="title__text" aria-hidden="true">PROFILE</span><span class="title__bracket title__bracket--r" aria-hidden="true">]</span></h3>
-          <!-- 프로필 사진 자리: 사진이 생기면 이 div 안에 <img src="..." alt="권나영 프로필 사진"> 를 넣으세요 -->
-          <div class="profile__photo"></div>
-          <p class="profile__name">Kwon Na Yeong</p>
-          <p class="profile__keywords">DETAIL   PERSEVERANCE   CURIOSITY</p>
-          <img class="profile__dot profile__dot--en1" src="assets/images/about-detail/dot-lg.svg" alt="" width="4" height="4" />
-          <img class="profile__dot profile__dot--en2" src="assets/images/about-detail/dot-lg.svg" alt="" width="4" height="4" />
-          <p class="profile__keywords-ko">섬세함   끈기   호기심</p>
-          <img class="profile__dot profile__dot--ko1" src="assets/images/about-detail/dot.svg" alt="" width="2" height="2" />
-          <img class="profile__dot profile__dot--ko2" src="assets/images/about-detail/dot.svg" alt="" width="2" height="2" />
-          <ul class="profile__tags">
-            <li class="profile__tag profile__tag--1">Web Design</li>
-            <li class="profile__tag profile__tag--2">UI/UX Design</li>
-            <li class="profile__tag profile__tag--3">Visual Design</li>
-          </ul>
-          <p class="profile__desc">
-            사진 보정 작업을 하며 시각적인 표현의 즐거움을 알게 되었습니다.<br />
-            더 다양한 디자인을 경험하고 싶다는 호기심이 웹디자인이라는<br />
-            새로운 도전으로 이어졌습니다.
-          </p>
-          <ul class="profile__tools">
-            <li class="profile__tool profile__tool--ps"><img src="assets/images/about-detail/tools/photoshop.svg" alt="Photoshop" width="35" height="35" /></li>
-            <li class="profile__tool profile__tool--ai"><img src="assets/images/about-detail/tools/illustrator.svg" alt="Illustrator" width="35" height="35" /></li>
-            <li class="profile__tool profile__tool--figma"><img src="assets/images/about-detail/tools/figma.svg" alt="Figma" width="16" height="24" /></li>
-            <li class="profile__tool profile__tool--vscode"><img src="assets/images/about-detail/tools/vscode.jpg" alt="VS Code" width="35" height="35" /></li>
-            <li class="profile__tool profile__tool--claude"><img src="assets/images/about-detail/tools/claude.jpg" alt="Claude" width="35" height="35" /></li>
-          </ul>
+          <!-- PROFILE A안 (에디토리얼 인덱스, 2026-12-12): 왼쪽 사진 / 오른쪽 이름 → 키워드 목록 → 소개·분야·툴 -->
+          <div class="profile__layout">
+            <!-- 왼쪽: 사진 -->
+            <div class="profile__left">
+              <!-- 프로필 사진 자리: 사진이 생기면 이 div 안에 <img src="..." alt="권나영 프로필 사진"> 를 넣으세요 -->
+              <div class="profile__photo"></div>
+              <p class="profile__caption"><span>WEB DESIGNER</span><span>PROFILE 01</span></p>
+            </div>
+
+            <!-- 오른쪽: 정보 -->
+            <div class="profile__right">
+              <p class="profile__name">Kwon Na Yeong</p>
+              <p class="profile__kr">권나영</p>
+
+              <!-- 키워드 목록: 검정 점 + 번호 + 영문 + 한글 / 마우스를 올리면 줄이 오른쪽으로 살짝 밀려요 -->
+              <ul class="profile__keywords">
+                <li class="profile__kw"><span class="profile__kw-dot"></span><span class="profile__kw-no">01</span><span class="profile__kw-en">DETAIL</span><span class="profile__kw-ko">섬세함</span></li>
+                <li class="profile__kw"><span class="profile__kw-dot"></span><span class="profile__kw-no">02</span><span class="profile__kw-en">PERSEVERANCE</span><span class="profile__kw-ko">끈기</span></li>
+                <li class="profile__kw"><span class="profile__kw-dot"></span><span class="profile__kw-no">03</span><span class="profile__kw-en">CURIOSITY</span><span class="profile__kw-ko">호기심</span></li>
+              </ul>
+
+              <div class="profile__bottom">
+                <p class="profile__desc">사진 보정 작업을 하며 시각적인 표현의 즐거움을 알게 되었습니다. 더 다양한 디자인을 경험하고 싶다는 호기심이 웹디자인이라는 새로운 도전으로 이어졌습니다.</p>
+                <div class="profile__meta">
+                  <div class="profile__group">
+                    <p class="profile__label">FOCUS</p>
+                    <ul class="profile__tags">
+                      <li class="profile__tag">Web Design</li>
+                      <li class="profile__tag">UI/UX Design</li>
+                      <li class="profile__tag">Visual Design</li>
+                    </ul>
+                  </div>
+                  <div class="profile__group">
+                    <p class="profile__label">TOOLS</p>
+                    <ul class="profile__tools">
+                      <li class="profile__tool"><img src="assets/images/about-detail/tools/photoshop.svg" alt="Photoshop" width="35" height="35" /></li>
+                      <li class="profile__tool"><img src="assets/images/about-detail/tools/illustrator.svg" alt="Illustrator" width="35" height="35" /></li>
+                      <li class="profile__tool profile__tool--figma"><img src="assets/images/about-detail/tools/figma.svg" alt="Figma" width="16" height="24" /></li>
+                      <li class="profile__tool"><img src="assets/images/about-detail/tools/vscode.jpg" alt="VS Code" width="35" height="35" /></li>
+                      <li class="profile__tool"><img src="assets/images/about-detail/tools/claude.jpg" alt="Claude" width="35" height="35" /></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- 화면 2: MY JOURNEY (Figma ABOUT 6) -->
@@ -597,6 +617,8 @@
           <ol class="journey__list">
             <li class="journey__item journey__item--2019">
               <span class="journey__mark"></span>
+              <!-- 사물 (졸업모): 평소 흑백, 마우스 올리면 색 + 살짝 기울기 / 늘 둥둥 -->
+              <span class="journey__obj" aria-hidden="true"><span class="journey__obj-float"><svg viewBox="0 0 120 120"><path d="M30 56 v22 q30 16 60 0 v-22" class="o o--bg"/><path d="M60 24 L112 46 L60 68 L8 46 Z" class="o c"/><path d="M60 46 L98 54 V84" class="o"/><path d="M93 84 h10 l3 14 h-16 Z" class="o o--ink"/></svg></span></span>
               <div class="journey__text">
                 <p class="journey__year">2019</p>
                 <p class="journey__name">경원고등학교 졸업</p>
@@ -605,6 +627,8 @@
             </li>
             <li class="journey__item journey__item--2020">
               <span class="journey__mark"></span>
+              <!-- 사물 (아동복): 평소 흑백, 마우스 올리면 색 + 살짝 기울기 / 늘 둥둥 -->
+              <span class="journey__obj" aria-hidden="true"><span class="journey__obj-float"><svg viewBox="0 0 120 120"><path d="M42 18 L22 26 L8 44 L22 56 L32 48 V82 Q32 98 46 102 L52 104 Q60 92 68 104 L74 102 Q88 98 88 82 V48 L98 56 L112 44 L98 26 L78 18 Q60 36 42 18 Z" class="o c"/><path d="M60 62 c-6 -8 -16 -2 -10 6 l10 9 l10 -9 c6 -8 -4 -14 -10 -6 Z" class="o o--bg"/><circle cx="52" cy="96" r="2.5" class="o--ink"/><circle cx="68" cy="96" r="2.5" class="o--ink"/></svg></span></span>
               <div class="journey__text">
                 <p class="journey__year">2020</p>
                 <p class="journey__name">롯데백화점 아동</p>
@@ -613,6 +637,8 @@
             </li>
             <li class="journey__item journey__item--2023">
               <span class="journey__mark"></span>
+              <!-- 사물 (캡슐 알약): 평소 흑백, 마우스 올리면 색 + 살짝 기울기 / 늘 둥둥 -->
+              <span class="journey__obj" aria-hidden="true"><span class="journey__obj-float"><svg viewBox="0 0 120 120"><g transform="rotate(-35 56 56)"><rect x="16" y="38" width="80" height="36" rx="18" class="o o--bg"/><path d="M56 38 H34 a18 18 0 0 0 0 36 H56 Z" class="o c"/></g><circle cx="94" cy="94" r="13" class="o o--bg"/><path d="M85 103 L103 85" class="o"/></svg></span></span>
               <div class="journey__text">
                 <p class="journey__year">2023</p>
                 <p class="journey__name">신라대학교 제약공학과 졸업</p>
@@ -621,6 +647,8 @@
             </li>
             <li class="journey__item journey__item--2025">
               <span class="journey__mark"></span>
+              <!-- 사물 (아이폰): 평소 흑백, 마우스 올리면 색 + 살짝 기울기 / 늘 둥둥 -->
+              <span class="journey__obj" aria-hidden="true"><span class="journey__obj-float"><svg viewBox="0 0 120 120"><rect x="32" y="12" width="56" height="96" rx="14" class="o o--bg"/><rect x="40" y="20" width="30" height="30" rx="8" class="o c"/><circle cx="49" cy="29" r="5" class="o o--bg"/><circle cx="61" cy="41" r="5" class="o o--bg"/><circle cx="62" cy="28" r="2" class="o--ink"/><path d="M98 16 v12 M92 22 h12" class="o"/><path d="M104 40 v6 M101 43 h6" class="o"/></svg></span></span>
               <div class="journey__text">
                 <p class="journey__year">2025</p>
                 <p class="journey__name">필마이스냅</p>
@@ -629,6 +657,8 @@
             </li>
             <li class="journey__item journey__item--2026">
               <span class="journey__mark"></span>
+              <!-- 사물 (모니터): 평소 흑백, 마우스 올리면 색 + 살짝 기울기 / 늘 둥둥 -->
+              <span class="journey__obj" aria-hidden="true"><span class="journey__obj-float"><svg viewBox="0 0 120 120"><path d="M50 86 L46 102 H74 L70 86" class="o o--bg"/><path d="M36 104 H84" class="o"/><rect x="10" y="16" width="100" height="70" rx="8" class="o o--bg"/><rect x="18" y="24" width="84" height="54" rx="3" class="o c"/><path d="M60 38 L60 66 L67 59 L73 71 L78 68.5 L72 57 L82 57 Z" class="o o--ink"/></svg></span></span>
               <div class="journey__text">
                 <p class="journey__year">2026</p>
                 <p class="journey__name">SBS 아카데미 컴퓨터아트학원</p>
@@ -708,16 +738,16 @@
   <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
 
   <!-- 우리가 만든 JS: 공통 → 섹션 기능 → main.js(실행) 순서 -->
-  <script src="js/smooth-scroll.js?v=202612122112"></script>
-  <script src="js/theme-toggle.js?v=202612122112"></script>
-  <script src="js/sections/preloader.js?v=202612122112"></script>
-  <script src="js/sections/intro-posters.js?v=202612122112"></script>
-  <script src="js/sections/intro.js?v=202612122112"></script>
-  <script src="js/sections/about.js?v=202612122112"></script>
-  <script src="js/sections/about-detail.js?v=202612122112"></script>
-  <script src="js/sections/works.js?v=202612122112"></script>
-  <script src="js/sections/contact.js?v=202612122112"></script>
-  <script src="js/scroll-progress.js?v=202612122112"></script>
-  <script src="js/main.js?v=202612122112"></script>
+  <script src="js/smooth-scroll.js?v=202612122256"></script>
+  <script src="js/theme-toggle.js?v=202612122256"></script>
+  <script src="js/sections/preloader.js?v=202612122256"></script>
+  <script src="js/sections/intro-posters.js?v=202612122256"></script>
+  <script src="js/sections/intro.js?v=202612122256"></script>
+  <script src="js/sections/about.js?v=202612122256"></script>
+  <script src="js/sections/about-detail.js?v=202612122256"></script>
+  <script src="js/sections/works.js?v=202612122256"></script>
+  <script src="js/sections/contact.js?v=202612122256"></script>
+  <script src="js/scroll-progress.js?v=202612122256"></script>
+  <script src="js/main.js?v=202612122256"></script>
 </body>
 </html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NONFICTION | Kwon Na Yeong Portfolio</title>
+  <!-- JS가 켜져 있으면 "js" 클래스: 첫 화면 요소를 미리 숨겼다가 차례로 보여줘요.
+       3초 안에 애니메이션 라이브러리를 못 불러오면 숨김을 풀어서 내용이 그냥 보여요 -->
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js'); }, 3000);
+  </script>
+  <meta name="description" content="NONFICTION — 웹사이트 리디자인 · UI 디자인 · 반응형 웹 프로젝트 (학습용 비공식)" />
+
+  <!-- 폰트: Raleway(영문) + Pretendard(한글) — 메인 포트폴리오와 같은 조합
+       Playfair Display · Plus Jakarta Sans — NONFICTION 리디자인에 쓴 폰트 (Figma 확인) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Plus+Jakarta+Sans:wght@500&family=Raleway:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+
+  <!-- CSS: 초기화 → 공통 변수(메인 사이트와 같은 파일) → 이 페이지 전용 -->
+  <link rel="stylesheet" href="css/reset.css?v=202612122256" />
+  <link rel="stylesheet" href="css/variables.css?v=202612122256" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" />
+  <link rel="stylesheet" href="css/pages/nonfiction.css?v=202612122256" />
+</head>
+
+<body class="nf">
+
+  <!-- =========================================================
+       HEADER: 왼쪽 로고(메인 포트폴리오로) / 오른쪽 BACK (이 탭을 닫고 WORKS로 돌아가요)
+       ========================================================= -->
+  <header class="nf-header">
+    <a class="nf-header__logo" href="index.html">
+      <span class="nf-header__title">PORTFOLIO</span>
+      <span class="nf-header__name">Kwon Na Yeong</span>
+    </a>
+    <a class="nf-header__back" href="index.html" data-back>
+      <span aria-hidden="true">←</span> BACK TO WORKS
+    </a>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         ① MAIN: 리디자인한 메인배너(PC 브라우저 + 모바일) + 큰 NONFICTION 타이틀
+         대표 이미지를 바꾸려면 .nf-hero__mock 안 img의 src만 바꾸세요
+         ========================================================= -->
+    <section class="nf-hero" id="main" aria-label="NONFICTION 메인">
+      <div class="nf-hero__mock" data-hero-mock>
+        <div class="nf-browser nf-hero__pc">
+          <div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/images/works/nonfiction/detail/pc-hero.jpg" alt="NONFICTION 리디자인 메인배너 (PC)" width="1919" height="1016" />
+        </div>
+        <figure class="nf-mo nf-hero__mo"><img src="assets/images/works/nonfiction/detail/mo-hero.jpg" alt="NONFICTION 리디자인 메인배너 (모바일)" width="402" height="571" /></figure>
+      </div>
+
+      <div class="nf-hero__info">
+        <p class="nf-label" data-hero>[ PROJECT 01 ]</p>
+        <p class="nf-hero__kr" data-hero>웹사이트 리디자인 · UI 디자인 ·<br />반응형 웹 디자인</p>
+        <p class="nf-hero__tags" data-hero>
+          <img src="assets/images/works/star.svg" alt="" width="11" height="11" />
+          Website Renewal / Responsive Website / UI Design
+        </p>
+      </div>
+
+      <!-- ✏️ 짧은 소개 문구 (초안: 원하는 문장으로 바꿔 주세요) -->
+      <p class="nf-hero__copy" data-hero>
+        <em>Scent is a personal story.</em>
+        향 브랜드 NONFICTION의 메인 페이지를 <br />이야기가 흐르는 구성으로 다시 디자인했습니다
+      </p>
+
+      <h1 class="nf-hero__title"><span class="nf-mask"><span data-hero-title>NONFICTION</span></span></h1>
+
+      <!-- 오른쪽 가운데 세로 SCROLL 글자 (펫하우스 상세와 같아요) -->
+      <p class="nf-hero__scroll" data-hero>SCROLL <span aria-hidden="true">↓</span></p>
+    </section>
+
+
+    <!-- =========================================================
+         ② OVERVIEW
+         ========================================================= -->
+    <section class="nf-sec nf-overview" id="overview">
+      <header class="nf-sec__head">
+        <p class="nf-sec__num" data-reveal>01</p>
+        <h2 class="nf-sec__title"><span class="nf-mask"><span data-reveal-title>OVERVIEW</span></span></h2>
+        <p class="nf-sec__sub" data-reveal>프로젝트 개요</p>
+      </header>
+
+      <div class="nf-overview__body">
+        <!-- ✏️ 아래 문장들은 Figma 원본·리디자인 화면을 비교해서 쓴 초안이에요. 직접 다듬어 주세요. -->
+        <p class="nf-overview__lead" data-reveal>
+          반복되던 배너와 상품 목록을,<br />
+          브랜드의 이야기가 이어지는 일곱 개의 장면으로.
+        </p>
+
+        <div class="nf-overview__cols">
+          <div class="nf-overview__col" data-reveal>
+            <h3 class="nf-overview__h">프로젝트 소개</h3>
+            <p>향 브랜드 NONFICTION의 공식 웹사이트를 참고해 메인 페이지를 직접 리디자인하고, HTML·CSS·JavaScript로 PC와 모바일 반응형 웹사이트까지 구현한 개인 프로젝트입니다.</p>
+          </div>
+          <div class="nf-overview__col" data-reveal>
+            <h3 class="nf-overview__h">리디자인 목적</h3>
+            <p>기존 메인 페이지는 큰 이미지 배너와 상품 4개 목록이 네 번 반복되는 구조였습니다. 메인 슬라이드·신제품·베스트셀러·카테고리·브랜드 소개·스토어·인스타그램으로 섹션의 역할을 나누어, 상품뿐 아니라 브랜드의 이야기와 공간까지 한 흐름으로 전달하는 것을 목표로 했습니다.</p>
+          </div>
+        </div>
+
+        <!-- 프로젝트 기본 정보: 글자만 바꾸면 돼요 -->
+        <dl class="nf-info" data-reveal-group>
+          <div class="nf-info__item" data-reveal-item>
+            <dt>Period</dt>
+            <dd>2026.10.19 –<br />2026.11.12</dd>
+          </div>
+          <div class="nf-info__item" data-reveal-item>
+            <dt>Role</dt>
+            <dd>개인 프로젝트<br />기여도 100%</dd>
+          </div>
+          <div class="nf-info__item" data-reveal-item>
+            <dt>Scope</dt>
+            <dd>웹사이트 리디자인<br />UI · 반응형 웹 디자인</dd>
+          </div>
+          <div class="nf-info__item" data-reveal-item>
+            <dt>Development</dt>
+            <dd>HTML · CSS · JavaScript<br />PC / Mobile (768px 기준)</dd>
+          </div>
+          <div class="nf-info__item" data-reveal-item>
+            <dt>Tools</dt>
+            <dd>
+              <ul class="nf-tools">
+                <li><img src="assets/images/about-detail/tools/photoshop.svg" alt="" width="22" height="22" />Photoshop</li>
+                <li><img src="assets/images/about-detail/tools/illustrator.svg" alt="" width="22" height="22" />Illustrator</li>
+                <li><span class="nf-tools__box"><img src="assets/images/about-detail/tools/figma.svg" alt="" width="11" height="14" /></span>Figma</li>
+                <li><img class="nf-tools__round" src="assets/images/about-detail/tools/vscode.jpg" alt="" width="22" height="22" />VS Code</li>
+                <li><img class="nf-tools__round" src="assets/images/about-detail/tools/claude.jpg" alt="" width="22" height="22" />Claude</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- BEFORE / AFTER: Figma의 기존 사이트 원본과 리디자인 전체 화면
+           PC: 마우스를 올리면 페이지가 천천히 아래로 흘러요 / 모바일: 손가락으로 안에서 스크롤 -->
+      <div class="nf-compare">
+        <figure class="nf-compare__item" data-reveal>
+          <figcaption>
+            <span class="nf-compare__tag">BEFORE</span>
+            <span class="nf-compare__desc">기존 사이트 — 이미지 배너 + 상품 4개 구성의 반복</span>
+          </figcaption>
+          <div class="nf-browser">
+            <div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="nf-scroller" tabindex="0" aria-label="기존 사이트 전체 화면 (스크롤해서 보기)" data-lenis-prevent>
+              <img src="assets/images/works/nonfiction/detail/full-before.jpg" alt="NONFICTION 기존 메인 페이지 전체 화면" width="1362" height="6000" loading="lazy" />
+            </div>
+          </div>
+        </figure>
+        <figure class="nf-compare__item" data-reveal>
+          <figcaption>
+            <span class="nf-compare__tag nf-compare__tag--after">AFTER</span>
+            <span class="nf-compare__desc">리디자인 — 역할이 다른 7개 섹션의 흐름</span>
+          </figcaption>
+          <div class="nf-browser">
+            <div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="nf-scroller" tabindex="0" aria-label="리디자인 사이트 전체 화면 (스크롤해서 보기)" data-lenis-prevent>
+              <img src="assets/images/works/nonfiction/detail/full-after.jpg" alt="NONFICTION 리디자인 메인 페이지 전체 화면" width="1358" height="5600" loading="lazy" />
+            </div>
+          </div>
+        </figure>
+        <p class="nf-compare__hint" data-reveal>
+          <span class="nf-compare__hint-pc">화면 위에 마우스를 올리면 페이지 전체가 천천히 흘러가요</span>
+          <span class="nf-compare__hint-touch">화면 안을 위아래로 스크롤해서 전체를 볼 수 있어요</span>
+        </p>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         ③ DESIGN CONCEPT
+         ========================================================= -->
+    <section class="nf-sec nf-concept" id="concept">
+      <header class="nf-sec__head">
+        <p class="nf-sec__num" data-reveal>02</p>
+        <h2 class="nf-sec__title"><span class="nf-mask"><span data-reveal-title>DESIGN CONCEPT</span></span></h2>
+        <p class="nf-sec__sub" data-reveal>디자인 콘셉트</p>
+      </header>
+
+      <!-- ✏️ 디자인 방향 키워드 3개 (초안: 원하는 단어로 바꿔 주세요) -->
+      <ol class="nf-keywords" data-reveal-group>
+        <li data-reveal-item>
+          <span class="nf-keywords__no">01</span>
+          <strong>Quiet Luxury</strong>
+          <p>밝은 회색 배경과 넉넉한 여백, 얇은 선 버튼으로 향 브랜드의 차분하고 고급스러운 분위기를 표현</p>
+        </li>
+        <li data-reveal-item>
+          <span class="nf-keywords__no">02</span>
+          <strong>Editorial</strong>
+          <p>이탤릭 세리프 제목과 큰 화보 이미지를 교차 배치해 잡지를 넘기듯 읽히는 레이아웃</p>
+        </li>
+        <li data-reveal-item>
+          <span class="nf-keywords__no">03</span>
+          <strong>Natural Tone</strong>
+          <p>딥그린과 로즈를 포인트로만 사용해 제품 사진의 색이 가장 먼저 보이도록 절제한 컬러</p>
+        </li>
+      </ol>
+
+      <!-- 컬러: Figma와 사이트 코드(style.css)에서 확인한 값 -->
+      <div class="nf-concept__block">
+        <h3 class="nf-concept__h" data-reveal>Color</h3>
+        <ul class="nf-colors" data-reveal-group>
+          <li class="nf-color" data-reveal-item style="--chip: #3f5640">
+            <span class="nf-color__chip"></span>
+            <span class="nf-color__role">Point</span>
+            <span class="nf-color__name">Deep Green</span>
+            <span class="nf-color__hex">#3F5640</span>
+            <span class="nf-color__use">선 버튼 · 필터 선택 · 진행 바</span>
+          </li>
+          <li class="nf-color" data-reveal-item style="--chip: #c37a7a">
+            <span class="nf-color__chip"></span>
+            <span class="nf-color__role">Sub Point</span>
+            <span class="nf-color__name">Rose</span>
+            <span class="nf-color__hex">#C37A7A</span>
+            <span class="nf-color__use">NEW 신제품 버튼</span>
+          </li>
+          <li class="nf-color" data-reveal-item style="--chip: #f3f3f3">
+            <span class="nf-color__chip"></span>
+            <span class="nf-color__role">Background</span>
+            <span class="nf-color__name">Light Gray</span>
+            <span class="nf-color__hex">#F3F3F3</span>
+            <span class="nf-color__use">섹션 배경 · 상품 카드</span>
+          </li>
+          <li class="nf-color" data-reveal-item style="--chip: #ffffff">
+            <span class="nf-color__chip"></span>
+            <span class="nf-color__role">Surface</span>
+            <span class="nf-color__name">White</span>
+            <span class="nf-color__hex">#FFFFFF</span>
+            <span class="nf-color__use">배너 글자 · 매장 정보 카드</span>
+          </li>
+          <li class="nf-color" data-reveal-item style="--chip: #000000">
+            <span class="nf-color__chip"></span>
+            <span class="nf-color__role">Text</span>
+            <span class="nf-color__name">Black</span>
+            <span class="nf-color__hex">#000000</span>
+            <span class="nf-color__use">제목 (본문은 60% 투명도)</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 타이포그래피: Figma에서 확인한 폰트 2가지 -->
+      <div class="nf-concept__block">
+        <h3 class="nf-concept__h" data-reveal>Typography</h3>
+        <div class="nf-type" data-reveal-group>
+          <div class="nf-type__card nf-type__card--serif" data-reveal-item>
+            <p class="nf-type__sample" aria-hidden="true">Scent is a<br />personal story.</p>
+            <div class="nf-type__meta">
+              <p class="nf-type__name">Playfair Display</p>
+              <p class="nf-type__use">Italic — 섹션 제목 · 메인 카피<br />Regular / Medium — 버튼 · 브랜드 문구</p>
+            </div>
+          </div>
+          <div class="nf-type__card nf-type__card--sans" data-reveal-item>
+            <p class="nf-type__sample" aria-hidden="true">OUR<br />CATEGORIES</p>
+            <div class="nf-type__meta">
+              <p class="nf-type__name">Plus Jakarta Sans</p>
+              <p class="nf-type__use">Medium — 섹션 라벨 · 영문 정보<br />넓은 자간으로 세리프 제목을 받쳐줌</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         ④ WEB DESIGN — 섹션 하나 = 한 묶음 (설명 + PC 화면 + 모바일 화면)
+         인터랙션은 실제 사이트 코드(script.js · style.css)에 구현된 것만 적었어요.
+         이미지를 바꾸려면 img의 src만 바꾸세요.
+         ========================================================= -->
+    <section class="nf-sec nf-web" id="web">
+      <header class="nf-sec__head">
+        <p class="nf-sec__num" data-reveal>03</p>
+        <h2 class="nf-sec__title"><span class="nf-mask"><span data-reveal-title>WEB DESIGN</span></span></h2>
+        <p class="nf-sec__sub" data-reveal>메인 페이지의 8개 섹션</p>
+      </header>
+
+      <ol class="nf-web__list">
+
+        <li class="nf-scene">
+          <div class="nf-scene__txt" data-reveal>
+            <span class="nf-scene__no">01</span>
+            <p class="nf-scene__en">Main Banner</p>
+            <h3 class="nf-scene__title">ROSE PALE</h3>
+            <p class="nf-scene__desc">화면을 가득 채운 제품 화보 위에 이탤릭 세리프 제품명과 짧은 소개를 올린 메인 슬라이드입니다. 맨 위에는 회원가입·카카오 쿠폰 혜택을 알리는 검정 띠배너를 두었습니다.</p>
+            <ul class="nf-scene__chips"><li>3개 배너 자동 슬라이드</li><li>01 — 03 진행 표시</li><li>스크롤 시 헤더 고정</li></ul>
+          </div>
+          <div class="nf-scene__media" data-reveal>
+            <div class="nf-browser nf-scene__pc"><div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/images/works/nonfiction/detail/pc-hero.jpg" alt="PC 메인배너" width="1919" height="1016" loading="lazy" /></div>
+            <figure class="nf-mo"><img src="assets/images/works/nonfiction/detail/mo-hero.jpg" alt="모바일 메인배너" width="402" height="571" loading="lazy" /></figure>
+          </div>
+        </li>
+
+        <li class="nf-scene">
+          <div class="nf-scene__txt" data-reveal>
+            <span class="nf-scene__no">02</span>
+            <p class="nf-scene__en">New Arrival</p>
+            <h3 class="nf-scene__title">NEW</h3>
+            <p class="nf-scene__desc">신제품 ‘빈티지 로즈 비건 립 앤 치크 밤’을 화보 슬라이드와 제품 정보로 소개합니다. 모바일에서는 화보 위에 설명을 겹쳐 한 화면에 담았습니다.</p>
+            <ul class="nf-scene__chips"><li>좌우 화살표 슬라이드</li><li>마우스 드래그</li><li>로즈 컬러 버튼</li></ul>
+          </div>
+          <div class="nf-scene__media" data-reveal>
+            <div class="nf-browser nf-scene__pc"><div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/images/works/nonfiction/detail/pc-new.jpg" alt="PC NEW 섹션" width="1920" height="1080" loading="lazy" /></div>
+            <figure class="nf-mo"><img src="assets/images/works/nonfiction/detail/mo-new.jpg" alt="모바일 NEW 섹션" width="402" height="1008" loading="lazy" /></figure>
+          </div>
+        </li>
+
+        <li class="nf-scene">
+          <div class="nf-scene__txt" data-reveal>
+            <span class="nf-scene__no">03</span>
+            <p class="nf-scene__en">Best Sellers</p>
+            <h3 class="nf-scene__title">BEST SELLERS</h3>
+            <p class="nf-scene__desc">가장 사랑받는 제품을 카테고리별로 골라 볼 수 있는 상품 슬라이드입니다. 선택한 필터와 진행 바에 딥그린 포인트 컬러를 사용했습니다.</p>
+            <ul class="nf-scene__chips"><li>카테고리 필터</li><li>상품 드래그</li><li>진행 바 드래그</li></ul>
+          </div>
+          <div class="nf-scene__media" data-reveal>
+            <div class="nf-browser nf-scene__pc"><div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/images/works/nonfiction/detail/pc-bestseller.jpg" alt="PC 베스트셀러 섹션" width="1919" height="1080" loading="lazy" /></div>
+            <figure class="nf-mo"><img src="assets/images/works/nonfiction/detail/mo-bestseller.jpg" alt="모바일 베스트셀러 섹션" width="402" height="842" loading="lazy" /></figure>
+          </div>
+        </li>
+
+        <li class="nf-scene">
+          <div class="nf-scene__txt" data-reveal>
+            <span class="nf-scene__no">04</span>
+            <p class="nf-scene__en">Categories</p>
+            <h3 class="nf-scene__title">Explore the Collection</h3>
+            <p class="nf-scene__desc">PERFUME · BODY &amp; HAIR · HAND &amp; LIP · HOME 네 가지 카테고리를 둥근 이미지 카드로 정리했습니다.</p>
+            <ul class="nf-scene__chips"><li>호버 시 이미지 확대</li><li>어두운 막 변화</li></ul>
+          </div>
+          <div class="nf-scene__media" data-reveal>
+            <div class="nf-browser nf-scene__pc"><div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/images/works/nonfiction/detail/pc-category.jpg" alt="PC 카테고리 섹션" width="1919" height="1080" loading="lazy" /></div>
+            <figure class="nf-mo"><img src="assets/images/works/nonfiction/detail/mo-category.jpg" alt="모바일 카테고리 섹션" width="402" height="626" loading="lazy" /></figure>
+          </div>
+        </li>
+
+        <li class="nf-scene">
+          <div class="nf-scene__txt" data-reveal>
+            <span class="nf-scene__no">05</span>
+            <p class="nf-scene__en">Brand Story</p>
+            <h3 class="nf-scene__title">Scent is a personal story.</h3>
+            <p class="nf-scene__desc">이미지와 글을 2×2로 엇갈려 배치해 브랜드 소개와 향 컬렉션을 잡지 지면처럼 읽히게 구성했습니다.</p>
+            <ul class="nf-scene__chips"><li>교차 레이아웃</li><li>선 버튼 호버</li></ul>
+          </div>
+          <div class="nf-scene__media" data-reveal>
+            <div class="nf-browser nf-scene__pc"><div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/images/works/nonfiction/detail/pc-brand.jpg" alt="PC 브랜드 소개 섹션" width="1919" height="1080" loading="lazy" /></div>
+            <figure class="nf-mo"><img src="assets/images/works/nonfiction/detail/mo-brand.jpg" alt="모바일 브랜드 소개 섹션" width="402" height="416" loading="lazy" /></figure>
+          </div>
+        </li>
+
+        <li class="nf-scene">
+          <div class="nf-scene__txt" data-reveal>
+            <span class="nf-scene__no">06</span>
+            <p class="nf-scene__en">Our Space</p>
+            <h3 class="nf-scene__title">NONFICTION STORE</h3>
+            <p class="nf-scene__desc">매장 사진 슬라이드와 주소·영업시간·전화번호·지도를 담은 정보 카드를 나란히 배치했습니다. 매장을 넘기면 사진과 정보가 함께 바뀝니다.</p>
+            <ul class="nf-scene__chips"><li>매장 전환</li><li>PC 화살표 · 드래그</li><li>모바일 스와이프</li></ul>
+          </div>
+          <div class="nf-scene__media" data-reveal>
+            <div class="nf-browser nf-scene__pc"><div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/images/works/nonfiction/detail/pc-store.jpg" alt="PC 스토어 섹션" width="1919" height="1080" loading="lazy" /></div>
+            <figure class="nf-mo"><img src="assets/images/works/nonfiction/detail/mo-store.jpg" alt="모바일 스토어 섹션" width="402" height="735" loading="lazy" /></figure>
+          </div>
+        </li>
+
+        <li class="nf-scene">
+          <div class="nf-scene__txt" data-reveal>
+            <span class="nf-scene__no">07</span>
+            <p class="nf-scene__en">Instagram</p>
+            <h3 class="nf-scene__title">FOLLOW US</h3>
+            <p class="nf-scene__desc">브랜드 인스타그램 피드 6장을 한 줄로 보여 주고, 계정 이름을 크게 두어 SNS로 자연스럽게 이어지게 했습니다.</p>
+            <ul class="nf-scene__chips"><li>피드 이미지 호버</li></ul>
+          </div>
+          <div class="nf-scene__media" data-reveal>
+            <div class="nf-browser nf-scene__pc"><div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/images/works/nonfiction/detail/pc-instagram.jpg" alt="PC 인스타그램 섹션" width="1919" height="1080" loading="lazy" /></div>
+            <figure class="nf-mo"><img src="assets/images/works/nonfiction/detail/mo-instagram.jpg" alt="모바일 인스타그램 섹션" width="402" height="522" loading="lazy" /></figure>
+          </div>
+        </li>
+
+        <li class="nf-scene">
+          <div class="nf-scene__txt" data-reveal>
+            <span class="nf-scene__no">08</span>
+            <p class="nf-scene__en">Footer</p>
+            <h3 class="nf-scene__title">Footer</h3>
+            <p class="nf-scene__desc">고객센터·온라인 단독 혜택·서비스·소셜 네 칸을 세로선으로 나누고, 아래에 사업자 정보를 정리했습니다. 스크롤을 내리면 맨 위로 가는 버튼이 나타납니다.</p>
+            <ul class="nf-scene__chips"><li>4단 정보 구성</li><li>TOP 버튼</li></ul>
+          </div>
+          <div class="nf-scene__media" data-reveal>
+            <div class="nf-browser nf-scene__pc"><div class="nf-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/images/works/nonfiction/detail/pc-footer.jpg" alt="PC 푸터" width="1919" height="395" loading="lazy" /></div>
+            <figure class="nf-mo"><img src="assets/images/works/nonfiction/detail/mo-footer.jpg" alt="모바일 푸터" width="402" height="479" loading="lazy" /></figure>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+
+    <!-- =========================================================
+         ⑤ FINAL — 완성된 웹사이트 보러 가기
+         VISIT WEBSITE 주소를 바꾸려면 아래 href만 고치세요 (새 탭으로 열려요)
+         ========================================================= -->
+    <section class="nf-final" id="final">
+      <div class="nf-final__txt">
+        <p class="nf-sec__num" data-reveal>04</p>
+        <h2 class="nf-final__title"><span class="nf-mask"><span data-reveal-title>FINAL</span></span></h2>
+        <p class="nf-final__em" data-reveal><em>See the full story, live.</em></p>
+        <p class="nf-final__desc" data-reveal>PC와 모바일에서 모두 확인할 수 있는<br />완성된 NONFICTION 리디자인 웹사이트예요.</p>
+        <div data-reveal>
+          <a class="nf-visit" href="https://nayeonggwon96-maker.github.io/nonfiction-clone/" target="_blank" rel="noopener noreferrer">
+            VISIT WEBSITE <span class="nf-visit__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 모바일 완성 화면 전체 (PC: 마우스를 올리면 흘러가요 / 모바일: 안에서 스크롤) -->
+      <figure class="nf-final__phone" data-reveal>
+        <div class="nf-phone">
+          <div class="nf-scroller nf-scroller--phone" tabindex="0" aria-label="모바일 완성 화면 전체 (스크롤해서 보기)" data-lenis-prevent>
+            <img src="assets/images/works/nonfiction/detail/mo-full.jpg" alt="NONFICTION 리디자인 모바일 전체 화면" width="402" height="5199" loading="lazy" />
+          </div>
+        </div>
+        <figcaption>Mobile · 402 × 5199</figcaption>
+      </figure>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="nf-footer">
+    <div class="nf-footer__row">
+      <a class="nf-footer__btn" href="index.html" data-back><span aria-hidden="true">←</span> BACK TO WORKS</a>
+      <a class="nf-footer__btn nf-footer__btn--line" href="#main" data-top>TOP <span aria-hidden="true">↑</span></a>
+    </div>
+    <!-- 비공식 안내: 실제 브랜드 이미지를 사용한 학습용 작업이라는 표시 -->
+    <p class="nf-footer__note">본 프로젝트는 학습용 비공식 리디자인 프로젝트이며, 사용된 이미지와 브랜드의 저작권은 NONFICTION에 있습니다.</p>
+    <p class="nf-footer__copy">© 2026 Kwon Na Yeong. NONFICTION — Website Redesign</p>
+  </footer>
+
+  <!-- 라이브러리: GSAP + ScrollTrigger (애니메이션) + Lenis (부드러운 스크롤) — 메인 사이트와 같은 버전 -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/pages/nonfiction.js?v=202612122256"></script>
+</body>
+</html>

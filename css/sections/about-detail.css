@@ -189,15 +189,31 @@
 /* =========================================================
    화면 1: PROFILE (Figma ABOUT 5)
    ========================================================= */
-/* 사진 자리: 542 × 541px, 둥근 모서리 44px, (271, 295) */
+/* PROFILE A안 (에디토리얼 인덱스, 2026-12-12)
+   미리보기(1440px)를 1920px 기준 rem으로 옮겼어요 (1rem = 10px)
+   ※ .detail-page > * 는 absolute라서, 바깥 묶음(.profile__layout)만 자리를 잡고 안쪽은 grid·flex로 흘러가요 */
+.profile__layout {
+  top: 24rem;
+  left: 10.6rem;                  /* 제목 [PROFILE]과 같은 왼쪽 선 */
+  right: 16rem;                   /* 오른쪽 점 3개와 겹치지 않게 */
+  display: grid;
+  grid-template-columns: 42rem minmax(0, 1fr);
+  column-gap: 10.6rem;
+}
+
+/* ---------- 왼쪽: 사진 ---------- */
+.profile__left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
 .profile__photo {
-  top: 29.5rem;
-  left: 27.1rem;
-  width: 54.2rem;
-  height: 54.1rem;
+  width: 42rem;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--color-placeholder);
-  border-radius: 4.4rem;
+  border-radius: 3.6rem;
 }
 
 .profile__photo img {
@@ -206,134 +222,166 @@
   object-fit: cover;
 }
 
-/* 이름: Raleway ExtraBold 62px, (1029, 280) */
+.profile__caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.6rem;
+  letter-spacing: 0.14em;
+  color: var(--color-gray-light);
+}
+
+/* ---------- 오른쪽: 이름 ---------- */
+.profile__right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .profile__name {
-  top: 28rem;
-  left: 102.9rem;
-  font-size: 6.2rem;
-  font-weight: 800;
-  letter-spacing: -0.062rem;
-  line-height: normal;
+  font-size: 9.6rem;              /* ★ 이름 크기 */
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
-/* 키워드(영문): Raleway 30px, #4b4b4b, (1029, 395) */
+.profile__kr {
+  margin-top: 1.8rem;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 2.3rem;
+  color: var(--color-gray-mid);
+}
+
+/* ---------- 키워드 목록 ---------- */
 .profile__keywords {
-  top: 39.5rem;
-  left: 102.9rem;
-  font-size: 3rem;
-  letter-spacing: 0.09rem;
-  color: var(--color-gray-dark);
-  line-height: normal;
-  white-space: pre;              /* 단어 사이 공백 3칸을 그대로 */
+  margin-top: 4.2rem;
 }
 
-/* 키워드(한글): 27px, (1029, 472) */
-.profile__keywords-ko {
-  top: 47.2rem;
-  left: 102.9rem;
-  font-family: 'Raleway', 'Noto Sans KR', sans-serif;
-  font-size: 2.7rem;
-  letter-spacing: 0.081rem;
-  color: var(--color-gray-dark);
-  line-height: normal;
-  white-space: pre;
+/* 맨 위 검정 선은 첫 줄에 붙여서, 키워드 줄과 함께 나타나요 (먼저 혼자 보이지 않게) */
+.profile__kw:first-child {
+  border-top: 1px solid var(--color-text);
 }
 
-/* 키워드 사이 점 */
-.profile__dot--en1,
-.profile__dot--en2 { top: 41.1rem; width: 0.4rem; height: 0.4rem; }
-.profile__dot--en1 { left: 114.4rem; }
-.profile__dot--en2 { left: 141.6rem; }
+.profile__kw {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  height: 6.6rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);   /* 라이트·다크 모두 연한 선 */
+  transition: padding-left 0.35s ease;
+}
 
-.profile__dot--ko1,
-.profile__dot--ko2 { top: 48.7rem; width: 0.2rem; height: 0.2rem; }
-.profile__dot--ko1 { left: 111.6rem; }
-.profile__dot--ko2 { left: 119rem; }
+.profile__kw:hover {
+  padding-left: 2rem;             /* ★ 마우스를 올리면 밀리는 거리 */
+}
 
-/* 태그 3개: 145 × 39px, 둥근 알약, y=546 */
+.profile__kw-dot {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--color-text);   /* 검정 점 (다크 모드에서는 흰 점) */
+}
+
+.profile__kw-no {
+  width: 4rem;
+  font-size: 1.7rem;
+  letter-spacing: 0.1em;
+  color: var(--color-gray-light);
+}
+
+.profile__kw-en {
+  flex: 1;
+  font-size: 3.2rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.profile__kw-ko {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 2.1rem;
+  color: var(--color-gray-mid);
+}
+
+/* ---------- 아래: 소개 | 분야·툴 ---------- */
+.profile__bottom {
+  margin-top: 4.4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 7.5rem;
+}
+
+.profile__desc {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 2rem;
+  line-height: 1.85;
+  color: var(--color-sub-70);
+  word-break: keep-all;           /* 한글 단어가 중간에 끊기지 않게 */
+}
+
+.profile__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2.9rem;
+}
+
+.profile__label {
+  margin-bottom: 1.3rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  color: var(--color-gray-light);
+}
+
 .profile__tags {
-  inset: 0;
-  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .profile__tag {
-  position: absolute;
-  top: 54.6rem;
-  width: 14.5rem;
-  height: 3.9rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--color-chip);
-  border: 0.1rem solid var(--color-chip-border);   /* LIGHT는 투명, DARK는 흰색 */
+  padding: 0.9rem 1.9rem;
+  border: 1px solid var(--color-text);
   border-radius: 5rem;
-  font-size: 1.8rem;
-  font-weight: 500;
-  letter-spacing: -0.018rem;
-  color: var(--color-chip-ink);
+  font-size: 1.7rem;
   white-space: nowrap;
 }
 
-.profile__tag--1 { left: 102.2rem; }
-.profile__tag--2 { left: 119.8rem; }
-.profile__tag--3 { left: 137.4rem; }
-
-/* 자기소개: Raleway Medium 22px, 줄 간격 32px, 70% 검정, (1022, 626) */
-.profile__desc {
-  top: 62.6rem;
-  left: 102.2rem;
-  font-size: 2.2rem;
-  font-weight: 500;
-  letter-spacing: 0.11rem;
-  line-height: 3.2rem;
-  color: var(--color-sub-70);
-  white-space: nowrap;
-}
-
-/* 툴 아이콘 60px (y=763) */
 .profile__tools {
-  inset: 0;
-  pointer-events: none;
+  display: flex;
+  gap: 1.3rem;
 }
 
 .profile__tool {
-  position: absolute;
-  top: 76.3rem;
-  width: 6rem;
-  height: 6rem;
+  width: 5rem;
+  height: 5rem;
+  transition: translate 0.3s ease;   /* GSAP 등장(transform)과 겹치지 않게 translate 사용 */
+}
+
+.profile__tool:hover {
+  translate: 0 -0.5rem;
 }
 
 .profile__tool img {
   width: 100%;
   height: 100%;
+  border-radius: 1.2rem;
 }
 
-.profile__tool--ps     { left: 102.2rem; }
-.profile__tool--ai     { left: 111.8rem; }
-.profile__tool--vscode { left: 130.2rem; }
-.profile__tool--claude { left: 139.8rem; }
-
-.profile__tool--vscode img,
-.profile__tool--claude img {
-  border-radius: 0.4rem;
-}
-
-/* Figma 아이콘: 흰 둥근 상자 52 × 58px 안에 로고 27 × 40px */
+/* Figma: 흰 상자 안에 로고 (다크 모드에서도 로고가 보이게 흰 바탕) */
 .profile__tool--figma {
-  left: 121.4rem;
-  width: 5.2rem;
-  height: 5.78rem;
-  background: #fffcfc;
-  border-radius: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid var(--color-light-gray);
+  border-radius: 1.2rem;
+  background: #ffffff;
 }
 
 .profile__tool--figma img {
-  position: absolute;
-  top: 0.97rem;
-  left: 1.21rem;
-  width: 2.71rem;
-  height: 3.95rem;
+  width: auto;
+  height: 2.9rem;
+  border-radius: 0;
 }
 
 /* =========================================================
@@ -397,6 +445,72 @@
   letter-spacing: -0.019rem;
   color: var(--color-gray-light);
 }
+
+/* ---------- 연도별 사물 ----------
+   평소엔 흑백 선, 마우스를 올리면 형광색으로 채워지며 통통 기울어요. 늘 둥둥 떠 있어요.
+   (GSAP 등장 효과는 .journey__obj, 둥둥은 안쪽 span, 기울기는 svg가 맡아서 서로 안 부딪혀요) */
+.journey__obj {
+  --size: 11.8rem;               /* ★ 사물 크기 (118px) */
+  top: calc(var(--cy) - var(--size) / 2);
+  left: calc(var(--cx) - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  color: var(--color-text);      /* 선 색 (다크모드에서는 흰색) */
+  cursor: pointer;
+}
+
+/* 둥둥 떠 있기 (사물마다 속도를 조금씩 다르게) */
+.journey__obj-float {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: journey-float var(--float, 3.4s) ease-in-out infinite;
+}
+
+.journey__obj svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.4s cubic-bezier(0.34, 1.8, 0.5, 1);   /* 통통 튀듯이 */
+}
+
+.journey__obj:hover svg {
+  transform: rotate(-12deg) scale(1.12);   /* ★ 마우스 올렸을 때 기울기·크기 */
+}
+
+/* 그림 선·면 */
+.journey__obj .o {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;             /* ★ 선 굵기 */
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.journey__obj .o--bg { fill: var(--color-bg); }      /* 흰 면 (다크모드에서는 검정) */
+.journey__obj .o--ink { fill: currentColor; }        /* 까만 면 (술, 커서, 단추) */
+.journey__obj .c {
+  fill: var(--color-bg);         /* 평소: 색 없이 */
+  transition: fill 0.35s;
+}
+.journey__obj:hover .c { fill: var(--c); }           /* 올리면: 형광색 */
+
+@keyframes journey-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -1.2rem; }  /* ★ 떠오르는 높이 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey__obj-float { animation: none; }
+}
+
+/* 사물 자리: --cx = 네모 가운데, --cy = 사물 가운데 (글자 반대쪽: 선 위 45rem / 선 아래 70rem)
+   --c = 마우스 올렸을 때 색 (CONTACT 색 점과 같은 형광색) */
+.journey__item--2019 .journey__obj { --cx: 22.5rem;  --cy: 45rem; --c: #F6F238; --float: 3.2s; }   /* 졸업모 · 노랑 */
+.journey__item--2020 .journey__obj { --cx: 58.6rem;  --cy: 70rem; --c: #FF8DDB; --float: 3.6s; }   /* 아동복 · 핑크 */
+.journey__item--2023 .journey__obj { --cx: 94.9rem;  --cy: 45rem; --c: #4DF3F6; --float: 3.9s; }   /* 캡슐 · 민트 */
+.journey__item--2025 .journey__obj { --cx: 128.7rem; --cy: 70rem; --c: #6BFD5B; --float: 3.4s; }   /* 아이폰 · 초록 */
+.journey__item--2026 .journey__obj { --cx: 164.6rem; --cy: 45rem; --c: #F6F238; --float: 4.1s; }   /* 모니터 · 노랑 */
 
 /* 선 아래쪽 항목 (2019, 2023, 2026): y=656 / 선 위쪽 항목 (2020, 2025): y=332 */
 .journey__item--2019 .journey__text,

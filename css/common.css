@@ -419,8 +419,7 @@ html[data-theme="dark"] .theme-toggle.is-dark .theme-toggle__options .theme-togg
 /* 검정 선·점·화살표 그림 → 흰색으로 뒤집기 */
 html[data-theme="dark"] .top-btn__img--black,      /* ABOUT 첫 화면 TOP 화살표 */
 html[data-theme="dark"] .contact__top-icon,        /* CONTACT TOP 화살표 */
-html[data-theme="dark"] .journey__line,            /* MY JOURNEY 연결선 */
-html[data-theme="dark"] .profile__dot {            /* PROFILE 가운뎃점 */
+html[data-theme="dark"] .journey__line {          /* MY JOURNEY 연결선 */
   filter: invert(1);
 }
 

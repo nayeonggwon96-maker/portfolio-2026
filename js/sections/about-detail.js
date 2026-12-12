@@ -45,7 +45,8 @@ const AboutDetail = (() => {
     journeyMark: 0.35,     // 네모가 톡 나타나는 시간 (초)
     journeyTextGap: 0.12,  // 네모가 나타나고 연도가 나오기까지 (초). 연도 → 이름·설명도 이 간격으로
     journeyDraw: 0.7,      // 선이 다음 네모까지 뻗어가는 시간 (초). 클수록 천천히 그려져요
-    journeyDrawAt: 0.45,   // 네모가 나타나고 몇 초 뒤에 다음 선이 출발할지 (작을수록 빠르게 이어져요)
+    journeyDrawAt: 0.45,
+    journeyObj: 0.7,       // 사물이 톡 튀어나오는 시간 (초)   // 네모가 나타나고 몇 초 뒤에 다음 선이 출발할지 (작을수록 빠르게 이어져요)
     journeyEase: 'power2.inOut', // 선이 뻗어가는 속도 곡선: 출발 → 가속 → 다음 네모에 부드럽게 도착
 
     // 카드 안 내용 등장
@@ -168,12 +169,12 @@ const AboutDetail = (() => {
     }, openAt);
   }
 
-  // Profile: 타이틀 → 사진·이름 → 자기소개 → 키워드 → 툴 아이콘
+  // Profile (A안): 타이틀 → 사진·이름 → 키워드 줄 → 소개 → 분야·툴
   const PROFILE_GROUPS = [
-    '.profile__photo, .profile__name',
+    '.profile__left, .profile__name, .profile__kr',
+    '.profile__kw',
     '.profile__desc',
-    '.profile__keywords, .profile__keywords-ko, .profile__dot, .profile__tag',
-    '.profile__tool',
+    '.profile__label, .profile__tag, .profile__tool',
   ];
 
   function profileInitial() {
@@ -195,6 +196,7 @@ const AboutDetail = (() => {
     gsap.set($('.journey__mark'), { scale: 0 });
     hide($('.journey__year'));
     hide($('.journey__name, .journey__desc'));
+    gsap.set($('.journey__obj'), { scale: 0.3, opacity: 0, y: 4 * rem() });   // 사물: 작게 숨어 있다가
   }
 
   function buildJourney() {
@@ -217,6 +219,9 @@ const AboutDetail = (() => {
       // ② 연도 → 이름·설명 순서로 나타나요
       show(tl, [item.querySelector('.journey__year')], t + S.journeyTextGap);
       show(tl, [item.querySelector('.journey__name'), item.querySelector('.journey__desc')], t + S.journeyTextGap * 2);
+      // ②-1 사물이 톡 튀어나와요 (연도와 함께)
+      const obj = item.querySelector('.journey__obj');
+      if (obj) tl.to(obj, { scale: 1, opacity: 1, y: 0, duration: S.journeyObj, ease: 'back.out(2.5)' }, t + S.journeyTextGap);
 
       // ③ 다음 네모까지 선이 오른쪽으로 뻗어가요 (이미 그린 선은 그대로 두고 이어서 늘어나요)
       if (i < items.length - 1) {
