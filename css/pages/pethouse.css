@@ -1,0 +1,1356 @@
+/* =========================================================
+   pethouse.css — PET HOUSE 프로젝트 상세페이지 전용 스타일
+   (메인 사이트 파일은 건드리지 않고, 이 페이지에서만 쓰여요)
+
+   [크기 단위] 메인 사이트와 같아요: 1rem = Figma 10px (1920px 화면 기준)
+   → PC(1200px 이상): 화면 너비에 맞춰 같은 비율로 줄어들어요
+   → 태블릿·모바일(1199px 이하): 1rem ≈ 10px로 고정하고 한 줄 배치로 바뀌어요 (맨 아래 반응형 부분)
+   ========================================================= */
+
+/* ---------- 이 페이지에서 쓰는 색 (★ 바꾸고 싶으면 여기만) ----------
+   앱 컬러는 Figma PetHouse 화면에서 확인한 값이에요 */
+.ph {
+  --ph-mint: #87dbbe;        /* 앱 메인 컬러 */
+  --ph-mint-light: #eaf8f2;  /* 앱 서브 컬러 */
+  --ph-app-bg: #f5f5f5;      /* 앱 화면 배경 */
+  --ph-ink: #000000;         /* 글자 */
+  --ph-sub: rgba(0, 0, 0, 0.6);   /* 연한 글자 */
+  --ph-mute: rgba(0, 0, 0, 0.4);  /* 더 연한 글자 (라벨) */
+  --ph-line: rgba(0, 0, 0, 0.12); /* 구분선 */
+  --ph-ease: cubic-bezier(0.22, 1, 0.36, 1); /* 부드러운 감속 (호버용) */
+
+  font-family: var(--font-base);
+  color: var(--ph-ink);
+  background: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all; /* 한글이 단어 중간에서 줄바꿈되지 않게 */
+}
+
+/* 한글이 많은 문단은 Pretendard 먼저 */
+.ph-hero__kr,
+.ph-hero__copy,
+.ph-overview__lead,
+.ph-overview__col,
+.ph-feature__title,
+.ph-feature__desc {
+  font-family: 'Pretendard', var(--font-base);
+}
+
+/* 글자가 아래에서 올라오는 마스크 (넘친 부분을 가려요) */
+.ph-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* g·p 같은 글자 꼬리가 잘리지 않게 */
+}
+
+.ph-mask > span {
+  display: inline-block;
+}
+
+/* JS가 켜져 있으면 첫 화면 요소를 미리 숨겨두고 pethouse.js가 하나씩 보여줘요
+   (JS가 꺼져 있거나 라이브러리를 못 불러오면 그냥 보여요) */
+.js .ph [data-hero],
+.js .ph [data-hero-phone],
+.js .ph [data-hero-title],
+.js .ph .ph-hero__disc {
+  opacity: 0;
+}
+
+
+/* =========================================================
+   스마트폰 목업 (CSS로 그린 테두리 + 실제 앱 화면 이미지)
+   - 크기는 감싸는 칸의 너비를 따라가요 (width만 정하면 비율 자동)
+   - 이미지를 바꾸려면 .phone__screen 안의 img src만 바꾸세요
+   ========================================================= */
+.phone {
+  container-type: inline-size; /* 안쪽(화면·아일랜드) 크기를 폰 너비 기준(cqw)으로 맞추려고 */
+  position: relative;
+  width: 100%;
+  /* 모서리: 가로 15% / 세로 6.9% → 폰 너비의 15%만큼 둥글게 (폰 비율 393:852 기준) */
+  border-radius: 15% / 6.9%;
+  background: #111111;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 3rem 6rem -2rem rgba(0, 0, 0, 0.25);
+  /* 호버 때 위로 뜨는 움직임: transform 대신 translate를 써서
+     GSAP 등장 애니메이션(transform)과 서로 부딪히지 않아요 */
+  transition: translate 0.6s var(--ph-ease), box-shadow 0.6s var(--ph-ease);
+}
+
+/* 다이내믹 아일랜드 (화면 위쪽 가운데 검정 알약) */
+.phone::before {
+  content: '';
+  position: absolute;
+  top: 5.6cqw;
+  left: 50%;
+  z-index: 2;
+  width: 27cqw;
+  height: 7.6cqw;
+  border-radius: 10cqw;
+  background: #111111;
+  transform: translateX(-50%);
+}
+
+.phone__screen {
+  position: relative;
+  overflow: hidden;
+  margin: 3.2cqw;              /* 검정 베젤 두께 (폰 너비의 3.2%) */
+  aspect-ratio: 393 / 852;     /* Figma iPhone 16 화면 비율 */
+  border-radius: 12cqw;
+  background: #e6e6e6;         /* 이미지가 없을 때 보이는 회색 */
+}
+
+.phone__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: scale 0.8s var(--ph-ease);
+}
+
+/* 이미지를 아직 안 넣었을 때 (img를 지우면) 안내 글자가 보여요 */
+.phone__screen:empty::after {
+  content: 'IMAGE';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  letter-spacing: 0.2em;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+/* 호버: 폰이 살짝 떠오르고, 안쪽 화면이 아주 조금 커져요 */
+@media (hover: hover) {
+  .phone:hover {
+    translate: 0 -1.2rem;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 4.5rem 8rem -2rem rgba(0, 0, 0, 0.32);
+  }
+
+  .phone:hover .phone__screen img {
+    scale: 1.03;
+  }
+}
+
+
+/* =========================================================
+   HEADER (화면 위에 고정, 아래 색에 따라 글자색이 반전돼요)
+   ========================================================= */
+.ph-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2rem var(--page-margin) 0;
+  color: #ffffff;
+  mix-blend-mode: difference; /* 흰 화면에선 검정, 검정 화면에선 흰색으로 보여요 */
+  pointer-events: none;       /* 빈 곳은 아래 내용을 클릭할 수 있게 */
+  transition: transform 0.5s var(--ph-ease);
+}
+
+/* 아래로 스크롤하면 헤더가 위로 숨고, 위로 스크롤하면 다시 내려와요 (pethouse.js) */
+.ph-header.is-hidden {
+  transform: translateY(-110%);
+}
+
+.ph-header a {
+  pointer-events: auto;
+}
+
+.ph-header__logo {
+  display: flex;
+  flex-direction: column;
+  line-height: normal;
+}
+
+.ph-header__title {
+  font-size: 3.2rem;
+  letter-spacing: 0.86rem;
+}
+
+.ph-header__name {
+  margin-top: 0.2rem;
+  font-size: 1.4rem;
+}
+
+.ph-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+  padding: 1rem 2rem;
+  border: 1px solid currentColor;
+  border-radius: 5rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: background 0.3s, color 0.3s;
+}
+
+.ph-header__back:hover,
+.ph-header__back:focus-visible {
+  background: #ffffff;
+  color: #000000;
+}
+
+
+/* =========================================================
+   ① MAIN
+   ========================================================= */
+.ph-hero {
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+  min-height: 92rem;
+}
+
+.ph-label {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* 왼쪽 위: 프로젝트 번호 + 한 줄 설명 + 분야 */
+.ph-hero__info {
+  position: absolute;
+  top: 17rem;
+  left: var(--page-margin);
+  z-index: 2;
+}
+
+.ph-hero__kr {
+  margin-top: 2.4rem;
+  font-size: 2.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ph-hero__tags {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  font-size: 1.6rem;
+  color: var(--ph-sub);
+}
+
+.ph-hero__tags img {
+  width: 1.1rem;
+  height: 1.1rem;
+  filter: invert(1); /* WORKS용 흰 별 → 흰 화면에선 검정 */
+}
+
+/* 오른쪽 위: 짧은 소개 문구 */
+.ph-hero__copy {
+  position: absolute;
+  top: 17rem;
+  right: var(--page-margin);
+  z-index: 2;
+  font-size: 1.8rem;
+  line-height: 1.75;
+  text-align: right;
+  color: var(--ph-sub);
+}
+
+.ph-hero__copy strong {
+  display: block;
+  margin-bottom: 1.2rem;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: var(--ph-ink);
+}
+
+/* 가운데: 폰 2대 + 뒤쪽 민트 원 */
+.ph-hero__phones {
+  position: absolute;
+  top: 13rem;
+  left: 50%;
+  z-index: 1;
+  width: 70rem;
+  height: 78rem;
+  transform: translateX(-50%);
+}
+
+.ph-hero__disc {
+  position: absolute;
+  top: 6rem;
+  left: 50%;
+  width: 66rem;
+  height: 66rem;
+  margin-left: -33rem;
+  border-radius: 50%;
+  background: var(--ph-mint-light);
+}
+
+.ph-hero__phone {
+  position: absolute;
+}
+
+.ph-hero__phone--back {
+  top: 9rem;
+  left: 3rem;
+  width: 29rem;
+}
+
+.ph-hero__phone--front {
+  top: 0;
+  right: 3rem;
+  width: 32rem;
+}
+
+/* 아래: 아주 큰 PetHouse (WORKS 화면의 큰 글자와 같은 톤) */
+.ph-hero__title {
+  position: absolute;
+  bottom: -0.2em;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  font-size: 32rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 오른쪽 가운데 세로 글자 */
+.ph-hero__scroll {
+  position: absolute;
+  top: 50%;
+  right: var(--page-margin);
+  z-index: 2;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+}
+
+
+/* =========================================================
+   섹션 공통 (번호 + 큰 영문 제목 + 한글 부제)
+   ========================================================= */
+.ph-sec {
+  padding: 22rem var(--page-margin) 0;
+}
+
+.ph-sec__head {
+  margin-bottom: 12rem;
+}
+
+.ph-sec__num {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* 번호 옆 짧은 민트 선 */
+.ph-sec__num::after {
+  content: '';
+  width: 6rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.ph-sec__title {
+  margin-top: 2.4rem;
+  font-size: 15rem;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.ph-sec__sub {
+  margin-top: 2.4rem;
+  font-size: 2rem;
+  color: var(--ph-sub);
+}
+
+/* 오른쪽으로 들여 쓴 본문 칸 (에디토리얼 여백) */
+.ph-overview__body {
+  margin-left: 46rem;
+}
+
+
+/* =========================================================
+   ② OVERVIEW
+   ========================================================= */
+.ph-overview__lead {
+  font-size: 4.2rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.ph-overview__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  margin-top: 10rem;
+}
+
+.ph-overview__h {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* 제목 앞 민트 점 */
+.ph-overview__h::before {
+  content: '';
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--ph-mint);
+}
+
+.ph-overview__col p {
+  font-size: 1.8rem;
+  line-height: 1.85;
+  color: var(--ph-sub);
+}
+
+/* 기본 정보 표 */
+.ph-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 1.4fr;
+  margin-top: 12rem;
+  border-top: 1px solid var(--ph-ink);
+}
+
+.ph-info__item {
+  padding: 3rem 2rem 0 0;
+}
+
+.ph-info dt {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ph-mute);
+}
+
+.ph-info dd {
+  margin-top: 1.6rem;
+  font-family: 'Pretendard', var(--font-base);
+  font-size: 1.9rem;
+  line-height: 1.6;
+}
+
+/* [추후 입력] 표시: 연하게 + 점선 밑줄 */
+.is-todo {
+  color: var(--ph-mute);
+  text-decoration: underline dashed 1px;
+  text-underline-offset: 0.4em;
+}
+
+.ph-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.4rem;
+}
+
+.ph-tools li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.ph-tools img {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+/* Figma 아이콘은 흰 사각형 위에 (WORKS와 같은 모양) */
+.ph-tools__figma {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.4rem;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--ph-line);
+}
+
+.ph-tools__figma img {
+  width: 1.1rem;
+  height: 1.4rem;
+}
+
+
+/* =========================================================
+   ③ DESIGN CONCEPT
+   ========================================================= */
+/* 키워드 3개 */
+.ph-keywords {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--ph-ink);
+}
+
+.ph-keywords li {
+  padding: 3rem 4rem 0 0;
+}
+
+.ph-keywords__no {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--ph-mute);
+}
+
+.ph-keywords strong {
+  display: block;
+  margin-top: 3rem;
+  font-size: 7.2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.ph-keywords p {
+  max-width: 42rem;
+  margin-top: 2.4rem;
+  font-family: 'Pretendard', var(--font-base);
+  font-size: 1.8rem;
+  line-height: 1.75;
+  color: var(--ph-sub);
+}
+
+.ph-concept__block {
+  margin-top: 16rem;
+}
+
+.ph-concept__h {
+  margin-bottom: 3.6rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* 컬러 칩: 메인 컬러만 두 배 너비 */
+.ph-colors {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.ph-color {
+  display: flex;
+  flex-direction: column;
+}
+
+.ph-color__chip {
+  height: 30rem;
+  margin-bottom: 2.4rem;
+  border-radius: 2.4rem;
+  background: var(--chip);
+  box-shadow: inset 0 0 0 1px var(--ph-line); /* 흰색·연한 색도 테두리가 보이게 */
+  transition: translate 0.6s var(--ph-ease);
+}
+
+@media (hover: hover) {
+  .ph-color:hover .ph-color__chip {
+    translate: 0 -1rem;
+  }
+}
+
+.ph-color__role {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ph-mute);
+}
+
+.ph-color__name {
+  margin-top: 0.8rem;
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+
+.ph-color__hex {
+  margin-top: 0.4rem;
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ph-color__use {
+  margin-top: 1.2rem;
+  font-family: 'Pretendard', var(--font-base);
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--ph-sub);
+}
+
+/* 폰트 + UI 방향 (2칸) */
+.ph-concept__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+}
+
+.ph-type__card {
+  display: flex;
+  align-items: flex-end;
+  gap: 5rem;
+  padding: 5rem;
+  border-radius: 2.4rem;
+  background: var(--ph-app-bg);
+}
+
+.ph-type__sample {
+  font-family: 'Inter', sans-serif;
+  font-size: 20rem;
+  font-weight: 700;
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+}
+
+.ph-type__name {
+  font-family: 'Inter', sans-serif;
+  font-size: 4rem;
+  font-weight: 700;
+}
+
+.ph-type__weights {
+  margin-top: 2.4rem;
+  font-family: 'Pretendard', var(--font-base);
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--ph-sub);
+}
+
+.ph-type__weights li + li {
+  margin-top: 0.8rem;
+}
+
+.ph-type__weights b {
+  display: inline-block;
+  width: 11rem;
+  font-family: 'Inter', sans-serif;
+  color: var(--ph-ink);
+}
+
+.ph-type__weights li:nth-child(1) b { font-weight: 700; }
+.ph-type__weights li:nth-child(2) b { font-weight: 600; }
+.ph-type__weights li:nth-child(3) b { font-weight: 500; }
+
+.ph-direction__list li {
+  display: grid;
+  grid-template-columns: 19rem 1fr;
+  gap: 2rem;
+  padding: 2.4rem 0;
+  border-top: 1px solid var(--ph-line);
+  font-family: 'Pretendard', var(--font-base);
+  font-size: 1.7rem;
+  line-height: 1.7;
+  color: var(--ph-sub);
+}
+
+.ph-direction__list li:last-child {
+  border-bottom: 1px solid var(--ph-line);
+}
+
+.ph-direction__list b {
+  font-family: var(--font-base);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--ph-ink);
+}
+
+
+/* =========================================================
+   ④ UI DESIGN (검정 배경)
+   ========================================================= */
+.ph-ui {
+  margin-top: 22rem;
+  padding-bottom: 26rem;
+  background: #000000;
+  color: #ffffff;
+}
+
+.ph-ui .ph-sec__sub {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 5개 세로 줄 */
+.ph-ui__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4rem;
+  padding: 0 2rem;
+}
+
+.ph-ui__col {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+
+/* 짝수 줄은 아래로 내려서 엇갈리게 */
+.ph-ui__col--down {
+  padding-top: 20rem;
+}
+
+.ph-shot figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  margin-top: 2.4rem;
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+.ph-shot figcaption span {
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* 검정 배경 위에서는 테두리가 보이도록 */
+.ph-ui .phone {
+  background: #1c1c1c;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 3rem 6rem -2rem rgba(0, 0, 0, 0.6);
+}
+
+@media (hover: hover) {
+  .ph-ui .phone:hover {
+    box-shadow:
+      inset 0 0 0 1px rgba(135, 219, 190, 0.7),
+      0 3rem 8rem -2rem rgba(135, 219, 190, 0.25);
+  }
+}
+
+
+/* =========================================================
+   ⑤ KEY FEATURES
+   ========================================================= */
+.ph-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8rem;
+  padding: 10rem 0;
+  border-top: 1px solid var(--ph-line);
+}
+
+.ph-feature:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* 짝수 번째는 글과 화면 위치를 바꿔요 */
+.ph-feature:nth-child(even) .ph-feature__txt {
+  order: 2;
+}
+
+.ph-feature__txt {
+  padding: 0 6rem;
+}
+
+.ph-feature__no {
+  display: block;
+  font-size: 12rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ph-mint);
+}
+
+.ph-feature__en {
+  margin-top: 3.6rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ph-mute);
+}
+
+.ph-feature__title {
+  margin-top: 1.4rem;
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.ph-feature__desc {
+  max-width: 62rem;
+  margin-top: 2.8rem;
+  font-size: 1.9rem;
+  line-height: 1.85;
+  color: var(--ph-sub);
+}
+
+.ph-feature__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 3.6rem;
+}
+
+.ph-feature__chips li {
+  padding: 0.8rem 1.8rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 5rem;
+  font-family: 'Pretendard', var(--font-base);
+  font-size: 1.5rem;
+}
+
+/* 화면 칸: 연민트 판 위에 폰 */
+.ph-feature__media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+  height: 92rem;
+  border-radius: 4rem;
+  background: var(--ph-mint-light);
+}
+
+.ph-feature__media .phone {
+  width: 32rem;
+}
+
+/* 폰 2대일 때: 조금 작게, 두 번째는 아래로 */
+.ph-feature__media--pair .phone {
+  width: 29rem;
+}
+
+.ph-feature__media--pair .phone:nth-child(2) {
+  margin-top: 10rem;
+}
+
+.ph-feature__media--pair .phone:nth-child(1) {
+  margin-bottom: 10rem;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.ph-footer {
+  margin-top: 16rem;
+  padding: 18rem var(--page-margin) 4rem;
+  background: #000000;
+  color: #ffffff;
+}
+
+.ph-footer__big {
+  font-size: 15rem;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.ph-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-top: 8rem;
+}
+
+.ph-footer__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.6rem 3rem;
+  border: 1px solid #ffffff;
+  border-radius: 5rem;
+  background: #ffffff;
+  color: #000000;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* 호버: 흰 버튼 → 검정 바탕 + 흰 글자 (테두리는 흰색 그대로) */
+.ph-footer__btn:hover,
+.ph-footer__btn:focus-visible {
+  background: #000000;
+  color: #ffffff;
+}
+
+.ph-footer__btn--line {
+  background: transparent;
+  color: #ffffff;
+}
+
+/* 호버: 테두리 버튼 → 흰 바탕 + 검정 글자 */
+.ph-footer__btn--line:hover,
+.ph-footer__btn--line:focus-visible {
+  background: #ffffff;
+  color: #000000;
+}
+
+.ph-footer__copy {
+  margin-top: 14rem;
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+
+/* =========================================================
+   반응형: 태블릿·모바일 (1199px 이하)
+   1rem을 약 10px로 고정하고, 모든 칸을 한 줄로 쌓아요
+   ========================================================= */
+@media (max-width: 1199px) {
+  html {
+    font-size: clamp(9px, calc(100vw / 39), 12px); /* 390px 폰에서 10px */
+  }
+
+  .ph {
+    --page-margin: 2rem;
+  }
+
+  /* 헤더 */
+  .ph-header {
+    padding-top: 1.6rem;
+  }
+
+  .ph-header__title {
+    font-size: 2rem;
+    letter-spacing: 0.5rem;
+  }
+
+  .ph-header__name {
+    font-size: 1.1rem;
+  }
+
+  .ph-header__back {
+    margin-top: 0;
+    padding: 0.8rem 1.4rem;
+    font-size: 1.1rem;
+  }
+
+  /* ① MAIN: 위에서 아래로 쌓기 */
+  .ph-hero {
+    height: auto;
+    min-height: 0;
+    padding: 11rem var(--page-margin) 0;
+  }
+
+  .ph-hero__info,
+  .ph-hero__copy,
+  .ph-hero__phones,
+  .ph-hero__title {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+  }
+
+  .ph-label {
+    font-size: 1.2rem;
+  }
+
+  .ph-hero__kr {
+    margin-top: 1.4rem;
+    font-size: 2.2rem;
+  }
+
+  .ph-hero__tags {
+    font-size: 1.2rem;
+  }
+
+  .ph-hero__copy {
+    margin-top: 2.4rem;
+    font-size: 1.5rem;
+    text-align: left;
+  }
+
+  .ph-hero__copy br {
+    display: none;
+  }
+
+  .ph-hero__copy strong {
+    margin-bottom: 0.6rem;
+    font-size: 2rem;
+  }
+
+  .ph-hero__phones {
+    width: 100%;
+    max-width: 44rem;
+    height: 52rem;
+    margin: 4rem auto 0;
+    transform: none;
+  }
+
+  .ph-hero__disc {
+    top: 4rem;
+    width: 40rem;
+    height: 40rem;
+    margin-left: -20rem;
+  }
+
+  .ph-hero__phone--back {
+    top: 5rem;
+    left: 4%;
+    width: 46%;
+  }
+
+  .ph-hero__phone--front {
+    right: 4%;
+    width: 50%;
+  }
+
+  .ph-hero__title {
+    margin-top: 2rem;
+    font-size: 21vw;
+  }
+
+  .ph-hero__scroll {
+    display: none;
+  }
+
+  /* 섹션 공통 */
+  .ph-sec {
+    padding-top: 12rem;
+  }
+
+  .ph-sec__head {
+    margin-bottom: 5rem;
+  }
+
+  .ph-sec__num {
+    font-size: 1.2rem;
+  }
+
+  .ph-sec__title {
+    margin-top: 1.4rem;
+    font-size: 5.6rem;
+  }
+
+  .ph-sec__sub {
+    margin-top: 1.2rem;
+    font-size: 1.5rem;
+  }
+
+  .ph-overview__body {
+    margin-left: 0;
+  }
+
+  /* ② OVERVIEW */
+  .ph-overview__lead {
+    font-size: 2.2rem;
+  }
+
+  .ph-overview__lead br {
+    display: none;
+  }
+
+  .ph-overview__cols {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    margin-top: 5rem;
+  }
+
+  .ph-overview__h {
+    font-size: 1.7rem;
+  }
+
+  .ph-overview__col p {
+    font-size: 1.5rem;
+  }
+
+  .ph-info {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 6rem;
+  }
+
+  .ph-info__item {
+    padding: 2.4rem 1.6rem 2.4rem 0;
+    border-bottom: 1px solid var(--ph-line);
+  }
+
+  .ph-info__item:last-child {
+    grid-column: 1 / -1;
+    border-bottom: 0;
+  }
+
+  .ph-info dt {
+    font-size: 1.1rem;
+  }
+
+  .ph-info dd {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .ph-tools img,
+  .ph-tools__figma {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  /* ③ DESIGN CONCEPT */
+  .ph-keywords {
+    grid-template-columns: 1fr;
+  }
+
+  .ph-keywords li {
+    padding: 2.4rem 0;
+    border-bottom: 1px solid var(--ph-line);
+  }
+
+  .ph-keywords strong {
+    margin-top: 1.4rem;
+    font-size: 4rem;
+  }
+
+  .ph-keywords p {
+    margin-top: 1.2rem;
+    font-size: 1.5rem;
+  }
+
+  .ph-concept__block {
+    margin-top: 8rem;
+  }
+
+  .ph-concept__h {
+    margin-bottom: 2.4rem;
+    font-size: 1.2rem;
+  }
+
+  .ph-colors {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 1.4rem;
+  }
+
+  .ph-color:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ph-color__chip {
+    height: 12rem;
+    margin-bottom: 1.4rem;
+    border-radius: 1.6rem;
+  }
+
+  .ph-color__role {
+    font-size: 1.1rem;
+  }
+
+  .ph-color__name {
+    font-size: 1.8rem;
+  }
+
+  .ph-color__hex {
+    font-size: 1.4rem;
+  }
+
+  .ph-color__use {
+    font-size: 1.3rem;
+  }
+
+  .ph-concept__row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ph-type__card {
+    gap: 2.4rem;
+    padding: 3rem;
+  }
+
+  .ph-type__sample {
+    font-size: 9rem;
+  }
+
+  .ph-type__name {
+    font-size: 2.6rem;
+  }
+
+  .ph-type__weights {
+    margin-top: 1.4rem;
+    font-size: 1.3rem;
+  }
+
+  .ph-type__weights b {
+    display: block;
+    width: auto;
+  }
+
+  .ph-direction__list li {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    padding: 2rem 0;
+    font-size: 1.5rem;
+  }
+
+  .ph-direction__list b {
+    font-size: 1.7rem;
+  }
+
+  /* ④ UI DESIGN: 2칸, 오른쪽 칸은 살짝 아래로 */
+  .ph-ui {
+    margin-top: 12rem;
+    padding-bottom: 14rem;
+  }
+
+  .ph-ui__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem 1.6rem;
+    padding: 0;
+  }
+
+  .ph-ui__col {
+    display: contents; /* 줄 묶음을 풀어서 화면 순서대로 2칸에 흘려요 */
+  }
+
+  .ph-ui__col--down {
+    padding-top: 0;
+  }
+
+  /* 각 줄의 두 번째 화면 = 2칸 배치에서 오른쪽 칸 */
+  .ph-ui__col .ph-shot:nth-child(2) {
+    translate: 0 5rem;
+  }
+
+  .ph-shot figcaption {
+    margin-top: 1.4rem;
+    font-size: 1.4rem;
+  }
+
+  .ph-shot figcaption span {
+    font-size: 1.1rem;
+  }
+
+  /* ⑤ KEY FEATURES: 글 → 화면 순서로 쌓기 */
+  .ph-feature {
+    grid-template-columns: 1fr;
+    gap: 3.6rem;
+    padding: 7rem 0;
+  }
+
+  .ph-feature:nth-child(even) .ph-feature__txt {
+    order: 0;
+  }
+
+  .ph-feature__txt {
+    padding: 0;
+  }
+
+  .ph-feature__no {
+    font-size: 6rem;
+  }
+
+  .ph-feature__en {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+  }
+
+  .ph-feature__title {
+    margin-top: 0.8rem;
+    font-size: 2.8rem;
+  }
+
+  .ph-feature__desc {
+    margin-top: 1.6rem;
+    font-size: 1.5rem;
+  }
+
+  .ph-feature__chips {
+    margin-top: 2rem;
+  }
+
+  .ph-feature__chips li {
+    padding: 0.6rem 1.4rem;
+    font-size: 1.3rem;
+  }
+
+  .ph-feature__media {
+    height: auto;
+    gap: 1.6rem;
+    padding: 5rem 2rem;
+    border-radius: 2.4rem;
+  }
+
+  .ph-feature__media .phone {
+    width: min(24rem, 62%);
+  }
+
+  .ph-feature__media--pair .phone {
+    width: min(20rem, 46%);
+  }
+
+  .ph-feature__media--pair .phone:nth-child(1) {
+    margin-bottom: 4rem;
+  }
+
+  .ph-feature__media--pair .phone:nth-child(2) {
+    margin-top: 4rem;
+  }
+
+  /* FOOTER */
+  .ph-footer {
+    margin-top: 8rem;
+    padding-top: 10rem;
+  }
+
+  .ph-footer__big {
+    font-size: 6rem;
+  }
+
+  .ph-footer__row {
+    margin-top: 4rem;
+  }
+
+  .ph-footer__btn {
+    padding: 1.2rem 2.2rem;
+    font-size: 1.3rem;
+  }
+
+  .ph-footer__copy {
+    margin-top: 8rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* 태블릿처럼 넓은 화면에서는 본문이 너무 넓어지지 않게 가운데 정렬 */
+@media (min-width: 640px) and (max-width: 1199px) {
+  .ph-sec > *,
+  .ph-hero > *:not(.ph-hero__phones),
+  .ph-footer > * {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ph-ui__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ph-ui__grid .ph-shot {
+    translate: none !important;
+  }
+}
+
+/* 움직임 줄이기 설정을 켠 사용자: 호버 움직임 끄기 */
+@media (prefers-reduced-motion: reduce) {
+  .phone,
+  .phone__screen img,
+  .ph-color__chip {
+    transition: none;
+  }
+}
