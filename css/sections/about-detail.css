@@ -193,11 +193,10 @@
    미리보기(1440px)를 1920px 기준 rem으로 옮겼어요 (1rem = 10px)
    ※ .detail-page > * 는 absolute라서, 바깥 묶음(.profile__layout)만 자리를 잡고 안쪽은 grid·flex로 흘러가요 */
 .profile__layout {
-  /* 위아래 여백 맞추기 (2026-12-14): 제목 아래(19.6rem)부터 화면 맨 아래까지의 공간 한가운데에 놓여요
-     → 제목~사진 사이 여백과 사진 설명~화면 아래 여백이 같아져요. 위로 올리려면 top 값을 키우세요 */
-  top: 19.6rem;
-  bottom: 0;
-  align-content: center;
+  /* 화면 정중앙에 놓기 (2026-12-14): 내용 높이(사진~사진 설명 = 56.2rem)의 절반만큼 가운데에서 위로
+     창이 낮아도 제목 [PROFILE](아래 끝 19.6rem)과 겹치지 않게 최소 22rem 아래에서 시작해요
+     ★ 사진 크기를 바꾸면 28.1rem(= 내용 높이 ÷ 2)도 같이 바꿔 주세요 */
+  top: max(22rem, calc(50% - 28.1rem));
   left: 10.6rem;                  /* 제목 [PROFILE]과 같은 왼쪽 선 */
   right: 16rem;                   /* 오른쪽 점 3개와 겹치지 않게 */
   display: grid;
