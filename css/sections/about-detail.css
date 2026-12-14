@@ -235,6 +235,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  height: 52.5rem;                /* ★ 사진 높이와 같게 (42rem × 5/4): 아래 툴 줄이 사진 밑선에 맞춰져요 */
 }
 
 .profile__name {
@@ -246,7 +247,7 @@
 }
 
 .profile__kr {
-  margin-top: 1.8rem;
+  margin-top: 1.4rem;
   font-family: 'Noto Sans KR', sans-serif;
   font-size: 2.3rem;
   color: var(--color-gray-mid);
@@ -254,7 +255,7 @@
 
 /* ---------- 키워드 목록 ---------- */
 .profile__keywords {
-  margin-top: 4.2rem;
+  margin-top: 2.8rem;
 }
 
 /* 맨 위 검정 선은 첫 줄에 붙여서, 키워드 줄과 함께 나타나요 (먼저 혼자 보이지 않게) */
@@ -266,21 +267,13 @@
   display: flex;
   align-items: center;
   gap: 2.4rem;
-  height: 6.6rem;
+  height: 5.4rem;                 /* ★ 키워드 한 줄 높이 (툴 줄을 사진 밑선에 맞추려고 6.6 → 5.4) */
   border-bottom: 1px solid rgba(128, 128, 128, 0.35);   /* 라이트·다크 모두 연한 선 */
   transition: padding-left 0.35s ease;
 }
 
 .profile__kw:hover {
   padding-left: 2rem;             /* ★ 마우스를 올리면 밀리는 거리 */
-}
-
-.profile__kw-dot {
-  flex: none;
-  width: 1.3rem;
-  height: 1.3rem;
-  border-radius: 50%;
-  background: var(--color-text);   /* 검정 점 (다크 모드에서는 흰 점) */
 }
 
 .profile__kw-no {
@@ -305,7 +298,7 @@
 
 /* ---------- 아래: 소개 | 분야·툴 ---------- */
 .profile__bottom {
-  margin-top: 4.4rem;
+  margin-top: auto;               /* 남는 공간을 위에 두고 맨 아래(사진 밑선)에 붙어요 */
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: 7.5rem;
@@ -322,11 +315,11 @@
 .profile__meta {
   display: flex;
   flex-direction: column;
-  gap: 2.9rem;
+  gap: 1.6rem;
 }
 
 .profile__label {
-  margin-bottom: 1.3rem;
+  margin-bottom: 0.8rem;
   font-size: 1.5rem;
   letter-spacing: 0.2em;
   color: var(--color-gray-light);

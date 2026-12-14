@@ -20,10 +20,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
 
   <!-- CSS: 초기화 → 공통 변수(메인 사이트와 같은 파일) → 이 페이지 전용 -->
-  <link rel="stylesheet" href="css/reset.css?v=202612122256" />
-  <link rel="stylesheet" href="css/variables.css?v=202612122256" />
+  <link rel="stylesheet" href="css/reset.css?v=202612141023" />
+  <link rel="stylesheet" href="css/variables.css?v=202612141023" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" />
-  <link rel="stylesheet" href="css/pages/nonfiction.css?v=202612122256" />
+  <link rel="stylesheet" href="css/pages/nonfiction.css?v=202612141023" />
 </head>
 
 <body class="nf">
@@ -102,7 +102,30 @@
           </div>
           <div class="nf-overview__col" data-reveal>
             <h3 class="nf-overview__h">리디자인 목적</h3>
-            <p>기존 메인 페이지는 큰 이미지 배너와 상품 4개 목록이 네 번 반복되는 구조였습니다. 메인 슬라이드·신제품·베스트셀러·카테고리·브랜드 소개·스토어·인스타그램으로 섹션의 역할을 나누어, 상품뿐 아니라 브랜드의 이야기와 공간까지 한 흐름으로 전달하는 것을 목표로 했습니다.</p>
+            <!-- ✏️ 기존 사이트의 문제점(굵은 글씨) → 해결한 방법(아래 문장). 줄을 늘리려면 <li> 한 묶음을 복사하세요 -->
+            <ol class="nf-purpose">
+              <li>
+                <span class="nf-purpose__no">01</span>
+                <div>
+                  <strong class="nf-purpose__problem">똑같은 구성이 반복되는 단조로운 화면</strong>
+                  <p>배너와 상품 4개 목록이 네 번 반복되던 구조를 신제품·베스트셀러·카테고리 등 섹션마다 역할과 레이아웃이 다른 흐름으로 바꿨습니다.</p>
+                </div>
+              </li>
+              <li>
+                <span class="nf-purpose__no">02</span>
+                <div>
+                  <strong class="nf-purpose__problem">상품 나열뿐, 보이지 않는 브랜드 이야기</strong>
+                  <p>브랜드 소개·오프라인 스토어·인스타그램 섹션을 더해 상품뿐 아니라 브랜드의 이야기와 공간까지 전달했습니다.</p>
+                </div>
+              </li>
+              <li>
+                <span class="nf-purpose__no">03</span>
+                <div>
+                  <strong class="nf-purpose__problem">원하는 상품을 찾기 어려운 탐색</strong>
+                  <p>베스트셀러에 카테고리 필터를, 4가지 카테고리 카드를 두어 원하는 제품군으로 바로 이동할 수 있게 했습니다.</p>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
 
@@ -442,6 +465,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="js/pages/nonfiction.js?v=202612122256"></script>
+  <script src="js/pages/nonfiction.js?v=202612141023"></script>
 </body>
 </html>

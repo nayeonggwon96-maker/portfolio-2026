@@ -477,6 +477,40 @@ html.is-scroller-dragging * {
   color: var(--nf-sub);
 }
 
+/* 목적: 문제점 → 해결 번호 목록 (번호 | 굵은 문제점 + 해결 문장) */
+.nf-purpose {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.nf-purpose li {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.nf-purpose__no {
+  flex: none;
+  padding-top: 0.2rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--nf-green);
+}
+
+.nf-purpose__problem {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.nf-overview__col .nf-purpose p {
+  line-height: 1.7;
+  word-break: keep-all;   /* 한글 단어가 중간에 끊기지 않게 */
+}
+
 /* 기본 정보 표 */
 .nf-info {
   display: grid;
@@ -1088,6 +1122,7 @@ html.is-scroller-dragging * {
   .nf-overview__cols { grid-template-columns: 1fr; gap: 4rem; margin-top: 5rem; }
   .nf-overview__h { font-size: 1.7rem; }
   .nf-overview__col p { font-size: 1.5rem; }
+  .nf-purpose__problem { font-size: 1.6rem; }
 
   .nf-info { grid-template-columns: 1fr 1fr; margin-top: 6rem; }
   .nf-info__item { padding: 2.4rem 1.6rem 2.4rem 0; border-bottom: 1px solid var(--nf-line); }

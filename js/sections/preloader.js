@@ -22,7 +22,7 @@ const Preloader = (() => {
   };
 
   // 진행률을 셀 폰트 목록 (CSS에서 쓰는 폰트들)
-  const FONTS = ['400 1em Raleway', '400 1em "Rammetto One"', '400 1em Inter', '400 1em Pretendard', '400 1em Ramabhadra'];
+  const FONTS = ['400 1em Raleway', '400 1em "Rammetto One"', '400 1em Inter', '400 1em Pretendard', '400 1em Ramabhadra', '600 1em Rajdhani'];   // Rajdhani: WORKS 키워드·기호 조각
 
   let el, contentEl, percentEl, fillEl, copyEl, coverEl, messageEl;
   let loaded = 0;        // 다 불러온 개수

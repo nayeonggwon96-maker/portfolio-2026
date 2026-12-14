@@ -61,6 +61,7 @@ const Works = (() => {
     symbols: '~!@#$%^&*()_+-=[]{}|;:,.<>?/',
     overPanel: 950,        // 상세 패널(z-index 900)에서 넘어올 때 WORKS 무대를 잠깐 올리는 높이
     stepQuiet: 200,        // 휠이 이만큼(ms) 조용해야 다음 휠을 받아요 (트랙패드 관성으로 두 개 넘어가는 것 방지)
+    waitMax: 4,            // ★ 이미지·글꼴이 아직 다 안 왔을 때, 흩어진 이미지가 나오기 직전에 기다려 주는 최대 시간 (초)
   };
 
   // 프로젝트 배경: Figma 화면 위치 그대로 (x, y, 너비, 높이: Figma px)
@@ -99,6 +100,8 @@ const Works = (() => {
   let stepping = false;      // 휠로 프로젝트를 넘길 수 있는 상태인지
   let current = 0;           // 보이는 프로젝트 번호
   let blindEnd = 0;          // 블라인드가 화면을 다 덮는 시각 (초)
+  let assetsReady = false;   // 흩어진 이미지·첫 프로젝트 배경·기호 글꼴을 다 불러왔는지
+  let assetsPromise = null;
 
   const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 10;   // Figma 1px → 화면 px
 
@@ -368,11 +371,39 @@ const Works = (() => {
   /* =========================================================
      2) 스크롤 연결: 화면 맨 위에 닿으면 멈추고 재생
      ========================================================= */
+  /* ---------- 처음 방문해서 이미지가 아직 덜 왔을 때 (2026-12-14) ----------
+     인터넷이 느리거나 처음 들어온 사람은 WORKS에 닿았을 때 이미지·글꼴이 아직 오는 중일 수 있어요.
+     그대로 재생하면 빈 상자가 부서지고, 프로젝트 화면이 검게 나와요. (새로고침하면 저장돼 있어서 괜찮았던 이유)
+     → 다 오지 않았으면 흩어진 이미지가 나오기 직전(thumbsAt)에 잠깐 멈췄다가, 다 오면 이어서 재생해요.
+       최대 SETTINGS.waitMax초까지만 기다리고, 그래도 안 오면 그냥 이어서 재생해요. */
+  function waitAssets() {
+    const imgs = [...section.querySelectorAll('.works__thumb img, img.works__dot')].map((img) => (
+      img.complete ? Promise.resolve() : new Promise((resolve) => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      })
+    ));
+    const font = document.fonts ? document.fonts.load('600 1em Rajdhani').catch(() => {}) : Promise.resolve();
+    assetsPromise = Promise.all([...imgs, font, pixel.firstReady]).then(() => { assetsReady = true; });
+  }
+
+  function holdUntilReady() {
+    if (assetsReady) return;
+    const at = SETTINGS.thumbsAt - 0.05;
+    tl.addPause(at);
+    const go = () => {
+      tl.removePause(at);
+      if (tl.paused() && !tl.reversed()) tl.play();
+    };
+    Promise.race([assetsPromise, new Promise((r) => setTimeout(r, SETTINGS.waitMax * 1000))]).then(go);
+  }
+
   // skipBlinds: 블라인드 없이 검은 화면부터 (메뉴·스크롤로 들어올 때는 배경이 이미 검어서 블라인드가 안 보여요)
   function playIn(skipBlinds = true) {
     if (played) return;
     played = true;
     lock();
+    holdUntilReady();
     tl.timeScale(1).play(skipBlinds ? blindEnd : 0);
   }
 
@@ -404,6 +435,7 @@ const Works = (() => {
     stepping = false;
     lock();
     gsap.set(stage, { zIndex: SETTINGS.overPanel });
+    holdUntilReady();
     tl.timeScale(1).play(0);
     gsap.delayedCall(blindEnd + 0.05, () => {
       if (typeof onCovered === 'function') onCovered();
@@ -611,17 +643,19 @@ const Works = (() => {
     },
 
     // 이미지 불러오기 (다 불러오면 배경을 다시 그려요)
+    // 프로젝트 하나가 다 오면 바로 그 배경부터 다시 그려요 (모든 프로젝트를 기다리지 않아요)
     load() {
       const jobs = PROJECTS.map((project, pi) => Promise.all(project.images.map(([src], ii) => new Promise((resolve) => {
         const img = new Image();
         img.onload = () => { (this.images[pi] ||= [])[ii] = img; resolve(); };
         img.onerror = resolve;
         img.src = src;
-      }))));
-      return Promise.all(jobs).then(() => {
+      }))).then(() => {
         this.buildCollages();
         if (!this.running) this.draw(current);
-      });
+      }));
+      this.firstReady = jobs[0] || Promise.resolve();   // 첫 프로젝트 배경 (WORKS 등장 때 바로 보여야 해요)
+      return Promise.all(jobs);
     },
 
     draw(index) {
@@ -711,6 +745,7 @@ const Works = (() => {
     bitsCanvas = section.querySelector('.works__bits');
     bitsCtx = bitsCanvas ? bitsCanvas.getContext('2d') : null;
     if (bitsCanvas) setupBits();
+    waitAssets();
 
     buildTimeline();
     buildTrigger();

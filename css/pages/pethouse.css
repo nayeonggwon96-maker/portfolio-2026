@@ -429,6 +429,40 @@
   color: var(--ph-sub);
 }
 
+/* 목적: 문제점 → 해결 번호 목록 (번호 | 굵은 문제점 + 해결 문장) */
+.ph-purpose {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+}
+
+.ph-purpose li {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.ph-purpose__no {
+  flex: none;
+  padding-top: 0.2rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ph-ink);       /* 민트 글자는 흰 바탕에서 잘 안 보여서 검정 */
+}
+
+.ph-purpose__problem {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ph-overview__col .ph-purpose p {
+  line-height: 1.7;
+  word-break: keep-all;   /* 한글 단어가 중간에 끊기지 않게 */
+}
+
 /* 기본 정보 표 */
 .ph-info {
   display: grid;
@@ -1076,6 +1110,10 @@
 
   .ph-overview__col p {
     font-size: 1.5rem;
+  }
+
+  .ph-purpose__problem {
+    font-size: 1.6rem;
   }
 
   .ph-info {
