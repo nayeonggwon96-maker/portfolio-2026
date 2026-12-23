@@ -90,6 +90,16 @@ const Works = (() => {
         ['assets/images/works/pethouse/screen-11.png', 301, 758, 186, 404],
       ],
     },
+    { // 03 온스테이지 (논픽션과 같은 배치)
+      images: [
+        ['assets/images/works/onstage/main-banner.jpg', 519, 319, 881, 466],
+        ['assets/images/works/onstage/reviews.jpg', -198, 667, 438, 247],
+        ['assets/images/works/onstage/tickets.jpg', 1659, 445, 604, 340],
+        ['assets/images/works/onstage/calendar.jpg', -113, 112, 497, 280],
+        ['assets/images/works/onstage/genres.jpg', 1398, -64, 522, 294],
+        ['assets/images/works/onstage/featured.jpg', 517, 914, 881, 496],
+      ],
+    },
   ];
 
   let section, stage, list, items, canvas, ctx;
@@ -536,8 +546,8 @@ const Works = (() => {
   }
 
   /* ---------- 번호(01 02 03 04)를 눌러 프로젝트 이동 ----------
-     실제 프로젝트가 있는 번호만 누를 수 있어요 (지금은 01·02).
-     03·04 프로젝트(<li class="works__item">)를 index.html에 추가하면 자동으로 눌리게 돼요. */
+     실제 프로젝트가 있는 번호만 누를 수 있어요 (지금은 01·02·03).
+     04 프로젝트(<li class="works__item">)를 index.html에 추가하면 자동으로 눌리게 돼요. */
   function bindNums() {
     section.querySelectorAll('.works__nums li').forEach((num) => {
       const index = [...num.parentElement.children].indexOf(num);

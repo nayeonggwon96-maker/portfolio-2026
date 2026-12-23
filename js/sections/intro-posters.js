@@ -22,13 +22,14 @@ const IntroPosters = (() => {
   // 포스터 이미지 목록 (위에서부터 원통을 따라 순서대로 붙어요)
   // width / height 단위는 rem (Figma px ÷ 10)
   // 새 작업물이 생기면 이 목록의 src만 바꾸면 돼요.
+  // (8칸을 유지해야 포스터 사이 간격과 회전 느낌이 그대로예요)
   const POSTERS = [
     { src: 'assets/images/posters/intro-01.jpg', alt: 'NONFICTION 웹사이트', width: 50, height: 26.5 },
     { src: 'assets/images/posters/intro-02.jpg', alt: 'PetHouse 앱',        width: 32, height: 34.7 },
+    { src: 'assets/images/posters/intro-03.jpg', alt: 'ON STAGE 웹사이트',  width: 50, height: 26.5 },
     { src: 'assets/images/posters/intro-01.jpg', alt: 'NONFICTION 웹사이트', width: 50, height: 26.5 },
     { src: 'assets/images/posters/intro-02.jpg', alt: 'PetHouse 앱',        width: 32, height: 34.7 },
-    { src: 'assets/images/posters/intro-01.jpg', alt: 'NONFICTION 웹사이트', width: 50, height: 26.5 },
-    { src: 'assets/images/posters/intro-02.jpg', alt: 'PetHouse 앱',        width: 32, height: 34.7 },
+    { src: 'assets/images/posters/intro-03.jpg', alt: 'ON STAGE 웹사이트',  width: 50, height: 26.5 },
     { src: 'assets/images/posters/intro-01.jpg', alt: 'NONFICTION 웹사이트', width: 50, height: 26.5 },
     { src: 'assets/images/posters/intro-02.jpg', alt: 'PetHouse 앱',        width: 32, height: 34.7 },
   ];

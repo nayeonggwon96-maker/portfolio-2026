@@ -388,6 +388,11 @@
 .works__item--pethouse .works__title { top: 86.8rem; left: 78.4rem; }
 .works__item--pethouse .works__nums  { top: 2.7rem;  left: 4.2rem; }
 
+/* 03 온스테이지: 논픽션·펫하우스와 같은 위치 (큰 제목은 글자 길이에 맞춰 오른쪽 끝을 똑같이 맞췄어요) */
+.works__item--onstage .works__txt   { top: 40.3rem; left: 121rem; }
+.works__item--onstage .works__title { top: 86.8rem; left: 71.2rem; }
+.works__item--onstage .works__nums  { top: 2.7rem;  left: 4.2rem; }
+
 /* 글자 묶음 안의 세로 간격 (Figma 간격 그대로) */
 .works__txt {
   display: flex;
