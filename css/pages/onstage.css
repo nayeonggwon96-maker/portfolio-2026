@@ -20,6 +20,7 @@
   --os-line: rgba(0, 0, 0, 0.12);
   --os-display: 'Black Han Sans', 'Pretendard', sans-serif; /* 사이트 한글 제목 폰트 */
   --os-sans: 'Anton', 'Pretendard', sans-serif;  /* 사이트 로고·숫자 폰트 */
+  --os-label: 'Plus Jakarta Sans', 'Pretendard', sans-serif; /* 번호 아래 영문 제목 폰트 (논픽션과 동일) */
   --os-kr: 'Pretendard', var(--font-base);
   --os-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -826,9 +827,10 @@ html.is-scroller-dragging * {
   color: var(--os-point);
 }
 
+/* 번호 아래 영문 제목: 논픽션 상세페이지와 같은 글씨체 (Plus Jakarta Sans) */
 .os-scene__en {
   margin-top: 3rem;
-  font-family: var(--font-base);
+  font-family: var(--os-label);
   font-size: 1.5rem;
   font-weight: 500;
   letter-spacing: 0.2em;
