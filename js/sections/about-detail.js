@@ -16,7 +16,8 @@
    - 화면 3장(PROFILE → MY JOURNEY → CERTIFICATIONS)이 위아래로 이어져 있어요.
      휠을 한 번 굴리면 다음 화면이 부드럽게 올라와 딱 맞게 멈춰요 (휠 한 번 = 화면 한 장).
    - 화면 안 내용은 그 화면이 들어오면 순서대로 나타나요
-   - CERTIFICATIONS 화면이 오면: 폴더 등장 → 자격증이 하나씩 회전하며 폴더 밖으로 나와 폴더 앞에 부채꼴로 펼쳐짐
+   - CERTIFICATIONS 화면에서는 휠 한 번 = 자격증 한 장: 다음 자격증이 위로 올라와 쌓이며 색이 차올라요.
+     4장이 다 쌓인 뒤 한 번 더 내리면 WORKS로, 위로 굴리면 한 장씩 되돌아가요
    - 화면 안 애니메이션은 패널을 열 때마다 한 번씩만 실행돼요 (닫으면 처음 상태로 돌아가요)
    ========================================================= */
 
@@ -54,29 +55,18 @@ const AboutDetail = (() => {
     revealDuration: 0.8,   // 한 요소가 나타나는 시간 (초)
     revealGap: 0.12,       // 요소 사이 시간차 (초)
 
-    // Skills 폴더
-    certHide: 0,           // 처음에 자격증이 Figma 자리보다 폴더 안으로 더 들어가 있는 깊이 (rem). 0 = Figma 그대로
-    certLift: -17,         // 폴더 밖으로 빠져나올 때 올라가는 높이 (rem, 음수 = 위). 앞주머니 위로 완전히 나올 만큼
-    certSwing: 4,          // 빠져나오며 회전하는 정도 (최종 기울기의 몇 배만큼 반대로 기울었다가 돌아와요)
-    certGap: 0.18,         // 자격증 한 장씩 나오는 시간차 (초)
-    fanDuration: 0.9,      // 회전하며 부채꼴 자리로 가는 시간 (초)
+    // CERTIFICATIONS 자격증 쌓기
+    certDuration: 0.55,    // 자격증 한 장이 쌓이는 시간 (초). 클수록 느긋하게
+    certEase: 'power2.inOut',
+    certFill: 0.7,         // 화면이 열릴 때 첫 자격증에 색이 차오르는 시간 (초)
+    certScramble: 32,      // 라벨 글자가 뒤섞이는 속도 (ms). 작을수록 빠르게
 
     closeWheel: 120,       // 패널 맨 위에서 위로 이만큼 휠을 굴리면 닫혀요 (실수로 닫히지 않게)
     gestureGap: 200,       // 휠이 이만큼(ms) 멈췄다가 다시 굴리면 '새 휠 동작'으로 봐요
   };
 
-  // 자격증 카드가 펼쳐졌을 때의 모습 (겹친 자리 기준 이동 거리, rem 단위)
-  //   x: 좌우 이동, y: 위로 올라오는 정도, r: 기울기(도)
-  //   목록 순서 = 폴더에서 올라오는 순서 (맨 앞 카드부터)
-  //   펼친 모습: 카드 4장이 폴더 가운데를 기준으로 21rem 간격으로 나란히
-  const FAN = {
-    '.cert--gtqi':   { x: 23.35, y: -9,  r: 7 },
-    '.cert--gtq':    { x: 7.65,  y: -11, r: 2.5 },
-    '.cert--acp-ai': { x: -7.35, y: -11, r: -2.5 },
-    '.cert--acp-ps': { x: -23.25, y: -9, r: -7 },
-  };
-
-  let panel, scroller, track, folder;
+  let panel, scroller, track, certList, certTag;
+  let certRows = [];         // 자격증 4줄
   let cards = [];
   let innerLenis = null;
   let isOpen = false;
@@ -85,7 +75,6 @@ const AboutDetail = (() => {
   let closedAt = 0;          // 닫힌 시각 (닫히자마자 다시 열리지 않게)
   let returnY = null;        // 스크롤로 열었을 때 돌아갈 페이지 위치
   let profileDelay = null;
-  let isFanned = false;
 
   // 카드 안 애니메이션 (한 번씩만 실행)
   const reveals = {};        // { profile, journey, skills } : 타임라인
@@ -236,78 +225,136 @@ const AboutDetail = (() => {
   }
 
   /* =========================================================
-     3) Skills 폴더: 폴더 등장 → 자격증이 하나씩 회전하며 폴더 밖으로 → 폴더 앞에 부채꼴로
+     3) CERTIFICATIONS: 자격증이 한 장씩 위로 쌓이며 색이 차올라요
      ========================================================= */
-  const certs = () => Object.keys(FAN).map((sel) => folder.querySelector(sel));
+  const CERT_LABEL = '[ CERTIFICATE ]';
+  const SCRAMBLE = 'ABCDEFGHKMNPRSTUVXYZ_#/';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp01 = (n) => Math.max(0, Math.min(1, n));
+
+  // at: 지금 맨 앞 자격증 (0~3, 움직이는 중엔 소수) / fill: 첫 자격증의 색이 찬 정도 / shown: 글자를 보여줄지
+  const stack = { at: 0, fill: 0, shown: false };
+  let stackIndex = 0;        // 도착할 자격증 번호
+  let stackTween = null;
+  let mouse = null;          // 목록 위 마우스 자리 { x, y } (없으면 null)
+  let hovered = -1;          // 이름표가 가리키는 자격증
+
+  // 글자가 뒤섞이다가 왼쪽부터 제 글자로 맞춰져요
+  function scramble(el, text) {
+    clearInterval(el.scrambleTimer);
+    if (reduced.matches) { el.textContent = text; return; }
+    let n = 0;
+    el.scrambleTimer = setInterval(() => {
+      n += 1;
+      const fixed = Math.floor(n * 0.7);
+      if (fixed >= text.length) {
+        el.textContent = text;
+        clearInterval(el.scrambleTimer);
+        return;
+      }
+      el.textContent = [...text.slice(0, n + 1)]
+        .map((ch, k) => (k < fixed || ch === ' ' ? ch : SCRAMBLE[Math.floor(Math.random() * SCRAMBLE.length)]))
+        .join('');
+    }, SETTINGS.certScramble);
+  }
+
+  // stack 값대로 네 줄의 자리와 색을 그려요
+  function drawCerts() {
+    const head = certRows[0].querySelector('.cert__head').offsetHeight;   // 쌓였을 때 한 줄 높이
+    const gap = certRows[0].offsetHeight;                                 // 펼쳐진 칸 높이 (높이는 CSS의 --cert-head, --cert-open)
+    const travel = gap - head;
+    const ys = certRows.map((row, i) => Math.max(i * head, i * gap - stack.at * travel));
+    // 그 줄이 제자리에 얼마나 가까운지 (0 = 아직 아래, 1 = 다 쌓임)
+    const near = ys.map((y, i) => (i === 0 ? stack.fill : clamp01(1 - (y - i * head) / travel)));
+
+    certRows.forEach((row, i) => {
+      const next = i < certRows.length - 1 ? near[i + 1] : 0;
+      const fill = row.querySelector('.cert__fill');
+      gsap.set(row, { y: ys[i] });
+      // 다음 줄에 가려지는 아래쪽은 잘라내요 (가장자리로 뒤의 색이 가늘게 비치지 않게)
+      const hidden = i < certRows.length - 1 ? Math.max(0, gap - (ys[i + 1] - ys[i]) - 1) : 0;
+      row.style.clipPath = `inset(0 0 ${hidden}px 0)`;
+      gsap.set(fill, { scaleX: near[i], opacity: 1 - clamp01((next - 0.35) / 0.65) });   // 다음 줄이 덮으면 색이 가라앉아요
+      row.classList.toggle('is-docked', near[i] > 0.999);   // 소수점 오차가 있어 1 대신 0.999
+
+      // 화면에 들어온 줄만 글자가 올라와요
+      const show = stack.shown && ys[i] < certList.offsetHeight * 0.88;
+      if (show !== row.classList.contains('is-shown')) {
+        row.classList.toggle('is-shown', show);
+        if (show) scramble(row.querySelector('.cert__label'), CERT_LABEL);
+      }
+    });
+    drawTag(ys);
+  }
+
+  // 마우스 옆 이름표: 가리키는 줄이 바뀌면 글자가 뒤섞이며 바뀌어요
+  function drawTag(ys) {
+    let over = -1;
+    if (mouse && stack.shown) ys.forEach((y, i) => { if (mouse.y >= y && mouse.y < y + certRows[i].offsetHeight) over = i; });
+    certTag.classList.toggle('is-on', over >= 0);
+    if (over >= 0) {
+      gsap.set(certTag, {
+        x: certList.offsetLeft + mouse.x + 2 * rem(),
+        y: certList.offsetTop + mouse.y - 4 * rem(),
+      });
+      if (over !== hovered) scramble(certTag, certRows[over].dataset.name);
+    }
+    hovered = over;
+  }
+
+  // index 번째 자격증까지 쌓기 (움직이는 동안 휠은 무시)
+  function stackTo(index) {
+    if (index < 0 || index >= certRows.length || index === stackIndex) return false;
+    const steps = Math.abs(index - stackIndex);
+    stackIndex = index;
+    isStepping = true;
+    stackTween = gsap.to(stack, {
+      at: index,
+      duration: reduced.matches ? 0 : SETTINGS.certDuration * (1 + (steps - 1) * 0.4),
+      ease: SETTINGS.certEase,
+      onUpdate: drawCerts,
+      onComplete: () => { isStepping = false; drawCerts(); },
+    });
+    return true;
+  }
 
   function skillsInitial() {
     titleInitial('skills');
     hide($('.skills__desc'));
-    gsap.set(folder, { opacity: 0, y: 3 * rem() });
-    // 처음엔 자격증이 앞주머니 뒤(폴더 안)에 쏙 들어가 있어요
-    gsap.set(certs(), { x: 0, y: SETTINGS.certHide * rem(), rotation: 0, zIndex: 1 });
-    folder.classList.remove('is-open');
-    isFanned = false;
+    if (stackTween) { stackTween.kill(); stackTween = null; isStepping = false; }
+    stackIndex = 0;
+    mouse = null;
+    Object.assign(stack, { at: 0, fill: 0, shown: false });
+    gsap.set(certList, { opacity: 0 });
+    drawCerts();
   }
 
   function buildSkills() {
-    const tl = gsap.timeline({ paused: true, onComplete: () => setFanState(true) });
-
-    // ① 카드 제목과 폴더가 나타나요
+    const tl = gsap.timeline({ paused: true });
     const L = SETTINGS.titleLead;
     titleOpen(tl, 'skills', 0);
     show(tl, $('.skills__desc'), L);
-    tl.to(folder, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, L + 0.1);
-    // 자격증이 폴더 안에 들어가 있는 시점 (화살표로 다시 넣을 때 여기까지 되돌려요)
-    tl.addLabel('inFolder', L + 0.9);
-
-    // ② 자격증이 맨 앞 카드부터 하나씩:
-    //    회전하면서 폴더 위로 쑥 빠져나옴 → 폴더보다 앞으로 넘어옴 → 부채꼴 자리에 착 자리 잡음
-    const riseDur = 0.55;
-    Object.entries(FAN).forEach(([sel, v], i) => {
-      const cert = folder.querySelector(sel);
-      const at = tl.labels.inFolder + i * SETTINGS.certGap;
-
-      // 위로 빠져나오며 반대쪽으로 크게 기울어요 (회전)
-      tl.to(cert, {
-        x: () => v.x * 0.5 * rem(),
-        y: () => SETTINGS.certLift * rem(),
-        rotation: -v.r * SETTINGS.certSwing,
-        duration: riseDur,
-        ease: 'power2.out',
-      }, at);
-      // 폴더 밖으로 다 나온 순간, 앞주머니보다 앞으로
-      tl.set(cert, { zIndex: 4 }, at + riseDur);
-      // 회전하며 내려와 부채꼴 자리에 자리 잡아요 (살짝 튕기듯)
-      tl.to(cert, {
-        x: () => v.x * rem(),
-        y: () => v.y * rem(),
-        rotation: v.r,
-        duration: SETTINGS.fanDuration,
-        ease: 'back.out(1.4)',
-      }, at + riseDur);
-    });
-    tl.addLabel('fanned');
+    // 줄이 나타나고 → 글자가 올라오며 → 첫 자격증에 색이 차올라요
+    tl.to(certList, { opacity: 1, duration: 0.5, ease: 'power2.out' }, L + 0.1);
+    tl.call(() => { stack.shown = true; drawCerts(); }, null, L + 0.2);
+    tl.to(stack, { fill: 1, duration: SETTINGS.certFill, ease: 'power2.inOut', onUpdate: drawCerts }, L + 0.3);
     return tl;
   }
 
-  function setFanState(open) {
-    isFanned = open;
-    folder.classList.toggle('is-open', open);   // 화살표 방향
-  }
-
-  // 화살표 버튼: 펼친 자격증을 폴더 안으로 넣기 / 다시 꺼내기
-  function toggleFan() {
-    const tl = reveals.skills;
-    if (!played.skills) { playOnce('skills'); return; }
-    if (tl.isActive()) return;                 // 처음 열리는 중에는 기다려요
-    if (isFanned) {
-      setFanState(false);
-      tl.tweenTo('inFolder', { duration: 1, ease: 'power2.inOut' });   // 폴더 안으로 다시 쏙
-    } else {
-      setFanState(true);
-      tl.tweenTo('fanned', { duration: 1.2, ease: 'power1.out' });
-    }
+  function bindCerts() {
+    certRows.forEach((row, i) => {
+      row.querySelector('.cert__head').addEventListener('click', () => {
+        if (isOpen && !isAnimating && !isStepping) stackTo(i);
+      });
+    });
+    certList.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const r = certList.getBoundingClientRect();
+      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+      drawCerts();
+    });
+    certList.addEventListener('pointerleave', () => { mouse = null; drawCerts(); });
+    window.addEventListener('resize', drawCerts);   // 창 크기가 바뀌면 자리를 다시 계산
   }
 
   /* ---------- 한 번만 실행 / 처음 상태로 되돌리기 ---------- */
@@ -497,7 +544,14 @@ const AboutDetail = (() => {
     return true;
   }
 
-  const step = (dir) => goTo(currentIndex() + dir);   // dir: 1 = 다음, -1 = 이전
+  // dir: 1 = 다음, -1 = 이전. 마지막 화면에서는 자격증을 먼저 한 장씩 쌓고(되돌리고), 다 끝나면 화면을 넘겨요
+  function step(dir) {
+    if (currentIndex() === cards.length - 1) {
+      if (stackTo(stackIndex + dir)) return;
+      if (dir > 0) { toWorks(); return; }
+    }
+    goTo(currentIndex() + dir);
+  }
 
   /* 마지막 화면(CERTIFICATIONS)에서 아래로 → WORKS로 넘어가요
      WORKS의 검은 세로 막대(블라인드)가 패널 위로 내려와 덮으면, 그 순간 패널을 애니메이션 없이 닫아요 (works.js) */
@@ -531,7 +585,6 @@ const AboutDetail = (() => {
       if (isAnimating || isStepping) return;   // 넘어가는 중에는 무시
       if (quiet < SETTINGS.pageQuiet) return;  // 아직 같은 휠 동작(관성)이 이어지는 중
       if (Math.abs(e.deltaY) < 4) return;      // 아주 작은 흔들림은 무시
-      if (e.deltaY > 0 && currentIndex() === cards.length - 1) { toWorks(); return; }   // 마지막 화면에서 아래로 → WORKS
       step(e.deltaY > 0 ? 1 : -1);             // 첫 화면에서 위로 굴리면 아래 '닫기' 코드가 처리해요
     }, { passive: false });
   }
@@ -546,7 +599,6 @@ const AboutDetail = (() => {
       if (e.key === 'End') { e.preventDefault(); goTo(cards.length - 1); return; }
       if (!(e.key in moves)) return;
       e.preventDefault();
-      if (moves[e.key] === 1 && currentIndex() === cards.length - 1) { toWorks(); return; }
       step(moves[e.key]);
     });
   }
@@ -608,8 +660,7 @@ const AboutDetail = (() => {
       });
     });
 
-    // 화살표 버튼: 자격증 넣기/꺼내기
-    folder.querySelector('.skills__arrow').addEventListener('click', toggleFan);
+    bindCerts();                               // 자격증 클릭·마우스 이름표
   }
 
   /* ---------- 패널 안 부드러운 스크롤 ---------- */
@@ -657,7 +708,9 @@ const AboutDetail = (() => {
 
     scroller = panel.querySelector('.about-detail__scroller');
     track = panel.querySelector('.about-detail__track');
-    folder = panel.querySelector('.skills__folder');
+    certList = panel.querySelector('.certs');
+    certTag = panel.querySelector('.cert-tag');
+    certRows = [...certList.querySelectorAll('.cert')];
     cards = [...panel.querySelectorAll('.detail-page')];
 
     setupInnerScroll();

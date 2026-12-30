@@ -423,29 +423,6 @@ html[data-theme="dark"] .journey__line {          /* MY JOURNEY 연결선 */
   filter: invert(1);
 }
 
-/* 자격증 폴더: 다크 유리 (앞주머니 색은 variables.css의 --color-glass)
-   뒤판(밝은 회색 그림)은 어둡게, 앞주머니는 위쪽 가장자리에 얇은 빛, 화살표 버튼은 밝은 원으로 */
-html[data-theme="dark"] .skills__folder-back {
-  filter: brightness(0.27);
-}
-html[data-theme="dark"] .skills__pocket-glass {
-  -webkit-backdrop-filter: blur(1.2rem) saturate(1.6);
-  backdrop-filter: blur(1.2rem) saturate(1.6);
-  box-shadow: inset 0 0.1rem 0 rgba(255, 255, 255, 0.18), 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5);
-}
-html[data-theme="dark"] .skills__arrow img {
-  filter: invert(1);
-}
-
-/* 자격증 카드 4장: 다크모드에서도 LIGHT와 같은 흰 카드 (흰 바탕 + 검정 테두리·글자)
-   카드 안에서만 색 변수를 LIGHT 값으로 되돌려요 */
-html[data-theme="dark"] .cert {
-  --color-bg: #ffffff;
-  --color-text: #000000;
-  --color-sub-50: rgba(0, 0, 0, 0.5);
-  color: var(--color-text);
-}
-
 /* BACK 버튼: 반투명(회색빛) 대신 라이트그레이로, 마우스를 올리면 흰 배경 + 검정 */
 html[data-theme="dark"] .back-btn {
   opacity: 1;

@@ -39,20 +39,20 @@
        Inter(토글 글자), Rajdhani(WORKS 키워드), Pretendard(한글) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Noto+Sans:wght@400;500;800&family=Noto+Sans+KR:wght@400;500;800&family=Raleway:wght@300;400;500;600;700;800&family=Rammetto+One&family=Ramabhadra&family=Rajdhani:wght@600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Noto+Sans:wght@400;500;800&family=Noto+Sans+KR:wght@400;500;800&family=Raleway:wght@300;400;500;600;700;800&family=Rammetto+One&family=Ramabhadra&family=Rajdhani:wght@600&family=IBM+Plex+Mono:wght@400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
 
   <!-- CSS: 순서가 중요해요 (초기화 → 변수 → 공통 → 섹션) -->
   <!-- ?v=… : 배포할 때마다 deploy.sh가 숫자를 바꿔서, 방문자 브라우저가 예전 CSS·JS를 쓰지 않고 새 파일을 받아요 -->
-  <link rel="stylesheet" href="css/reset.css?v=202612281238" />
-  <link rel="stylesheet" href="css/variables.css?v=202612281238" />
-  <link rel="stylesheet" href="css/common.css?v=202612281238" />
-  <link rel="stylesheet" href="css/sections/intro.css?v=202612281238" />
-  <link rel="stylesheet" href="css/sections/preloader.css?v=202612281238" />
-  <link rel="stylesheet" href="css/sections/about.css?v=202612281238" />
-  <link rel="stylesheet" href="css/sections/about-detail.css?v=202612281238" />
-  <link rel="stylesheet" href="css/sections/works.css?v=202612281238" />
-  <link rel="stylesheet" href="css/sections/contact.css?v=202612281238" />
+  <link rel="stylesheet" href="css/reset.css?v=202612301206" />
+  <link rel="stylesheet" href="css/variables.css?v=202612301206" />
+  <link rel="stylesheet" href="css/common.css?v=202612301206" />
+  <link rel="stylesheet" href="css/sections/intro.css?v=202612301206" />
+  <link rel="stylesheet" href="css/sections/preloader.css?v=202612301206" />
+  <link rel="stylesheet" href="css/sections/about.css?v=202612301206" />
+  <link rel="stylesheet" href="css/sections/about-detail.css?v=202612301206" />
+  <link rel="stylesheet" href="css/sections/works.css?v=202612301206" />
+  <link rel="stylesheet" href="css/sections/contact.css?v=202612301206" />
 
   <!-- 부드러운 스크롤(Lenis) 기본 스타일 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css" />
@@ -696,55 +696,51 @@
             자격증 취득을 위해 시각 디자인의 기초를 익히고,<br />
             디자인 툴 활용 능력과 기본 역량을 차근차근 갖추었습니다.
           </p>
-          <div class="skills__folder">
-            <img class="skills__folder-back" src="assets/images/about-detail/folder-back.svg" alt="" width="261" height="172" />
-
-            <!-- 자격증 카드 (뒤 → 앞 순서) -->
-            <div class="cert cert--acp-ps">
-              <div class="cert__info">
-                <p class="cert__name">ACP</p>
-                <p class="cert__subject">Photoshop</p>
-                <p class="cert__date">2026.06.13</p>
-                <p class="cert__org">Adobe Certified<br />Professional</p>
-              </div>
-              <img class="cert__logo cert__logo--adobe" src="assets/images/about-detail/certs/adobe.svg" alt="Adobe" width="25" height="22" />
-            </div>
-            <div class="cert cert--acp-ai">
-              <div class="cert__info">
-                <p class="cert__name">ACP</p>
-                <p class="cert__subject">Illustrator</p>
-                <p class="cert__date">2026.06.13</p>
-                <p class="cert__org">Adobe Certified<br />Professional</p>
-              </div>
-              <img class="cert__logo cert__logo--adobe" src="assets/images/about-detail/certs/adobe.svg" alt="Adobe" width="25" height="22" />
-            </div>
-            <div class="cert cert--gtq">
-              <div class="cert__info">
-                <p class="cert__name">GTQ</p>
-                <p class="cert__subject">Photoshop 1급</p>
-                <p class="cert__date">2026.09.11</p>
-                <p class="cert__org">그래픽 기술자격</p>
-              </div>
-              <img class="cert__logo" src="assets/images/about-detail/certs/kpc.jpg" alt="한국생산성본부" width="25" height="25" />
-            </div>
-            <div class="cert cert--gtqi">
-              <div class="cert__info">
-                <p class="cert__name">GTQi</p>
-                <p class="cert__subject">Illustrator 1급</p>
-                <p class="cert__date">2026.11.13</p>
-                <p class="cert__org">그래픽 기술자격</p>
-              </div>
-              <img class="cert__logo" src="assets/images/about-detail/certs/kpc.jpg" alt="한국생산성본부" width="25" height="25" />
-            </div>
-
-            <!-- 폴더 앞주머니 (반투명 유리) + 화살표 버튼 -->
-            <div class="skills__pocket">
-              <span class="skills__pocket-glass"></span>
-              <button class="skills__arrow" type="button" aria-label="자격증 카드 펼치기/접기">
-                <img src="assets/images/about-detail/folder-arrow.svg" alt="" width="40" height="40" />
+          <!-- 자격증 목록: 휠 한 번에 하나씩 위로 쌓이며 색이 차올라요 (about-detail.js) -->
+          <ol class="certs">
+            <li class="cert" data-name="ACP Photoshop">
+              <span class="cert__fill" aria-hidden="true"></span>
+              <button class="cert__head" type="button">
+                <span class="cert__num cert__up">01</span>
+                <span class="cert__name cert__up">ACP <span class="cert__subject">Photoshop</span></span>
+                <span class="cert__date cert__up">2026.06.13</span>
               </button>
-            </div>
-          </div>
+              <p class="cert__label" aria-hidden="true">[ CERTIFICATE ]</p>
+              <p class="cert__org"><span class="cert__up">Adobe Certified Professional</span></p>
+            </li>
+            <li class="cert" data-name="ACP Illustrator">
+              <span class="cert__fill" aria-hidden="true"></span>
+              <button class="cert__head" type="button">
+                <span class="cert__num cert__up">02</span>
+                <span class="cert__name cert__up">ACP <span class="cert__subject">Illustrator</span></span>
+                <span class="cert__date cert__up">2026.06.13</span>
+              </button>
+              <p class="cert__label" aria-hidden="true">[ CERTIFICATE ]</p>
+              <p class="cert__org"><span class="cert__up">Adobe Certified Professional</span></p>
+            </li>
+            <li class="cert" data-name="GTQ Photoshop 1급">
+              <span class="cert__fill" aria-hidden="true"></span>
+              <button class="cert__head" type="button">
+                <span class="cert__num cert__up">03</span>
+                <span class="cert__name cert__up">GTQ <span class="cert__subject">Photoshop <span class="cert__grade">1급</span></span></span>
+                <span class="cert__date cert__up">2026.09.11</span>
+              </button>
+              <p class="cert__label" aria-hidden="true">[ CERTIFICATE ]</p>
+              <p class="cert__org"><span class="cert__up">그래픽 기술자격</span></p>
+            </li>
+            <li class="cert" data-name="GTQi Illustrator 1급">
+              <span class="cert__fill" aria-hidden="true"></span>
+              <button class="cert__head" type="button">
+                <span class="cert__num cert__up">04</span>
+                <span class="cert__name cert__up">GTQi <span class="cert__subject">Illustrator <span class="cert__grade">1급</span></span></span>
+                <span class="cert__date cert__up">2026.11.13</span>
+              </button>
+              <p class="cert__label" aria-hidden="true">[ CERTIFICATE ]</p>
+              <p class="cert__org"><span class="cert__up">그래픽 기술자격</span></p>
+            </li>
+          </ol>
+          <!-- 마우스를 따라다니는 자격증 이름표 -->
+          <span class="cert-tag" aria-hidden="true"></span>
         </section>
 
       </div>
@@ -759,16 +755,16 @@
   <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
 
   <!-- 우리가 만든 JS: 공통 → 섹션 기능 → main.js(실행) 순서 -->
-  <script src="js/smooth-scroll.js?v=202612281238"></script>
-  <script src="js/theme-toggle.js?v=202612281238"></script>
-  <script src="js/sections/preloader.js?v=202612281238"></script>
-  <script src="js/sections/intro-posters.js?v=202612281238"></script>
-  <script src="js/sections/intro.js?v=202612281238"></script>
-  <script src="js/sections/about.js?v=202612281238"></script>
-  <script src="js/sections/about-detail.js?v=202612281238"></script>
-  <script src="js/sections/works.js?v=202612281238"></script>
-  <script src="js/sections/contact.js?v=202612281238"></script>
-  <script src="js/scroll-progress.js?v=202612281238"></script>
-  <script src="js/main.js?v=202612281238"></script>
+  <script src="js/smooth-scroll.js?v=202612301206"></script>
+  <script src="js/theme-toggle.js?v=202612301206"></script>
+  <script src="js/sections/preloader.js?v=202612301206"></script>
+  <script src="js/sections/intro-posters.js?v=202612301206"></script>
+  <script src="js/sections/intro.js?v=202612301206"></script>
+  <script src="js/sections/about.js?v=202612301206"></script>
+  <script src="js/sections/about-detail.js?v=202612301206"></script>
+  <script src="js/sections/works.js?v=202612301206"></script>
+  <script src="js/sections/contact.js?v=202612301206"></script>
+  <script src="js/scroll-progress.js?v=202612301206"></script>
+  <script src="js/main.js?v=202612301206"></script>
 </body>
 </html>

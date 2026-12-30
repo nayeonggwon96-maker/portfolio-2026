@@ -181,8 +181,7 @@
 .profile__tag,
 .journey__year,
 .journey__name,
-.journey__desc,
-.cert {
+.journey__desc {
   font-family: 'Noto Sans', 'Noto Sans KR', sans-serif;
 }
 
@@ -546,122 +545,162 @@
   white-space: nowrap;
 }
 
-/* 폴더 전체 영역: Figma (734, 422), 453 × 299px */
-.skills__folder {
-  top: 42.2rem;
-  left: 73.4rem;
-  width: 45.286rem;
-  height: 29.897rem;
+/* ---------- 자격증 목록 (쌓이며 색이 차오르는 디자인, 2026-12-30) ----------
+   --cu = 이 목록 안에서 쓰는 1px (1920px 기준). 창이 낮으면 목록 전체가 같은 비율로 작아져서
+   마지막 자격증까지 잘리지 않아요. 아래 숫자는 모두 Figma px처럼 읽으면 돼요 */
+.certs {
+  --cu: min(0.1rem, calc((max(100vh, 90rem) - 33.4rem) / 540));
+  --cert-head: calc(92 * var(--cu));    /* ★ 쌓였을 때 보이는 한 줄 높이 */
+  --cert-open: calc(204 * var(--cu));   /* ★ 펼쳐진 칸 높이 (설명까지 보일 때) */
+  top: 33.4rem;
+  left: 10.6rem;
+  width: 170.7rem;
+  bottom: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif;   /* ★ 자격증 글씨체 (논픽션·온스테이지와 같은 글씨체) */
 }
 
-.skills__folder > * {
+/* 자격증 한 줄: 아래 것이 위로 올라와 앞의 것을 덮어요 (위치는 about-detail.js가 움직여요) */
+.cert {
   position: absolute;
-}
-
-.skills__folder-back {
   top: 0;
   left: 0;
-  width: 45.286rem;
-  height: 29.897rem;
-  max-width: none;
-}
-
-/* 자격증 카드: 193 × 206px, 둥근 모서리 30px, 그림자 (y=504 → 폴더 기준 8.2rem) */
-.cert {
-  top: 8.2rem;
-  width: 19.3rem;
-  height: 20.6rem;
+  width: 100%;
+  height: var(--cert-open);
   overflow: hidden;
   background: var(--color-bg);
-  border: 0.1rem solid var(--color-text);
-  border-radius: 3rem;
-  box-shadow: 0 0.4rem 0.4rem rgba(0, 0, 0, 0.25);
+  border-top: max(1px, 0.1rem) solid rgba(var(--ink-rgb), 0.26);
+  font-variant-numeric: lining-nums;   /* 숫자 높이를 가지런하게 */
   will-change: transform;
 }
 
-/* 겹쳐진 자리 (Figma x - 734) */
-.cert--acp-ps { left: 4.7rem; }
-.cert--acp-ai { left: 9.8rem; }
-.cert--gtq    { left: 15.8rem; }
-.cert--gtqi   { left: 21.1rem; }
+/* 마지막 칸은 아래쪽에도 선 */
+.cert:last-child {
+  border-bottom: max(1px, 0.1rem) solid rgba(var(--ink-rgb), 0.26);
+}
 
-/* 카드 안 글자: 위에서 아래로 14px 간격 (카드 기준 30, 20) */
-.cert__info {
+/* 다 쌓인 줄의 바탕 */
+.cert.is-docked {
+  background: var(--cert-rest);
+}
+
+/* 왼쪽 → 오른쪽으로 차오르는 색 */
+.cert__fill {
   position: absolute;
-  top: 2rem;
-  left: 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-  line-height: normal;
+  inset: 0;
+  background: var(--cert-fill);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* 윗줄: 번호 · 이름 · 취득일 (누르면 그 자격증까지 쌓여요) */
+.cert__head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--cert-head);
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cert__head:focus-visible {
+  outline: 0.2rem solid var(--color-text);
+  outline-offset: -0.6rem;
+}
+
+.cert__num,
+.cert__name,
+.cert__date {
+  position: absolute;
+  top: 0;
+  line-height: var(--cert-head);
+}
+
+.cert__num  { left: calc(35 * var(--cu));  font-size: calc(24 * var(--cu)); font-weight: 600; }
+.cert__name { left: calc(140 * var(--cu)); font-size: calc(60 * var(--cu)); font-weight: 600; letter-spacing: -0.03em; }   /* ★ 자격증 이름 크기 */
+.cert__date { right: calc(37 * var(--cu)); font-size: calc(24 * var(--cu)); font-weight: 500; }
+.cert__subject { margin-left: 0.14em; font-weight: 300; }   /* ★ ACP·GTQ와 과목 이름 사이 여백 */
+.cert__grade   { margin-left: 0.1em; font-size: 0.66em; font-weight: 400; letter-spacing: 0; }   /* ★ "1급" 크기 (이름의 66%): 한글이 영문보다 커 보여서 줄였어요 */
+
+/* 아래 설명: [ CERTIFICATE ] 라벨 + 자격증 종류 */
+.cert__label {
+  position: absolute;
+  top: calc(106 * var(--cu));
+  left: calc(142 * var(--cu));
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: calc(16 * var(--cu));
+  line-height: 1.4;
+  white-space: pre;
+  opacity: 0.8;
+}
+
+.cert__org {
+  position: absolute;
+  top: calc(133 * var(--cu));
+  left: calc(142 * var(--cu));
+  overflow: hidden;
+  font-size: calc(26 * var(--cu));
+  font-weight: 600;
+  line-height: 1.45;
   white-space: nowrap;
 }
 
-.cert__name    { font-size: 3.4rem; font-weight: 800; letter-spacing: -0.034rem; }
-.cert__subject { font-size: 1.5rem; letter-spacing: -0.015rem; }
-.cert__date    { font-size: 1.3rem; letter-spacing: -0.013rem; }
-.cert__org     { font-size: 1rem;   letter-spacing: -0.01rem; color: var(--color-sub-50); }
-
-/* 로고 25px (카드 기준 137, 149) */
-.cert__logo {
-  position: absolute;
-  top: 14.9rem;
-  left: 13.7rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  object-fit: contain;
+/* 글자가 아래에서 밀려 올라오며 나타나요 (.is-shown은 about-detail.js가 붙여요) */
+.cert__up {
+  display: block;
+  transform: translateY(108%);
 }
 
-.cert__logo--adobe {
-  top: 15.025rem;
-  height: 2.21rem;
+.cert__label {
+  visibility: hidden;
 }
 
-/* 쌓이는 순서: 뒷판(0) < 자격증(폴더 안 1) < 앞주머니(3) < 밖으로 나온 자격증(4, about-detail.js가 바꿔요) */
-.skills__folder-back { z-index: 0; }
-.cert               { z-index: 1; }
-.skills__pocket     { z-index: 3; }
+.cert.is-shown .cert__up {
+  transform: none;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 
-/* 앞주머니: 반투명 유리 판 (Figma: 453 × 252px, rotateX -28°, y=561.8 → 폴더 기준) */
-.skills__pocket {
-  top: 13.981rem;
+.cert.is-shown .cert__org .cert__up {
+  transition-delay: 0.1s;
+}
+
+.cert.is-shown .cert__label {
+  visibility: visible;
+}
+
+/* 마우스를 따라다니는 이름표 */
+.cert-tag {
+  top: 0;
   left: 0;
-  width: 45.286rem;
-  height: 25.219rem;
+  padding: 0.7rem 1.2rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  white-space: pre;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
 }
 
-.skills__pocket-glass {
-  position: absolute;
-  inset: 0;
-  background: var(--color-glass);
-  border-radius: 2.6rem;
-  box-shadow: 0 0.4rem 0.4rem rgba(0, 0, 0, 0.25);
-  -webkit-backdrop-filter: blur(0.6rem);
-  backdrop-filter: blur(0.6rem);   /* 뒤의 카드가 흐릿하게 비쳐 보이는 유리 효과 */
-  transform: rotateX(-28deg);
+.cert-tag.is-on {
+  opacity: 1;
 }
 
-/* 화살표 버튼 69px (앞주머니 기준 358, 148) */
-.skills__arrow {
-  position: absolute;
-  top: 14.825rem;
-  left: 35.796rem;
-  width: 6.884rem;
-  height: 6.884rem;
-  transition: transform 0.3s ease;
-}
-
-.skills__arrow img {
-  width: 100%;
-  height: 100%;
-  transition: transform 0.4s ease;
-}
-
-.skills__arrow:hover {
-  transform: scale(1.08);
-}
-
-/* 펼쳐졌을 때 화살표가 반대 방향을 가리키도록 */
-.skills__folder.is-open .skills__arrow img {
-  transform: rotate(180deg);
+@media (prefers-reduced-motion: reduce) {
+  .cert.is-shown .cert__up {
+    transition: none;
+  }
 }

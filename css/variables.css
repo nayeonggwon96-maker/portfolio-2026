@@ -43,7 +43,8 @@ html {
   --color-cross: rgba(255, 255, 255, 0.6);  /* WORKS 십자선 (80% → 60%: 조금 연하게, 2026-12-10) */
   --color-num-off: #7d7d7d;                 /* WORKS 꺼진 번호 */
   --poster-plane: rgba(150, 150, 150, 0.28); /* INTRO 뒤쪽 포스터 반투명 판 */
-  --color-glass: rgba(255, 255, 255, 0.5);  /* 자격증 폴더 앞주머니 */
+  --cert-fill: #cfe4f6;                      /* ★ 자격증: 차오르는 색 (아이스 블루) */
+  --cert-rest: #f4f4f4;                      /* ★ 자격증: 다 쌓인 줄의 바탕 */
 
   /* ABOUT 정육면체 (LIGHT: 검정 큐브 / DARK: 흰 큐브) */
   --cube-bg: #000000;             /* 큐브 면 색 */
@@ -95,7 +96,8 @@ html[data-theme="dark"] {
   --color-chip: #000000;
   --color-chip-ink: #ffffff;
   --color-chip-border: #ffffff;
-  --color-glass: linear-gradient(170deg, rgba(58, 58, 60, 0.82), rgba(28, 28, 30, 0.9));  /* ★ 자격증 폴더 앞주머니: 다크 유리 (CONTACT 엔딩과 같은 애플 회색) */
+  --cert-fill: #1f3d57;           /* ★ 자격증: 차오르는 색 (흰 글자가 잘 읽히는 깊은 아이스 블루) */
+  --cert-rest: #1c1c1e;           /* ★ 자격증: 다 쌓인 줄의 바탕 */
   --poster-plane: rgba(217, 217, 217, 0.28);
 
   /* 큐브: 검정 바탕 + 흰 테두리 + 흰 글자 */
